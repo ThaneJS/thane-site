@@ -1,0 +1,4 @@
+{
+  "title": "State",
+  "description": "Values that change while the page is open, and values that are worked out from them."
+}

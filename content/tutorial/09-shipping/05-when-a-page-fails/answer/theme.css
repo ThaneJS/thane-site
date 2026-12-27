@@ -1,0 +1,9 @@
+/* The first colour of a pair is for a light page, the second for a dark one */
+:root {
+  --leaf: light-dark(#1f6b45, #7ed4a6);
+  --edge: light-dark(#cfdcd4, #2d4739);
+
+  /* Buttons and links have their colours from these two */
+  --accent: #1f6b45;
+  --accent-text: var(--leaf);
+}

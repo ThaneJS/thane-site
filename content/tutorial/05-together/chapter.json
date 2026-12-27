@@ -1,0 +1,4 @@
+{
+  "title": "Components together",
+  "description": "Give a component what it needs, let it answer, and keep what is shared in a store."
+}
