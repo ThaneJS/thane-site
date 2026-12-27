@@ -1,0 +1,164 @@
+---
+title: Upgrade from 0.2.0 to 0.3.0
+description: Move an app from Thane 0.2.0 to 0.3.0 in eleven steps, with the old and the new form of everything that changed.
+order: 20
+checked: 2026-12-26
+keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
+related:
+  - /docs/reference/renamed-apis
+  - /docs/project/releases
+  - /docs/project/versioning
+  - /errors
+---
+
+Most of an upgrade is mechanical: imports, the call of `mount()`, and three template helpers. The rest is what the new checks find, and some of that was wrong on the page before. Plan for the second part.
+
+Start on a branch, with everything committed. The steps are in an order that keeps the list of errors short.
+
+## 1. Update Thane and Bun {#update}
+
+Each release of Thane builds with one version of Bun, and prints it with `thane --version`. Install both, and write the version of Bun into `engines.bun` of your `package.json`:
+
+```pm
+add thane@latest
+add-dev bun@1.5.0
+```
+
+A component library that was compiled with 0.2.0 has to be published again before you can use it. Do the libraries first.
+
+## 2. Look at `tsconfig.json` {#tsconfig}
+
+Projects are checked by TypeScript 7, which has removed `baseUrl`, `moduleResolution: "node"` and `target: "ES5"`. The shortest file that works extends Thane's own:
+
+```json file=tsconfig.json
+{
+  "extends": "thane/tsconfig.json"
+}
+```
+
+Take `"types": ["thane/client"]` out if you have it, and delete what 0.2.0 generated: the folder `.thane/router-types` and any `__thane-router.generated.d.ts`. A `declare module 'thane'` with a `Register` interface goes too.
+
+## 3. Clean up scripts and the config file {#scripts}
+
+| 0.2.0 | 0.3.0 |
+| --- | --- |
+| `thane typecheck` | `thane check` |
+| `thane dev --prod` | `thane serve --prod` |
+| `--target`, `--app`, `"target"`, `"app"` | Take them out |
+| `"base": "shop"` | `"base": "/shop/"`: it starts with a `/`, `http://` or `https://` |
+| `import … from 'thane/compiler'` | Build with the `thane` command. The module is gone |
+
+An output folder that holds your sources is refused now. Give `--out` a folder of its own.
+
+## 4. Add the imports {#imports}
+
+`html`, `css`, `when`, `repeat`, `navigate`, `navigateBack` and `currentPath` were global. Import them, under their own names:
+
+```ts unchecked="import lines, which do nothing alone"
+import { css, defineComponent, html, repeat, signal, when } from 'thane';
+import { currentPath, navigate, navigateBack } from 'thane/router';
+```
+
+Run `thane check` now. From here on it tells you where the remaining steps apply.
+
+## 5. Change the call of `mount()` {#mount}
+
+```ts unchecked="the call of 0.2.0, which has another shape now"
+mount({ component: App, target: document.querySelector('#app') });
+mount({ component: App, router: { routes } });
+```
+
+```ts unchecked="two calls for two kinds of app, without the rest of the file"
+mount(App, { target: document.querySelector<HTMLElement>('#app')! });
+mount(App, { routes });
+```
+
+An app with routes also moves its outlet. In place of an element with `id="router-outlet"`, put `<router-outlet></router-outlet>` into the template of `App`. A table of routes without a shell is `mount(routes)`.
+
+## 6. Rewrite conditionals and lists {#templates}
+
+`whenElse()` is `when()` with a second template, and `when()` is no longer written inside a tag:
+
+```ts unchecked="the forms of 0.2.0, which the compiler refuses now"
+html`
+  ${whenElse(open(), html`<p>Open</p>`, html`<p>Closed</p>`)}
+  <p ${when(late())}>The train is late.</p>
+`;
+```
+
+```ts unchecked="a template on its own, which belongs in a component"
+html`
+  ${when(open(), html`<p>Open</p>`, html`<p>Closed</p>`)}
+  ${when(late(), html`<p>The train is late.</p>`)}
+`;
+```
+
+A list names its options:
+
+::error upgrading-list
+
+## 7. Rename components, and make pages of those with a route {#components}
+
+The selector comes from the name of the variable now, and a component that reads the route is a page:
+
+```ts unchecked="the calls of 0.2.0, which took a selector"
+export const UserPage = defineComponent('user-page', ({ route }) => html`<h1>${route.params.id}</h1>`);
+```
+
+```ts unchecked="one page, whose pattern has to be in a route table"
+export const UserPage = definePage('/users/:id', ({ route }) => html`<h1>${route.params.id}</h1>`);
+```
+
+A component below the page has no `route`. Pass it what it needs as a prop. The type `ComponentHTMLSelector<P>` is `Component<P>`, and `mountComponent()` is `mount()`.
+
+## 8. Update the route table {#routes}
+
+A lazy page names its export, and what was `title` is part of `meta`:
+
+```ts unchecked="an entry of 0.2.0, whose loader gave the whole module"
+const about = { component: () => import('./pages/about.js'), title: 'About' };
+```
+
+```ts unchecked="one entry, without its table"
+const about = { component: () => import('./pages/about.js').then((m) => m.AboutPage), meta: { title: 'About' } };
+```
+
+Two things change without an edit. Parameters arrive decoded, so take out a `decodeURIComponent()` around them. And a click on a plain `<a href="/about">` stays in the app, where it loaded the page again: a link that has to reach the server gets `rel="external"`.
+
+## 9. Update the stylesheets {#styles}
+
+The class of a component's element belongs to Thane now. A rule for the component `ProductCard` addresses the element:
+
+```diff
+-.product-card { margin: 0; }
++product-card { margin: 0; }
+```
+
+A component named like an HTML element, such as `Header` or `Dialog`, gets an element of its own, `<header->`. The browser's styles for the real one are no longer there: write `:host { display: block; }`.
+
+## 10. Work through what the check finds {#check}
+
+`thane check` now lists the reactive mistakes that 0.2.0 built. These come up in older code:
+
+| Code | It means | Write |
+| --- | --- | --- |
+| `THANE417` | A value read once in the setup | A `computed()`, or read it in the template |
+| `THANE423` | A load written by hand | `computed(async (signal) => …)` |
+| `THANE420`, `THANE421` | A failure that nothing shows | The `failed` template, or `error()` |
+| `THANE434` | A change inside an array or an object | A new value |
+| `THANE428` | A clean-up that is returned | `onCleanup()` |
+
+A type error stops the build as well, where 0.2.0 printed it and went on. With a large app you may want to ship before every finding is dealt with. Turn a rule into a warning for that time, as in `"lint": { "THANE423": "warning" }`, and `"strictTypeCheck": false` does the same for type errors.
+
+## 11. Look at the pages {#look}
+
+Four things behave in a new way, and no check reports them:
+
+- **Spaces.** A space you wrote between two tags is on the page now. A line break between two tags is not.
+- **Empty attributes.** `null` and `undefined` leave an attribute out, where the word `undefined` was written before.
+- **Effects.** One runs once for a `batch()`, and after the page has been updated. Code that counted on two runs, or on the older page, needs a look.
+- **Ownership.** A computed or an effect that a setup makes ends with its component, where it went on running before. One that should live longer belongs in a store.
+
+If you work with a coding agent, copy `node_modules/thane/AGENTS.md` to the root of the project. The package has not had this guide before, and an agent without it may write the forms of 0.2.0.
+
+Everything else that changed is in the [release notes](/docs/project/releases), and the renamed names alone are in [renamed APIs](/docs/reference/renamed-apis).

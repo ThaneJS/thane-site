@@ -1,0 +1,17 @@
+{
+  "id": "prerendering",
+  "title": "Prerendering and the first paint",
+  "measured": "First contentful paint of the home page of a site of 14 pages, from a cold cache.",
+  "run": "bun run bench:first-paint --app",
+  "source": "https://github.com/thanejs/thane/blob/master/docs/cli.md",
+  "date": "2026-12-26",
+  "dateMeans": "the day the figures were read",
+  "sampleSize": 20,
+  "method": "/benchmarks/prerendering#method",
+  "records": [
+    { "id": "phone.without", "measure": "phone", "subject": "Without prerendering", "value": 1592, "unit": "ms" },
+    { "id": "phone.with", "measure": "phone", "subject": "Thane, prerendered", "value": 1024, "unit": "ms" },
+    { "id": "desktop.without", "measure": "desktop", "subject": "Without prerendering", "value": 180, "unit": "ms" },
+    { "id": "desktop.with", "measure": "desktop", "subject": "Thane, prerendered", "value": 144, "unit": "ms" }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "app-size",
+  "title": "The size of a small app",
+  "measured": "The JavaScript a browser downloads for the same app in each framework, minified and gzipped.",
+  "run": "bench/defects/harness/sizes.ts",
+  "source": "https://github.com/thanejs/thane/blob/master/docs/comparison.md#size",
+  "date": "2026-12-26",
+  "dateMeans": "the day the table was read",
+  "sampleSize": 1,
+  "method": "/benchmarks/app-size#method",
+  "records": [
+    { "id": "counter.thane", "measure": "counter", "subject": "Thane", "value": 0.9, "unit": "KB" },
+    { "id": "counter.svelte", "measure": "counter", "subject": "Svelte", "version": "5", "value": 11.2, "unit": "KB" },
+    { "id": "counter.solid", "measure": "counter", "subject": "Solid", "version": "2.0", "value": 11.4, "unit": "KB" },
+    {
+      "id": "counter.reactivescript",
+      "measure": "counter",
+      "subject": "ReactiveScript",
+      "version": "0.3",
+      "value": 46.0,
+      "unit": "KB"
+    },
+    { "id": "counter.react", "measure": "counter", "subject": "React", "version": "19", "value": 66.0, "unit": "KB" },
+    { "id": "catalogue.thane", "measure": "catalogue", "subject": "Thane", "value": 5.9, "unit": "KB" },
+    {
+      "id": "catalogue.solid",
+      "measure": "catalogue",
+      "subject": "Solid",
+      "version": "2.0",
+      "value": 23.4,
+      "unit": "KB"
+    },
+    {
+      "id": "catalogue.reactivescript",
+      "measure": "catalogue",
+      "subject": "ReactiveScript",
+      "version": "0.3",
+      "value": 50.2,
+      "unit": "KB"
+    },
+    {
+      "id": "catalogue.react",
+      "measure": "catalogue",
+      "subject": "React",
+      "version": "19",
+      "value": 67.0,
+      "unit": "KB"
+    },
+    { "id": "cart.thane", "measure": "cart", "subject": "Thane", "value": 5.6, "unit": "KB" },
+    { "id": "cart.solid", "measure": "cart", "subject": "Solid", "version": "2.0", "value": 34.9, "unit": "KB" },
+    {
+      "id": "cart.reactivescript",
+      "measure": "cart",
+      "subject": "ReactiveScript",
+      "version": "0.3",
+      "value": 50.1,
+      "unit": "KB"
+    },
+    { "id": "cart.react", "measure": "cart", "subject": "React", "version": "19", "value": 67.3, "unit": "KB" },
+    { "id": "stock.thane", "measure": "stock", "subject": "Thane", "value": 5.4, "unit": "KB" },
+    { "id": "stock.solid", "measure": "stock", "subject": "Solid", "version": "2.0", "value": 22.8, "unit": "KB" },
+    {
+      "id": "stock.reactivescript",
+      "measure": "stock",
+      "subject": "ReactiveScript",
+      "version": "0.3",
+      "value": 49.9,
+      "unit": "KB"
+    },
+    { "id": "stock.react", "measure": "stock", "subject": "React", "version": "19", "value": 66.9, "unit": "KB" }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  { "id": "start", "title": "Start", "kind": "guide" },
+  { "id": "guide", "title": "Guide", "kind": "guide" },
+  { "id": "recipes", "title": "Recipes", "kind": "recipe" },
+  { "id": "reference", "title": "Reference", "kind": "reference" },
+  { "id": "concepts", "title": "Concepts", "kind": "concept" },
+  { "id": "migrate", "title": "Migrate", "kind": "migration" },
+  { "id": "agents", "title": "Agents", "kind": "guide" },
+  { "id": "project", "title": "Project", "kind": "page" }
+]

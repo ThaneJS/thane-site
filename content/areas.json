@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Components",
+    "href": "/docs/guide/components",
+    "text": "Functions that run once and return a template.",
+    "groups": ["Components"]
+  },
+  {
+    "title": "State",
+    "href": "/docs/guide/signals",
+    "text": "Signals, derived values, and stores that are plain modules.",
+    "groups": ["State"]
+  },
+  {
+    "title": "Templates",
+    "href": "/docs/guide/templates",
+    "text": "HTML in a tagged template, checked by TypeScript and compiled away.",
+    "groups": ["Templates", "Events"]
+  },
+  {
+    "title": "Loaded data",
+    "href": "/docs/guide/loading-data",
+    "text": "Async values that cancel what is out of date and show what failed.",
+    "groups": ["Loaded data", "Saving data"]
+  },
+  {
+    "title": "Forms",
+    "href": "/docs/guide/forms",
+    "text": "Fields bound both ways to typed state.",
+    "groups": ["Forms"]
+  },
+  {
+    "title": "Routing",
+    "href": "/docs/guide/routing",
+    "text": "Typed paths, guards, lazy pages, and a head for each page.",
+    "groups": ["Routing", "Head and SEO"]
+  },
+  {
+    "title": "Styling",
+    "href": "/docs/guide/styling",
+    "text": "Plain CSS files, scoped to their component.",
+    "groups": ["Styling"]
+  },
+  {
+    "title": "Prerendering",
+    "href": "/docs/guide/prerendering",
+    "text": "Pages written as HTML at build time, which the app then takes over.",
+    "groups": ["Rendering modes"]
+  },
+  {
+    "title": "Tooling",
+    "href": "/docs/reference/cli",
+    "text": "One command line for a dev server, the check and the build.",
+    "groups": ["Tooling", "Shipping"]
+  }
+]

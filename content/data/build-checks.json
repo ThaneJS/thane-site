@@ -1,0 +1,55 @@
+{
+  "id": "build-checks",
+  "title": "What the build refuses",
+  "measured": "Counted in Thane's own list of reactivity rules and error codes, and in the programs another checker rejects.",
+  "run": "docs/reactivity-rules.md and docs/lint-rules.md",
+  "source": "https://github.com/thanejs/thane/blob/master/docs/reactivity-rules.md",
+  "date": "2026-12-26",
+  "dateMeans": "the day the lists were counted",
+  "sampleSize": 1,
+  "method": "/benchmarks/what-the-build-refuses#method",
+  "records": [
+    {
+      "id": "rules",
+      "measure": "rules",
+      "subject": "Reactivity rules",
+      "value": 34,
+      "unit": "rules"
+    },
+    {
+      "id": "codes",
+      "measure": "codes",
+      "subject": "Error codes",
+      "value": 48,
+      "unit": "codes"
+    },
+    {
+      "id": "scenarios.refused",
+      "measure": "scenarios",
+      "subject": "Refused by the build",
+      "value": 40,
+      "unit": "programs"
+    },
+    {
+      "id": "scenarios.correct",
+      "measure": "scenarios",
+      "subject": "Builds, and is correct",
+      "value": 16,
+      "unit": "programs"
+    },
+    {
+      "id": "scenarios.misbehaves",
+      "measure": "scenarios",
+      "subject": "Builds, and misbehaves",
+      "value": 3,
+      "unit": "programs"
+    },
+    {
+      "id": "scenarios.no-equivalent",
+      "measure": "scenarios",
+      "subject": "No equivalent in Thane",
+      "value": 16,
+      "unit": "programs"
+    }
+  ]
+}

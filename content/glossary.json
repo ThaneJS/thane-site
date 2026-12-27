@@ -1,0 +1,227 @@
+[
+  {
+    "term": "abort signal",
+    "forms": ["abort signals", "AbortSignal"],
+    "definition": "The browser object that tells a request to stop. An async computed and a page's load function each get one for every run."
+  },
+  {
+    "term": "app shell",
+    "forms": ["app shells"],
+    "definition": "The component around every page, with the navigation and the outlet. It stays mounted while the pages change."
+  },
+  {
+    "term": "async computed",
+    "forms": ["async computeds"],
+    "definition": "A computed with an async function. It loads its value again when a signal it read changes, and is undefined until the first load ends."
+  },
+  {
+    "term": "binding",
+    "forms": ["bindings"],
+    "definition": "One place in a template that follows state: a text, an attribute, a class or an event. When a signal changes, only its bindings run."
+  },
+  {
+    "term": "chunk",
+    "forms": ["chunks"],
+    "definition": "A JavaScript file that the build splits off, such as one page, and that the browser loads when it needs it."
+  },
+  {
+    "term": "code splitting",
+    "forms": ["code-splitting"],
+    "definition": "Dividing the app's script into chunks, so that a visitor downloads the code of the pages they open."
+  },
+  {
+    "term": "component selector",
+    "forms": ["component selectors", "component's selector"],
+    "definition": "The name of a component's element, made from its variable: ProductCard is product-card. No two components of an app share one."
+  },
+  {
+    "term": "computed",
+    "forms": ["computeds"],
+    "definition": "A value worked out from signals. It is kept until one of them changes, and cannot be written."
+  },
+  {
+    "term": "content hash",
+    "forms": ["content hashes"],
+    "definition": "A short code in a file's name that changes with its content, so a browser may keep the file for as long as it likes."
+  },
+  {
+    "term": "content slot",
+    "forms": ["content slots"],
+    "definition": "A prop that holds markup. The parent passes a template, and the component decides where it goes."
+  },
+  {
+    "term": "diagnostic",
+    "forms": ["diagnostics"],
+    "definition": "One error or warning of the check: its place, its code, what is wrong and what to write instead."
+  },
+  {
+    "term": "effect",
+    "forms": [],
+    "definition": "A function that runs at once, and again whenever a signal it read has changed. It is for work outside the page's templates."
+  },
+  {
+    "term": "event modifier",
+    "forms": ["event modifiers"],
+    "definition": "A word after the event's name that changes how it is handled, as in @submit.prevent or @keydown.enter."
+  },
+  {
+    "term": "fragment",
+    "forms": ["fragments"],
+    "definition": "An html template held in a constant or passed as a prop, to be placed in another template."
+  },
+  {
+    "term": "gzip",
+    "forms": ["gzipped"],
+    "definition": "The compression most servers use for text files. Download sizes are given after it, because that is what travels."
+  },
+  {
+    "term": "host element",
+    "forms": ["host elements"],
+    "definition": "The element a component renders into, named after it. Its stylesheet reaches it as :host, and its setup as root."
+  },
+  {
+    "term": "hot update",
+    "forms": ["hot updates"],
+    "definition": "A change that the dev server puts into the open page without a reload, so that what you typed and opened stays."
+  },
+  {
+    "term": "hydration",
+    "forms": ["hydrate", "hydrates"],
+    "definition": "In other frameworks, making server-rendered HTML work by matching it node by node with the app's own. Thane has take-over in its place."
+  },
+  {
+    "term": "light DOM",
+    "forms": [],
+    "definition": "The ordinary tree of the document. Thane's components render into it, and none of them has a shadow root."
+  },
+  {
+    "term": "linked signal",
+    "forms": ["linked signals"],
+    "definition": "A signal that starts from other state, can be written, and starts again when that state changes."
+  },
+  {
+    "term": "lint rule",
+    "forms": ["lint rules"],
+    "definition": "A check for a pattern that compiles and goes wrong. Its severity can be set in the config file."
+  },
+  {
+    "term": "list key",
+    "forms": ["list keys"],
+    "definition": "What tells one row of a list from another, such as its id. With it, a row keeps its elements when the order changes."
+  },
+  {
+    "term": "list row",
+    "forms": ["list rows"],
+    "definition": "The template that repeat draws for each item. It is one element, or one call of a component."
+  },
+  {
+    "term": "load function",
+    "forms": ["load functions"],
+    "definition": "The function of a page that fetches its data before the page shows. The page before it stays on screen meanwhile."
+  },
+  {
+    "term": "minify",
+    "forms": ["minified", "minification"],
+    "definition": "To make code shorter without changing what it does: short names, no spaces, no comments."
+  },
+  {
+    "term": "optimistic value",
+    "forms": ["optimistic values", "optimistic update", "optimistic updates"],
+    "definition": "What the page shows while a save is on its way, as if it had worked. It is taken back when the save fails."
+  },
+  {
+    "term": "page head",
+    "forms": ["page heads"],
+    "definition": "A page's title, description and link preview: what stands in the head of its HTML file."
+  },
+  {
+    "term": "prerendering",
+    "forms": ["prerender", "prerendered", "prerenders"],
+    "definition": "Writing each page's content into its HTML file during the build, so that it shows before any script has run."
+  },
+  {
+    "term": "prop",
+    "forms": ["props"],
+    "definition": "A value that a parent passes to a component. A signal prop is passed as the signal, without calling it."
+  },
+  {
+    "term": "reactive mistake",
+    "forms": ["reactive mistakes"],
+    "definition": "Code that is valid TypeScript and leaves the page wrong, such as a value read once that should have followed its signal."
+  },
+  {
+    "term": "ref",
+    "forms": ["refs"],
+    "definition": "A handle to one element of a template, for focus, measuring or a DOM library. Its element is there from onMount on."
+  },
+  {
+    "term": "route",
+    "forms": ["routes"],
+    "definition": "One entry of the route table: a path pattern, the page it opens, and what the page's head says."
+  },
+  {
+    "term": "route guard",
+    "forms": ["route guards"],
+    "definition": "The canEnter function of a route. It lets a visit through, refuses it, or sends it to another path."
+  },
+  {
+    "term": "route pattern",
+    "forms": ["route patterns"],
+    "definition": "A path with names in it, such as /teas/:id. Links and pages are typed by it."
+  },
+  {
+    "term": "router outlet",
+    "forms": ["router outlets"],
+    "definition": "The router-outlet element in the shell's template. The page of the current route is put into it."
+  },
+  {
+    "term": "scoped style",
+    "forms": ["scoped styles"],
+    "definition": "A component's own CSS. The build prefixes each rule with the component's class, so it applies inside that component alone."
+  },
+  {
+    "term": "server rendering",
+    "forms": ["server-side rendering", "SSR"],
+    "definition": "Making a page's HTML on a server for each request. Thane does not do it: it prerenders at build time."
+  },
+  {
+    "term": "setup function",
+    "forms": ["setup functions"],
+    "definition": "The function given to defineComponent. It runs once for each instance, makes the state, and returns the template."
+  },
+  {
+    "term": "signal",
+    "forms": ["signals"],
+    "definition": "A value that tells what reads it when it changes. Call it to read it, and call it with a value to write it."
+  },
+  {
+    "term": "store",
+    "forms": ["stores"],
+    "definition": "A module that exports signals and the functions that change them. Any component that imports it shares the same state."
+  },
+  {
+    "term": "take-over",
+    "forms": [],
+    "definition": "The moment a prerendered page becomes the app: the app's own content replaces the written content in one step."
+  },
+  {
+    "term": "template",
+    "forms": ["templates"],
+    "definition": "HTML in an html tagged literal, with a binding at each place where a value goes. The compiler turns it into DOM code."
+  },
+  {
+    "term": "tree shaking",
+    "forms": ["tree-shaking", "tree-shaken"],
+    "definition": "Leaving out of a build whatever the app does not import or use."
+  },
+  {
+    "term": "two-way binding",
+    "forms": ["two-way bindings"],
+    "definition": "A form field and a signal that follow each other, written bind:value or bind:checked."
+  },
+  {
+    "term": "virtual DOM",
+    "forms": [],
+    "definition": "A copy of the page in memory that some frameworks compare with the last one to find what changed. Thane has none."
+  }
+]

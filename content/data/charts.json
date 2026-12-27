@@ -1,0 +1,108 @@
+[
+  {
+    "id": "speed",
+    "dataset": "js-framework-benchmark",
+    "title": "Time for nine table operations",
+    "form": "bars",
+    "measures": ["score"],
+    "unit": "times the fastest entry",
+    "decimals": 2,
+    "better": "lower",
+    "measured": "The weighted mean of nine operations on a table of rows. 1.00 is the fastest entry of all.",
+    "choose": true
+  },
+  {
+    "id": "download-size",
+    "dataset": "js-framework-benchmark",
+    "title": "Download size of the benchmark app",
+    "form": "bars",
+    "measures": ["size"],
+    "unit": "KB",
+    "decimals": 1,
+    "better": "lower",
+    "measured": "All files of the same app, compressed with Brotli.",
+    "choose": true
+  },
+  {
+    "id": "first-paint",
+    "dataset": "js-framework-benchmark",
+    "title": "Time to the first paint of the benchmark app",
+    "form": "bars",
+    "measures": ["first-paint"],
+    "unit": "ms",
+    "decimals": 0,
+    "better": "lower",
+    "measured": "From the start of the page to the first pixels of the app.",
+    "choose": true
+  },
+  {
+    "id": "nine-operations",
+    "dataset": "js-framework-benchmark",
+    "title": "Each of the nine operations",
+    "form": "multiples",
+    "measures": ["operations"],
+    "unit": "ms",
+    "decimals": 1,
+    "better": "lower",
+    "measured": "The median time of each operation, script and paint together.",
+    "choose": true
+  },
+  {
+    "id": "counter-size",
+    "dataset": "app-size",
+    "title": "A counter, minified and gzipped",
+    "form": "bars",
+    "measures": ["counter"],
+    "unit": "KB",
+    "decimals": 1,
+    "better": "lower",
+    "measured": "The least that each framework ships: one component with one number."
+  },
+  {
+    "id": "agent-cost",
+    "dataset": "agent-benchmark",
+    "title": "What a coding agent costs to build one app",
+    "form": "range",
+    "measures": ["cost"],
+    "prefix": "$",
+    "unit": "US dollars",
+    "decimals": 2,
+    "better": "lower",
+    "measured": "The dot is the median of three sessions, and the line runs from the least to the most."
+  },
+  {
+    "id": "agent-script",
+    "dataset": "agent-benchmark",
+    "title": "Script that the agent-built app sends",
+    "form": "bars",
+    "measures": ["script"],
+    "unit": "KiB",
+    "decimals": 0,
+    "better": "lower",
+    "measured": "The script of the home page of the finished app. Medians of three sessions."
+  },
+  {
+    "id": "agent-rounds",
+    "dataset": "agent-benchmark",
+    "title": "The cost of a Thane session over six rounds",
+    "form": "range",
+    "measures": ["rounds"],
+    "order": "given",
+    "prefix": "$",
+    "unit": "US dollars",
+    "decimals": 2,
+    "better": "lower",
+    "measured": "Three sessions a round. After each round, what its sessions had run into was fixed or written down."
+  },
+  {
+    "id": "prerendering",
+    "dataset": "prerendering",
+    "title": "First content on a slow phone",
+    "form": "bars",
+    "measures": ["phone"],
+    "unit": "ms",
+    "decimals": 0,
+    "better": "lower",
+    "measured": "First contentful paint on the slow mobile link and processor that Lighthouse measures with."
+  }
+]

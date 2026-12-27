@@ -1,0 +1,720 @@
+{
+  "THANE400": {
+    "title": "a component that is a default export",
+    "description": "A component's element is named after its export, and a default export has no name. Write export const TipCalculator = defineComponent(…).",
+    "keywords": [
+      "export default component",
+      "default export",
+      "anonymous component",
+      "export default function App",
+      "Vue single file component export default",
+      "selector from the name"
+    ]
+  },
+  "THANE403": {
+    "title": "a template used as a value",
+    "description": "A template from a function, in a let or in an object shows nothing. Make it a const fragment, or a component when it takes values.",
+    "keywords": [
+      "render function",
+      "renderItem",
+      "function that returns html",
+      "function that returns JSX",
+      "let template",
+      "template in an object",
+      "Svelte snippet",
+      "TemplateResult",
+      "template shows nothing"
+    ]
+  },
+  "THANE404": {
+    "title": "a ternary, && or map() of templates",
+    "description": "JavaScript's own conditions and loops do not make markup in a template. Write when() for a choice and repeat() for a list.",
+    "keywords": [
+      "conditional rendering",
+      "ternary",
+      "&& in a template",
+      "short circuit",
+      "items.map",
+      "list rendering",
+      "v-if",
+      "v-for",
+      "{#if}",
+      "{#each}",
+      "Show",
+      "For",
+      "@if",
+      "@for",
+      "false shown on the page"
+    ]
+  },
+  "THANE405": {
+    "title": "a variable that picks a template",
+    "description": "The build cannot tell which template a variable will hold, so neither would show. Choose with when(), in the template that shows it.",
+    "keywords": [
+      "const content = condition ? a : b",
+      "element variable",
+      "conditional template",
+      "conditional css",
+      "stylesheet chosen by a condition",
+      "let content in a render function"
+    ]
+  },
+  "THANE408": {
+    "title": "a component that is not a const",
+    "description": "The build turns export const Name = defineComponent(…) into the component. A let, a property of an object or a wrapped call is refused.",
+    "keywords": [
+      "export let",
+      "export var",
+      "React.memo",
+      "forwardRef",
+      "higher order component",
+      "HOC",
+      "wrapped component",
+      "component in an object",
+      "component factory"
+    ]
+  },
+  "THANE409": {
+    "title": "a component with a second name",
+    "description": "The element takes the name of the const. An alias, a default export beside it or a selector of your own is refused: export it once, by name.",
+    "keywords": [
+      "export { A as B }",
+      "export default beside a named export",
+      "rename a component",
+      "custom selector",
+      "customElements.define",
+      "Angular selector",
+      "tag name of a component"
+    ]
+  },
+  "THANE411": {
+    "title": "two apps mounted in one element",
+    "description": "Two mount() calls without a target both go into the body. Give each app an element of its own, or put both components into one app.",
+    "keywords": [
+      "createRoot twice",
+      "createApp twice",
+      "mount twice",
+      "several roots",
+      "micro frontend",
+      "document.body",
+      "mount target",
+      "bootstrapApplication"
+    ]
+  },
+  "THANE412": {
+    "title": "an early return in the setup",
+    "description": "A setup runs once and gives one template, so an early return for loading would stay for good. Return once, and choose with when().",
+    "keywords": [
+      "early return",
+      "if (loading) return",
+      "return null",
+      "two returns",
+      "guard in a component",
+      "conditional return",
+      "loading state",
+      "Solid early return"
+    ]
+  },
+  "THANE413": {
+    "title": "html imported under another name",
+    "description": "The build finds html, css, when and repeat by their names. Import them as they are called: a renamed or namespaced tag is never compiled.",
+    "keywords": [
+      "import as",
+      "import * as thane",
+      "namespace import",
+      "h function",
+      "rename an import",
+      "name clash with html",
+      "lit html"
+    ]
+  },
+  "THANE414": {
+    "title": "a signal without its call",
+    "description": "A signal is a function, and its call gives the value. Without it the page shows source code, a condition is always true and a text is wrong.",
+    "keywords": [
+      "function source in the page",
+      "() => shown as text",
+      "[object Object]",
+      "signal always true",
+      "missing parentheses",
+      "useState value",
+      "ref unwrapping",
+      "$state",
+      "createSignal getter",
+      "count instead of count()",
+      "JSON.stringify leaves out a signal"
+    ]
+  },
+  "THANE415": {
+    "title": "a hook that Thane does not have",
+    "description": "A setup returns template, styles, onMount and onDestroy, and nothing reads another key. A hook called onMounted would never run.",
+    "keywords": [
+      "onMounted",
+      "onUnmounted",
+      "componentDidMount",
+      "ngOnInit",
+      "ngOnDestroy",
+      "connectedCallback",
+      "lifecycle hook does not run",
+      "misspelled hook",
+      "unknown key"
+    ]
+  },
+  "THANE417": {
+    "title": "a value read once in the setup",
+    "description": "A setup runs once, so const total = hours() * 45 keeps its first value. Make it a computed(), and read a prop where it is shown.",
+    "keywords": [
+      "component does not update",
+      "value is stale",
+      "destructured props",
+      "props lose reactivity",
+      "let as state",
+      "derived state",
+      "useMemo",
+      "$derived",
+      "createMemo",
+      "copy a prop into state",
+      "effect that sets state",
+      "useEffect setState"
+    ]
+  },
+  "THANE418": {
+    "title": "a write inside a computed",
+    "description": "A computed() works out a value and changes nothing else. Make what it wrote a computed() of its own, or write it where the change is made.",
+    "keywords": [
+      "side effect in computed",
+      "set state in useMemo",
+      "state_unsafe_mutation",
+      "write in $derived",
+      "vue/no-side-effects-in-computed-properties",
+      "signal write in computed not allowed",
+      "createMemo side effect"
+    ]
+  },
+  "THANE419": {
+    "title": "a write to a computed",
+    "description": "A computed follows the signals it reads and has no value of its own to set. Write one of those signals, or use linked() for a value that is edited.",
+    "keywords": [
+      "set a computed",
+      "writable computed",
+      "computed value is readonly",
+      "Expected 0 arguments, but got 1",
+      "TS2554",
+      "ReadonlySignal",
+      "linkedSignal",
+      "computed with get and set"
+    ]
+  },
+  "THANE420": {
+    "title": "a load whose failure is not shown",
+    "description": "When the request fails, the page would stay empty or on its loading text. Add a failed template to when(), or show the computed's error().",
+    "keywords": [
+      "error state",
+      "loading forever",
+      "useQuery isError",
+      "ErrorBoundary",
+      "Suspense",
+      "createResource error",
+      "{:catch}",
+      "resource error",
+      "unhandled fetch error",
+      "retry"
+    ]
+  },
+  "THANE421": {
+    "title": "an action whose failure is not shown",
+    "description": "A call of an action never rejects, so a save that fails looks like one that worked. Show its error(), and ask await save() whether it went well.",
+    "keywords": [
+      "try catch around an action",
+      "save failed",
+      "form submit error",
+      "useMutation onError",
+      "useActionState",
+      "catch never runs",
+      "unhandled rejection",
+      "console.error in a catch"
+    ]
+  },
+  "THANE422": {
+    "title": "a write of a value from before an await",
+    "description": "While a save waits, another click may write the signal, and an old copy undoes that. Read the signal again after the await: count(count() + 1).",
+    "keywords": [
+      "stale closure",
+      "lost update",
+      "race condition",
+      "double click",
+      "setCount(count + 1)",
+      "functional update",
+      "rollback after a failed save",
+      "read after await"
+    ]
+  },
+  "THANE423": {
+    "title": "a signal written when a promise settles",
+    "description": "Written by hand in then() or after an await, a late answer replaces a newer one. Load with computed(async …), and save with action(async …).",
+    "keywords": [
+      "fetch in useEffect",
+      "fetch in onMounted",
+      "fetch in onMount",
+      "setState after await",
+      "then(setData)",
+      "loading flag",
+      "race condition in a search",
+      "old response arrives last",
+      "async function in a component",
+      "subscribe and set"
+    ]
+  },
+  "THANE424": {
+    "title": "a fetch without its signal",
+    "description": "An async computed that runs again would leave its old request going. Take the signal it is given and pass it on: fetch(url, { signal }).",
+    "keywords": [
+      "AbortController",
+      "abort a request",
+      "cancel fetch",
+      "request for each keystroke",
+      "useEffect cleanup abort",
+      "onWatcherCleanup",
+      "getAbortSignal",
+      "abortSignal in resource",
+      "debounce a search"
+    ]
+  },
+  "THANE425": {
+    "title": "an optimistic value outside an action",
+    "description": "An optimistic value goes back when its save fails, and an action knows when that is. Call optimistic() in the function given to action().",
+    "keywords": [
+      "optimistic update",
+      "useOptimistic",
+      "onMutate",
+      "rollback",
+      "optimistic UI",
+      "optimistic in a handler",
+      "optimistic in a helper function"
+    ]
+  },
+  "THANE426": {
+    "title": "a stream in an async computed",
+    "description": "An async computed gives one value for each run, and a stream has no last one. Write its values to a signal, from an effect() that opens it.",
+    "keywords": [
+      "for await",
+      "async generator",
+      "async function*",
+      "WebSocket",
+      "EventSource",
+      "server sent events",
+      "Observable",
+      "rxResource",
+      "live data",
+      "await using"
+    ]
+  },
+  "THANE427": {
+    "title": "an async computed that does not wait",
+    "description": "One async computed reads undefined from another until that has loaded. Wait for it with await order.load(), which also passes its failure on.",
+    "keywords": [
+      "dependent queries",
+      "request waterfall",
+      "undefined on the first run",
+      "enabled option of useQuery",
+      "chained requests",
+      "await another computed",
+      "createResource source"
+    ]
+  },
+  "THANE428": {
+    "title": "a cleanup returned from an effect",
+    "description": "React calls the function that an effect returns, and Thane does not, so the timer would run on. Register it with onCleanup(() => …) instead.",
+    "keywords": [
+      "useEffect cleanup",
+      "return () => clearInterval",
+      "$effect teardown",
+      "onMount returns a function",
+      "removeEventListener",
+      "memory leak",
+      "timer keeps running",
+      "unsubscribe",
+      "onCleanup",
+      "DestroyRef"
+    ]
+  },
+  "THANE429": {
+    "title": "an async function given by name",
+    "description": "computed(loadUser) does not follow a signal that loadUser reads after its first await. Write the async function in the computed() call.",
+    "keywords": [
+      "computed(fetchUser)",
+      "function reference",
+      "signal read after await",
+      "dependencies lost after await",
+      "async tracking",
+      "queryFn",
+      "extract a loader function"
+    ]
+  },
+  "THANE430": {
+    "title": "an optimistic value from an old read",
+    "description": "An optimistic value worked out from likes() covers any newer value that loads. Give optimistic() a function of the value it covers.",
+    "keywords": [
+      "optimistic counter",
+      "optimistic like button",
+      "useOptimistic reducer",
+      "setQueryData updater",
+      "functional update",
+      "stale optimistic value"
+    ]
+  },
+  "THANE431": {
+    "title": "a computed above what it reads",
+    "description": "A computed() works out its first value as it is made, so a const it reads has to be declared above it. Swap the lines, or the read throws.",
+    "keywords": [
+      "Cannot access before initialization",
+      "ReferenceError",
+      "temporal dead zone",
+      "TDZ",
+      "order of declarations",
+      "circular computed",
+      "two computeds that read each other"
+    ]
+  },
+  "THANE432": {
+    "title": "a signal made inside a computed",
+    "description": "Each run of the computed() makes the signal again, and what was written to it is lost. Make it once, together with the item it belongs to.",
+    "keywords": [
+      "signal per row",
+      "state resets",
+      "checkbox loses its state",
+      "effect in computed",
+      "nested signals",
+      "createSignal in createMemo",
+      "useState in a loop",
+      "ref in computed"
+    ]
+  },
+  "THANE433": {
+    "title": "braces of JSX or Vue in a template",
+    "description": "{name} and {{ name }} are plain text in an html template, and so is markup in a string. Write ${name()} for a value and html`…` for markup.",
+    "keywords": [
+      "curly braces shown on the page",
+      "mustache syntax",
+      "interpolation",
+      "{{ }}",
+      "{#if}",
+      "{#each}",
+      "@if",
+      "@for",
+      "map join",
+      "tags shown as text",
+      "onclick=\"save()\""
+    ]
+  },
+  "THANE434": {
+    "title": "an array or object changed in place",
+    "description": "push(), sort() and item.done = true leave a signal with the value it had, so nothing updates. Write a new array or object to the signal.",
+    "keywords": [
+      "list does not update",
+      "push to state",
+      "mutate state",
+      "immutable update",
+      "splice",
+      "sort in place",
+      "Vue reactive array",
+      "$state proxy",
+      "createStore produce",
+      "immer",
+      "Map and Set in a signal"
+    ]
+  },
+  "THANE435": {
+    "title": "an effect that sets itself off",
+    "description": "An effect that adds to what it reads starts itself again, without end. Read the signal with untrack(), or write it in the handler.",
+    "keywords": [
+      "infinite loop",
+      "Maximum update depth exceeded",
+      "Too many re-renders",
+      "effect_update_depth_exceeded",
+      "Maximum recursive updates exceeded",
+      "useEffect loop",
+      "circular effect",
+      "untrack",
+      "untracked"
+    ]
+  },
+  "THANE436": {
+    "title": "a load kept in an action",
+    "description": "An async computed() keeps track of loading, failures and late answers. An action that the app calls leaves them to you. Refresh with reload().",
+    "keywords": [
+      "load on mount",
+      "fetch on page load",
+      "Pinia action that fetches",
+      "Redux thunk",
+      "store.load()",
+      "ngOnInit fetch",
+      "initial data",
+      "refresh a list after saving"
+    ]
+  },
+  "THANE437": {
+    "title": "a link to a page that is not there",
+    "description": "The href is a path that none of the app's routes has. Correct it or add its route, and give a path that the server answers rel=\"external\".",
+    "keywords": [
+      "dead link",
+      "broken link",
+      "404",
+      "typo in href",
+      "typed routes",
+      "typed links",
+      "routerLink",
+      "router-link",
+      "NavLink",
+      "link to an API route"
+    ]
+  },
+  "THANE438": {
+    "title": "a component styled by a class",
+    "description": "A child component is an element of its own name and has no class for you. Write price-tag { … } in the parent, or :host in the child itself.",
+    "keywords": [
+      "style a child component",
+      "child styles not applied",
+      ":deep",
+      "::ng-deep",
+      ":global",
+      ":host",
+      "className on a component",
+      "scoped css",
+      "css modules",
+      "._app-icon"
+    ]
+  },
+  "THANE006": {
+    "title": "an attribute of another framework",
+    "description": "className, onClick, v-if and :src do nothing in a template, which is HTML. Write class, @click=${…}, when() and src=${…}.",
+    "keywords": [
+      "className",
+      "htmlFor",
+      "onClick",
+      "onChange",
+      "v-if",
+      "v-for",
+      "v-model",
+      "v-bind",
+      ":src",
+      ":class",
+      "on:click",
+      "bind:this",
+      "(click)",
+      "[src]",
+      "[(ngModel)]",
+      "*ngIf",
+      "dangerouslySetInnerHTML",
+      "innerHTML",
+      "classList",
+      "key",
+      "ref",
+      "?disabled",
+      ".value"
+    ]
+  },
+  "THANE007": {
+    "title": "a row with more than one element",
+    "description": "repeat() moves and removes a row by its one element. Wrap two of them in a <div>, put a when() inside the element, or filter the list.",
+    "keywords": [
+      "fragment in a list",
+      "React.Fragment key",
+      "<> in map",
+      "dt and dd",
+      "two table rows for one item",
+      "template v-for",
+      "when() as a row",
+      "hide rows of a list"
+    ]
+  },
+  "THANE009": {
+    "title": "markup the browser reads differently",
+    "description": "<div />, <Badge />, a <div> in a <p> or text in a <textarea> do not become what was written. Close the tag, call the component, bind the value.",
+    "keywords": [
+      "self closing div",
+      "<Component />",
+      "component as a tag",
+      "textarea value",
+      "validateDOMNesting",
+      "div inside p",
+      "tr outside a table",
+      "unclosed tag",
+      "duplicate attribute",
+      "slot element",
+      "hydration mismatch",
+      "JSX fragment <>"
+    ]
+  },
+  "THANE010": {
+    "title": "a row or options outside the call",
+    "description": "({ title }) => …, a row function given by name and options in a variable cannot be read. Write (book) => html`…` and { key: 'id' } in the call.",
+    "keywords": [
+      "destructure the item",
+      "destructuring in map",
+      "renderItem function",
+      "row with a body in braces",
+      "typed row parameter",
+      "keyExtractor",
+      "trackBy",
+      "key function as an argument",
+      "repeat options"
+    ]
+  },
+  "THANE011": {
+    "title": "an empty template that is no element",
+    "description": "What repeat() shows for an empty list is put in and taken out as one element. Wrap the text in an <li>, and leave ${…} out of it.",
+    "keywords": [
+      "empty state",
+      "no results",
+      "@empty",
+      "{:else} of each",
+      "fallback of For",
+      "ListEmptyComponent",
+      "text as the empty template",
+      "count in the empty message"
+    ]
+  },
+  "THANE012": {
+    "title": "a variable with a name of the compiler",
+    "description": "The compiled component has variables such as _subs, and a template that reads yours would get the compiler's. Choose a name without the underscore.",
+    "keywords": [
+      "underscore name",
+      "private variable",
+      "leading underscore",
+      "_subs",
+      "_el",
+      "reserved name",
+      "name clash with generated code"
+    ]
+  },
+  "THANE013": {
+    "title": "two components with one name",
+    "description": "A component's name makes its element and scopes its styles, so two called Row would share both. Rename one of them, for example to ReturnRow.",
+    "keywords": [
+      "duplicate component name",
+      "same component name in two files",
+      "selector collision",
+      "custom element already defined",
+      "local component",
+      "UICard and UiCard",
+      "Row",
+      "Item"
+    ]
+  },
+  "THANE014": {
+    "title": "a when() without its template",
+    "description": "Each branch of when() is a template, and not a string or a function that takes nothing. Write when(open(), html`…`, html`…`).",
+    "keywords": [
+      "when() with a function",
+      "() => html",
+      "lit when directive",
+      "Show fallback",
+      "when with one argument",
+      "nested when",
+      "pending option",
+      "loading template",
+      "else branch"
+    ]
+  },
+  "THANE015": {
+    "title": "an event or modifier that is unknown",
+    "description": "@keyDown waits for an event that never comes, and @submit.prevnet prevents nothing. Write the event in lower case, with a modifier that exists.",
+    "keywords": [
+      "onKeyDown",
+      "camelCase event",
+      "event does not fire",
+      "@submit.prevent",
+      "event modifiers",
+      "keyup.enter",
+      "passive and prevent",
+      "v-on modifiers",
+      "|preventDefault"
+    ]
+  },
+  "THANE016": {
+    "title": "a value alone in a tag",
+    "description": "Between the attributes, ${…} is the place of a ref(). Give an attribute its name, disabled=${sent()}, and write a when() in the content.",
+    "keywords": [
+      "conditional attribute",
+      "disabled as text",
+      "attribute spread",
+      "{...props}",
+      "dynamic attribute",
+      "ref in a list",
+      "ref in v-for",
+      "boolean attribute",
+      "nothing in lit"
+    ]
+  },
+  "THANE017": {
+    "title": "a bind: or class: that is not there",
+    "description": "Thane has bind:value, bind:checked and class:name=${…}. A radio button takes checked and @change, and a class with ${…} no toggles beside it.",
+    "keywords": [
+      "bind:group",
+      "bind:this",
+      "bind:text",
+      "radio buttons",
+      "v-model on a radio",
+      "bind:files",
+      "class:active without a value",
+      "class and class:name together",
+      "ngClass",
+      "two way binding"
+    ]
+  },
+  "THANE018": {
+    "title": "a signal that may be missing",
+    "description": "props.count?.() would follow a signal that is not there. Read it in a branch: when(props.count, (count) => html`${count()}`).",
+    "keywords": [
+      "optional signal prop",
+      "optional chaining call",
+      "?.()",
+      "props.label && props.label()",
+      "undefined signal",
+      "find() returns undefined",
+      "optional prop",
+      "signal in a list item"
+    ]
+  },
+  "THANE200": {
+    "title": "no tsconfig.json",
+    "description": "The type check tells the build which values are signals, and it needs a tsconfig.json that it can read. Add one that extends thane/tsconfig.json.",
+    "keywords": [
+      "tsconfig not found",
+      "missing tsconfig",
+      "invalid tsconfig",
+      "jsconfig.json",
+      "set up a project by hand",
+      "thane/tsconfig.json"
+    ],
+    "noExample": "It is about the project and not about a component: a build or `thane check` in a folder whose `tsconfig.json` is missing, or is no valid JSON. Create the file with `{ \"extends\": \"thane/tsconfig.json\" }` in it, which is what `thane init` writes."
+  },
+  "THANE202": {
+    "title": "a fault in the compiler itself",
+    "description": "The compiler stopped on source that it should have handled. The fault is Thane's and not yours: report it, with the template it stopped on.",
+    "keywords": [
+      "compiler crash",
+      "internal error",
+      "internal compiler error",
+      "bug in Thane",
+      "report an issue",
+      "plugin error"
+    ],
+    "noExample": "No source is supposed to cause it, so there is nothing to show: an example that did would be a bug to mend. Take the template it names apart until the build passes again, and [report the smallest part that fails](https://github.com/thanejs/thane/issues)."
+  },
+  "THANE203": {
+    "title": "a file that tsconfig.json leaves out",
+    "description": "The build compiles a file that the type check did not read. Add its folder to include in tsconfig.json, beside src and .thane/types.",
+    "keywords": [
+      "include in tsconfig",
+      "entry outside src",
+      "app folder",
+      "file is not under rootDir",
+      "TS6059",
+      "monorepo package",
+      "not listed within the file list of project"
+    ],
+    "noExample": "It needs a project whose code is outside `src/`, such as an entry at `app/main.ts`, with a `tsconfig.json` that does not name that folder. Add `\"app/**/*.ts\"` to `include`, and keep the two entries that `thane/tsconfig.json` has."
+  }
+}

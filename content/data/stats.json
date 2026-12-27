@@ -1,0 +1,93 @@
+[
+  {
+    "id": "speed",
+    "figure": {
+      "record": "js-framework-benchmark/score.thane"
+    },
+    "decimals": 2,
+    "suffix": "×",
+    "sentence": "the time of the fastest entry, over nine operations of the public benchmark. Hand-written JavaScript scores {js-framework-benchmark/score.vanilla-javascript}, and React {js-framework-benchmark/score.react}.",
+    "href": "/benchmarks/js-framework-benchmark"
+  },
+  {
+    "id": "size",
+    "figure": {
+      "ratio": ["js-framework-benchmark/size.react", "js-framework-benchmark/size.thane"]
+    },
+    "decimals": 0,
+    "round": "down",
+    "suffix": "×",
+    "sentence": "less to download than React for the same benchmark app: {js-framework-benchmark/size.thane} KB against {js-framework-benchmark/size.react} KB.",
+    "href": "/benchmarks/js-framework-benchmark"
+  },
+  {
+    "id": "agents",
+    "figure": {
+      "record": "agent-benchmark/cost.thane"
+    },
+    "decimals": 2,
+    "prefix": "$",
+    "sentence": "for a coding agent to build a complete app. The same app costs ${agent-benchmark/cost.angular} in Angular and ${agent-benchmark/cost.next-js} in Next.js.",
+    "href": "/benchmarks/agents"
+  },
+  {
+    "id": "rules",
+    "figure": {
+      "record": "build-checks/rules"
+    },
+    "decimals": 0,
+    "sentence": "numbered rules for reactive code. The build refuses what breaks them, and prints the line to write instead.",
+    "href": "/benchmarks/what-the-build-refuses"
+  },
+  {
+    "id": "first-paint",
+    "figure": {
+      "ratio": ["js-framework-benchmark/first-paint.react", "js-framework-benchmark/first-paint.thane"]
+    },
+    "decimals": 0,
+    "round": "down",
+    "suffix": "×",
+    "sentence": "sooner to the first paint than React in the benchmark app: {js-framework-benchmark/first-paint.thane} ms against {js-framework-benchmark/first-paint.react} ms.",
+    "href": "/benchmarks/js-framework-benchmark"
+  },
+  {
+    "id": "counter",
+    "figure": {
+      "record": "app-size/counter.thane"
+    },
+    "decimals": 1,
+    "suffix": " KB",
+    "sentence": "for a counter, all of it: component, runtime and styles. React's is {app-size/counter.react} KB.",
+    "href": "/benchmarks/app-size"
+  },
+  {
+    "id": "agent-script",
+    "figure": {
+      "record": "agent-benchmark/script.thane"
+    },
+    "decimals": 0,
+    "suffix": " KiB",
+    "sentence": "of script in the app an agent builds with Thane. The same app sends {agent-benchmark/script.next-js} KiB in Next.js.",
+    "href": "/benchmarks/agents"
+  },
+  {
+    "id": "refused",
+    "figure": {
+      "record": "build-checks/scenarios.refused"
+    },
+    "decimals": 0,
+    "suffix": " of 75",
+    "sentence": "programs that another checker rejects are refused by Thane too. {build-checks/scenarios.correct} build and are correct, {build-checks/scenarios.misbehaves} build and misbehave, and {build-checks/scenarios.no-equivalent} need something Thane does not have.",
+    "href": "/benchmarks/what-the-build-refuses"
+  },
+  {
+    "id": "prerendering",
+    "figure": {
+      "record": "prerendering/phone.with"
+    },
+    "decimals": 0,
+    "suffix": " ms",
+    "sentence": "to the first content of a prerendered page on a slow phone. Without prerendering it is {prerendering/phone.without} ms.",
+    "href": "/benchmarks/prerendering"
+  }
+]
