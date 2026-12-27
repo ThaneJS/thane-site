@@ -1,0 +1,55 @@
+{
+  "name": "thane-site",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The Thane website: promo pages, tutorial, docs, examples, playground and benchmarks, built with Thane",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "bun": "1.5.0"
+  },
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build": "bun scripts/build.ts",
+    "serve": "bun scripts/serve.ts",
+    "check": "bun scripts/check.ts",
+    "gates": "bun scripts/gates.ts",
+    "test": "bun test tests/unit",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "test:built": "bun test tests/built",
+    "test:looks": "playwright test -c tests/looks/playwright.config.ts",
+    "test:apps": "playwright test -c tests/apps/playwright.config.ts",
+    "typecheck": "thane check && tsc --noEmit -p scripts/tsconfig.json",
+    "format": "prettier --write --log-level warn .",
+    "format:check": "prettier --check .",
+    "links": "bun scripts/external-links.ts",
+    "refresh:thane": "bun scripts/refresh/thane.ts && bun scripts/refresh/agent-benchmark.ts && bun scripts/refresh/build-checks.ts"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/common": "1.5.7",
+    "@lezer/highlight": "1.2.5",
+    "@typescript/typescript-wasip1-wasm": "7.1.2",
+    "thane": "0.3.0",
+    "typescript": "7.1.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/archivo": "6.0.0",
+    "@fontsource-variable/geist-mono": "6.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/bun": "1.5.0",
+    "marked": "18.4.4",
+    "prettier": "3.9.6",
+    "shiki": "4.8.2"
+  }
+}

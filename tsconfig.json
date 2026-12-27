@@ -1,0 +1,10 @@
+{
+  "extends": "thane/tsconfig.json",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
+  // The examples are projects of their own, and their routes are not the site's
+  // The playground's compiler and frame run beside the app: `scripts/tsconfig.json` has them
+  "exclude": ["src/playground"],
+  "include": ["src/**/*.ts", ".thane/types/client.d.ts", ".thane/types/router/src/**/*.d.ts"]
+}

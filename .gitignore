@@ -1,0 +1,7 @@
+node_modules
+dist
+.thane
+.build
+*.log
+project/findings
+project/private-words.txt
