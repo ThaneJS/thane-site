@@ -6,7 +6,7 @@ group: Templates
 order: 100
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE017]
 comingFrom:
   react: "`className` with a helper such as `clsx`. A `style` is text here, and not an object."

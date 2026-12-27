@@ -1,8 +1,8 @@
 ---
-title: Upgrade from 0.2.0 to 0.3.0
-description: Move an app from Thane 0.2.0 to 0.3.0 in eleven steps, with the old and the new form of everything that changed.
+title: Upgrade from 0.2 or 0.3 to 0.4
+description: From 0.3 one thing changes, the element of some list rows. From 0.2.0 it is eleven steps, with the old and the new form of everything.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
 related:
   - /docs/reference/renamed-apis
@@ -11,7 +11,30 @@ related:
   - /errors
 ---
 
-Most of an upgrade is mechanical: imports, the call of `mount()`, and three template helpers. The rest is what the new checks find, and some of that was wrong on the page before. Plan for the second part.
+From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
+
+## From 0.3 to 0.4 {#from-0-3}
+
+```pm
+add thane@latest
+```
+
+Bun stays at 1.5.0. One thing changes: a component that is a whole row of a list. It stood in a `<div>`, and now has an element of its own, as it has everywhere else. This list makes `<ui-card>` rows:
+
+```ts unchecked="one call, without the component around it"
+repeat(cards(), (card) => UiCard({ card }), { key: 'id' });
+```
+
+If your app has such a list, look for two things:
+
+- **A rule or a script that finds the rows as `div`.** Name the element: `.list > div` becomes `.list > ui-card`.
+- **A rule for `ui-card` in a parent's styles or in the global ones.** It applies to the rows as well now.
+
+The rows are still blocks, one below the other. `thane check` cannot see either of the two, so look at the page. What it may report is a row whose markup a browser would rebuild, such as a `<div>` in a `<p>` (`THANE009`). Such a list failed on its first row before.
+
+## From 0.2.0 {#from-0-2}
+
+Most of it is mechanical: imports, the call of `mount()`, and three template helpers. The rest is what the new checks find, and some of that was wrong on the page before. Plan for the second part.
 
 Start on a branch, with everything committed. The steps are in an order that keeps the list of errors short.
 
@@ -40,7 +63,7 @@ Take `"types": ["thane/client"]` out if you have it, and delete what 0.2.0 gener
 
 ## 3. Clean up scripts and the config file {#scripts}
 
-| 0.2.0 | 0.3.0 |
+| 0.2.0 | Now |
 | --- | --- |
 | `thane typecheck` | `thane check` |
 | `thane dev --prod` | `thane serve --prod` |

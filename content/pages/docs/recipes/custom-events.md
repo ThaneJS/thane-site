@@ -6,7 +6,7 @@ group: Events
 order: 420
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [CustomEvent, dispatchEvent, bubbling, emit, event bus, web components]
 comingFrom:
   react: "`dispatchEvent()` in a ref, and `addEventListener` in `useEffect`. A callback prop is the usual way."

@@ -4,7 +4,7 @@ description: The type of a template. Take one as a prop, and a component has a p
 group: Types of thane
 order: 310
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE403, THANE404, THANE405]
 related:
   - /docs/recipes/pass-content-into-a-component

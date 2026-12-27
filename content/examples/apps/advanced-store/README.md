@@ -37,15 +37,15 @@ effect, a saved signal is an effect that writes to storage, a form is a signal f
 
 ## Size
 
-What a browser loads, from `bun run build` with commit 318fb35 of Thane, on 26 December 2026. The styles are in the scripts.
+What a browser loads, from `bun run build` with Thane 0.4.0, on 27 December 2026. The styles are in the scripts.
 The preview pictures and the fallback page `200.html` are not counted.
 
 <!-- sizes -->
 
 | What                                               | Files | As it is |    gzip |  brotli |
 | -------------------------------------------------- | ----: | -------: | ------: | ------: |
-| The list, with its products in the HTML            |     1 |  24.6 KB |  5.9 KB |  4.9 KB |
-| The scripts of that first page, with their styles  |     6 |  67.9 KB | 28.9 KB | 25.2 KB |
+| The list, with its products in the HTML            |     1 |  24.7 KB |  5.9 KB |  4.9 KB |
+| The scripts of that first page, with their styles  |     6 |  68.1 KB | 29.0 KB | 25.3 KB |
 | More for `basket.page`, when it is first opened    |     2 |   6.7 KB |  2.9 KB |  2.5 KB |
 | More for `checkout.page`, when it is first opened  |     2 |   8.3 KB |  3.6 KB |  3.1 KB |
 | More for `error.page`, when it is first opened     |     1 |   0.6 KB |  0.4 KB |  0.3 KB |

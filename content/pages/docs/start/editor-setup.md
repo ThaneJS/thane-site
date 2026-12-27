@@ -2,7 +2,7 @@
 title: Editor setup
 description: Thane needs no editor plugin. What your editor knows by itself, how to colour and format templates, and where the build's messages show.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/guide/typescript, /docs/recipes/linting-and-formatting, /docs/start/project-layout, /docs/agents/the-check-loop]
 ---
 

@@ -5,7 +5,7 @@ description: Works out a value from the signals its function reads, and keeps it
 group: API of thane
 order: 105
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE418, THANE419, THANE420, THANE427, THANE429, THANE431, THANE432]
 related:
   - /docs/guide/computed

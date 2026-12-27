@@ -6,7 +6,7 @@ group: State
 order: 40
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE414, THANE417, THANE434]
 comingFrom:
   react: "`useState`, in one piece: `count()` reads and `count(5)` writes. A read after a write gives the new value."

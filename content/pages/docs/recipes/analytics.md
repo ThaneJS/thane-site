@@ -6,7 +6,7 @@ group: App concerns
 order: 2080
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`useLocation` in an effect, or `usePathname` in Next.js."
   vue: "`router.afterEach`."

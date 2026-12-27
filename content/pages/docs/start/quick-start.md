@@ -3,7 +3,7 @@ title: Quick start
 heading: From nothing to a running app
 description: Make a Thane project, run it, change it while it runs, and see what the build says about a mistake.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/start/installation, /docs/start/project-layout, /docs/start/tour, /learn]
 ---
 

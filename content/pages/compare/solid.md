@@ -4,7 +4,7 @@ description: The closest relative of Thane. Signals and a setup that runs once i
 order: 40
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/migrate/from-solid, /compare, /docs/concepts/reactivity-model, /docs/guide/loading-data, /benchmarks/app-size]
 keywords: [solid, solidjs, thane vs solid, solid 2.0, signals, solidstart]
 ---

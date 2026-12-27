@@ -2,7 +2,7 @@
 title: The check loop
 description: Write, run thane check, do what the fix line says, repeat. How an agent uses it, and the JSON for scripts and hooks.
 order: 30
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [thane check, json, jsonl, fix line, hook, harness, CI, feedback loop]
 related:
   - /docs/agents/set-up-an-agent

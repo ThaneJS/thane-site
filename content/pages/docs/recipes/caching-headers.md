@@ -6,7 +6,7 @@ group: Shipping
 order: 1830
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "The files in `assets/` of a Vite build, or `_next/static`, are the ones to keep for good."
   vue: "The files in `assets/` of a Vite build, or `_nuxt/`, are the ones to keep for good."

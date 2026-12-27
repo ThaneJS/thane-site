@@ -2,7 +2,7 @@
 title: Moving from Vue to Thane
 description: Refs, computed values and scoped styles have close relatives in Thane. This page maps the rest, shows one form in both, and lists what is missing.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE434, THANE433, THANE006, THANE414]
 related: [/compare/vue, /docs/guide/templates, /docs/guide/forms, /docs/guide/shared-state, /docs/migrate/into-an-existing-page]
 keywords: [vue, ref, reactive, v-model, v-if, pinia, nuxt, single-file component]

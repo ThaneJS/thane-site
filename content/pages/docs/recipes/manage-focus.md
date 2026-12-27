@@ -6,7 +6,7 @@ group: Accessibility
 order: 1400
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [autofocus, keyboard, route change, tabindex, activeElement]
 comingFrom:
   react: "`useRef` with `ref.current.focus()` in an event handler, or in `useLayoutEffect` once the element is there."

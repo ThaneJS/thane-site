@@ -2,7 +2,7 @@
 title: Questions people ask
 description: Short answers about what Thane is, whether to use it, what it needs, and how it compares with what you know.
 order: 50
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [FAQ, production ready, is Thane fast, SSR, SEO, Node, Vite, Lit, JSX, licence]
 related:
   - /docs/start/what-is-thane
@@ -21,7 +21,7 @@ A dashboard, an internal tool or a site that one team looks after is a reasonabl
 
 Yes: in the public js-framework-benchmark it scores {js-framework-benchmark/score.thane}, where 1.00 is the fastest time in every test. Code written by hand without a framework scores {js-framework-benchmark/score.vanilla-javascript} in the same run, Solid {js-framework-benchmark/score.solid} and React {js-framework-benchmark/score.react}.
 
-Of the {js-framework-benchmark/rank.entries-without-note} entries without a note, Thane is the first. The three entries ahead of it have [a note](/benchmarks/js-framework-benchmark#notes): their apps do part of a framework's work by hand. Those are figures of Thane 0.2.0, and 0.3.0 measures level with it.
+Of the {js-framework-benchmark/rank.entries-without-note} entries without a note, Thane is the first. The three entries ahead of it have [a note](/benchmarks/js-framework-benchmark#notes): their apps do part of a framework's work by hand. Those are figures of Thane 0.2.0, and 0.4 is level with it.
 
 Such a test measures the updating of large tables, which few apps do, so choose a framework for more than this. The method and every number are on [the benchmark's page](/benchmarks/js-framework-benchmark).
 

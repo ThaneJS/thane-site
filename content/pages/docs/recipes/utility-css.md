@@ -6,7 +6,7 @@ group: Styling
 order: 1010
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [Tailwind, UnoCSS, atomic css, utility classes, global stylesheet]
 comingFrom:
   react: "`className=\"flex gap-4\"`, with a utility framework as a plugin of the bundler."

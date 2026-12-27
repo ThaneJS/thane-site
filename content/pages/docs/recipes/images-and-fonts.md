@@ -6,7 +6,7 @@ group: Tooling
 order: 1720
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`next/image` and `next/font` in Next.js. In Vite the same HTML as here, and SVGR for icons."
   vue: "`<NuxtImg>` and `@nuxt/fonts` in Nuxt. In Vite the same HTML as here."

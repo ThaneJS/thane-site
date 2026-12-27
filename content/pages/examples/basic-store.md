@@ -14,7 +14,7 @@ capabilities:
   - storage-on-the-device
   - scoped-and-global-styles
   - unit-tests-for-state
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/examples/advanced-store, /examples/counter, /docs/guide/shared-state, /docs/guide/routing, /learn]
 ---
 

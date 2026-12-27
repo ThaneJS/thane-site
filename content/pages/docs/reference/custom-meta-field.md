@@ -4,7 +4,7 @@ description: The type of a head field of your own. A function that takes the val
 group: Types of thane/router
 order: 373
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/head-tag

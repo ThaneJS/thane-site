@@ -5,7 +5,7 @@ group: State
 order: 50
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE418, THANE419, THANE431, THANE432]
 comingFrom:
   react: "`useMemo`, without the list of dependencies. What the function reads is what it follows."

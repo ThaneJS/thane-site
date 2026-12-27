@@ -4,7 +4,7 @@ description: The head fields that setMeta() takes in this app. The built-in ones
 group: Types of thane/router
 order: 370
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/set-meta

@@ -5,7 +5,7 @@ group: Components
 order: 10
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE400, THANE408, THANE409, THANE412]
 comingFrom:
   react: "A function component. Its body runs again on each render, where a Thane setup runs once for each instance."
@@ -59,7 +59,7 @@ The two files show the usual split. `offer-card.component.ts` exports the compon
 
 Each instance has an element of its own on the page, named after the component: `OfferCard` is mounted in `<offer-card>`. You can see it in the browser's inspector, and address it from a parent's stylesheet as `offer-card { … }`. Inside the component's own stylesheet the same element is `:host`.
 
-The element is inline until you say otherwise, because a browser treats any tag it does not know that way. When margins or widths seem to be ignored, `:host { display: block; }` is most often what is missing.
+The element is inline until you say otherwise, because a browser treats any tag it does not know that way. When margins or widths seem to be ignored, `:host { display: block; }` is most often what is missing. A component that is a whole row of a [list](/docs/guide/lists#rows-that-are-components) is a block without it.
 
 Two details follow from the rule. A component called `Header` or `Dialog` gets the tag `<header->` or `<dialog->`, with a hyphen at its end, so that it is not the browser's own element. And two components in one app cannot share a name.
 

@@ -5,7 +5,7 @@ description: Reads a yes or no from the query of an address. It is true when the
 group: API of thane/router
 order: 284
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/search-schema

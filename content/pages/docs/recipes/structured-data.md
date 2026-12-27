@@ -6,7 +6,7 @@ group: Head and SEO
 order: 910
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [JSON-LD, schema.org, rich results, rich snippets, microdata]
 comingFrom:
   react: "A `<script type=\"application/ld+json\">` with `dangerouslySetInnerHTML`."

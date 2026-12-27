@@ -5,7 +5,7 @@ description: Makes a component from a setup function that runs once. The setup r
 group: API of thane
 order: 200
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE412, THANE409, THANE408, THANE400, THANE413, THANE415, THANE417, THANE428, THANE013]
 related:
   - /docs/guide/components

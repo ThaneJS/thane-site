@@ -15,7 +15,7 @@ capabilities:
   - loading-empty-and-failed-states
   - events-from-child-to-parent
   - shared-state-between-components
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/start/quick-start, /learn, /docs/guide/signals, /examples/basic-store]
 ---
 

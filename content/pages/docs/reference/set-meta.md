@@ -5,7 +5,7 @@ description: Sets the title and the other head fields of the page on the screen,
 group: API of thane/router
 order: 262
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/guide/head-and-seo

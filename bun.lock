@@ -18,7 +18,7 @@
         "@lezer/common": "1.5.7",
         "@lezer/highlight": "1.2.5",
         "@typescript/typescript-wasip1-wasm": "7.1.2",
-        "thane": "0.3.0",
+        "thane": "0.4.0",
         "typescript": "7.1.2",
       },
       "devDependencies": {
@@ -214,7 +214,7 @@
 
     "style-mod": ["style-mod@4.1.5", "", {}, "sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg=="],
 
-    "thane": ["thane@0.3.0", "", { "dependencies": { "typescript": "7.1.2" }, "bin": { "thane": "dist/compiler/cli/thane.js" } }, "sha512-+BsHMrkrtR+6yK7j8GbII4XCZ5XK7HPycempw+eyFvi7fFZH8nM+lnWukRwIKRQMEID49jAXtvX6lh98HjW5QQ=="],
+    "thane": ["thane@0.4.0", "", { "dependencies": { "typescript": "7.1.2" }, "bin": { "thane": "dist/compiler/cli/thane.js" } }, "sha512-A6xUcLo49umX45BQP91VLOUq8MpXCw6HrFMvaqG61/yt0IpQoLjlwAXGQ3aEJhTm2mRNTYjEK6BFe5JZOsBFww=="],
 
     "trim-lines": ["trim-lines@3.0.1", "", {}, "sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg=="],
 

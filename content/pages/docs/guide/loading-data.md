@@ -5,7 +5,7 @@ group: Data
 order: 160
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE420, THANE423, THANE424, THANE426, THANE427, THANE429]
 keywords: [fetch, request, API, spinner, race condition, AbortController, useQuery]
 comingFrom:

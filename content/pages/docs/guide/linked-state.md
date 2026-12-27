@@ -5,7 +5,7 @@ group: State
 order: 70
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417]
 comingFrom:
   react: "State that is reset with a `key`, or by an effect with `setState`. `linked()` is the reset, declared."

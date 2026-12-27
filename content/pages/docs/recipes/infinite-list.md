@@ -6,7 +6,7 @@ group: Loaded data
 order: 530
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [infinite scroll, load more, IntersectionObserver, endless list, feed, useInfiniteQuery]
 comingFrom:
   react: "`useInfiniteQuery` of TanStack Query and an `IntersectionObserver` in `useEffect`."

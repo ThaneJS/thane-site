@@ -6,7 +6,7 @@ group: Quality and shipping
 order: 240
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE006]
 keywords: [a11y, ARIA, screen reader, keyboard, focus, landmarks, live region]
 comingFrom:

@@ -1688,7 +1688,7 @@ html`
 ```
 
 ```text
-src/hello.ts:3:32 - error THANE433: `{{ name }}` is text here, and the page shows it with its braces.
+src/hello.ts:3:25 - error THANE433: `{{ name }}` is text here, and the page shows it with its braces.
   fix: Write `${name()}`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane433
 ```
@@ -2093,7 +2093,7 @@ class, the label no field, the button no handler. The fix is what a template has
 | `className`, `htmlFor`, `httpEquiv`, `acceptCharset`; in an `<svg>`, `strokeWidth` | `class`, `for`, `http-equiv`, `accept-charset`; `stroke-width` |
 | `defaultValue`, `defaultChecked`                                                 | `value`, `checked`                                        |
 | `key=${item.id}` on a row                                                       | `repeat(items(), row, { key: 'id' })`                     |
-| `ref=${box}`, `bind:this`, `#box`, `use:action`                                | `<div ${box}>`, with `const box = ref()`                 |
+| `ref=${box}`, `#box`, `use:action`                                             | `<div ${box}>`, with `const box = ref()`                 |
 | `on:click`, `v-on:click`, `(click)`, and `@click="save"` with text              | `@click=${save}`                                         |
 | `v-bind:src`, `[src]`                                                           | `src=${…}`                                               |
 | `v-model`, `[(ngModel)]`                                                        | `bind:value=${signal}`, `bind:checked=${signal}`         |
@@ -2128,8 +2128,9 @@ A value bound to an event handler attribute is reported under this code too: `on
 JSX's `onClick=${…}`, which HTML reads as the same attribute. The browser runs the text of such an attribute as a
 script when the event happens, so the value would be code, and text that came from a user or a server would run. A
 handler is bound with `@` and the event's name ([Event Handling](event-handling.md)). An `on…` attribute written out
-in full, with no `${…}` in it, is the app's own text and stays as it is; the attributes are those the DOM has an event
-for, so `once=${…}` on an element of your own is an attribute like any other.
+in full, with no `${…}` in it, is the app's own text and stays as it is. On an element of HTML or SVG every bound `on…`
+attribute that can name an event is reported, as a browser can have events of its own. On an element with a hyphen in
+its name it is those the DOM has an event for: `onready=${…}` on an element of your own is an attribute like any other.
 
 <!-- fails: THANE006 -->
 ```typescript

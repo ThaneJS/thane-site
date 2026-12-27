@@ -2,7 +2,7 @@
 title: Moving from Solid to Thane
 description: Solid's model without its JSX. The setter that disappears, the async rules that change, one departure board in both, and what stays behind.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE414, THANE417, THANE404, THANE434]
 related: [/compare/solid, /docs/guide/signals, /docs/guide/loading-data, /docs/concepts/reactivity-model, /docs/migrate/into-an-existing-page]
 keywords: [solid, solidjs, createSignal, createMemo, createEffect, stores, solidstart]

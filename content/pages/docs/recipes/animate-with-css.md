@@ -6,7 +6,7 @@ group: Styling
 order: 1020
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [animation, transition, keyframes, easing, web animations, spring]
 comingFrom:
   react: "CSS as here, or `<motion.div animate={…}>` of Motion."

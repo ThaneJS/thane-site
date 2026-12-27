@@ -5,7 +5,7 @@ description: Marks every link to the page the user is on with aria-current. Call
 group: API of thane/router
 order: 254
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/recipes/active-links

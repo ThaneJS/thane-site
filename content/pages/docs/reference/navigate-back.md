@@ -5,7 +5,7 @@ description: Goes back one step in the browser's history, like the button of the
 group: API of thane/router
 order: 238
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/navigate

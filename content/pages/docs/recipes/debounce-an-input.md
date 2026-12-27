@@ -6,7 +6,7 @@ group: Events
 order: 410
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [debounce, throttle, search as you type, autosave, rate limit, useDebounce, lodash]
 comingFrom:
   react: "A `useDebounce` hook with `setTimeout` in `useEffect`, or `useDeferredValue` for slow rendering."

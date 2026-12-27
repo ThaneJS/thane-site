@@ -2,7 +2,7 @@
 title: Browser support
 description: The browsers a Thane app runs in, what decides that, and what your own code still has to watch for.
 order: 70
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [Chrome, Firefox, Safari, Edge, polyfill, transpile, target, CSS nesting, old browsers]
 related:
   - /docs/reference/renamed-apis

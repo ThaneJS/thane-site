@@ -5,7 +5,7 @@ description: Wraps an async function that saves a change. A call never rejects, 
 group: API of thane
 order: 135
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE421, THANE422, THANE423, THANE425, THANE430, THANE436]
 related:
   - /docs/guide/saving-data

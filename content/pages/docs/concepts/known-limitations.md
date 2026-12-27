@@ -2,7 +2,7 @@
 title: Known limitations
 description: What Thane does not have, does not allow or does not report, grouped by what you are trying to do.
 order: 60
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [not supported, SSR, streaming, context, Shadow DOM, Suspense, missing features, constraints]
 related:
   - /docs/concepts/design-decisions
@@ -35,7 +35,7 @@ This page is for the hour before you choose Thane, and for the day something wil
 
 **Some cycles are found only while developing.** When signals keep setting each other, a development build stops after 500 rounds with an error. A production build has no such check, and ends in a stack overflow.
 
-**A signal made in a function that a computed calls is made again.** Then a write to the earlier one is lost. The build refuses a signal made in the computed's own function (`THANE432`), and does not look inside the functions it calls. Make signals where their values arrive: in a setup, a store, or the async computed that loads them.
+**A signal made two calls deep in a computed is made again.** Then a write to the earlier one is lost. The build refuses a signal made in the computed's own function or in one that it calls (`THANE432`), and does not look further. Make signals where their values arrive: in a setup, a store, or the async computed that loads them.
 
 **A `.subscribe()` callback can run twice with one value**, when several signals change in one cascade and an earlier one sets the signal again. Compare with the last value if that matters.
 

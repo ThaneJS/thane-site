@@ -6,7 +6,7 @@ group: Accessibility
 order: 1410
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [aria-live, live region, status message, announcer, screen reader]
 comingFrom:
   react: "`announce` of `@react-aria/live-announcer`, or a `<div aria-live>` fed by state."

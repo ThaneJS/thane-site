@@ -83,7 +83,7 @@ Run nothing else meanwhile, and compare only figures from the same machine and s
 ## What it does not show {#caveats}
 
 - It is one table. An app spends its time in requests, layout and its own code as well, where frameworks differ less.
-- The figures are of Thane 0.2.0. 0.3.0 measures level with it in our own runs, and has no official run yet.
+- The figures are of Thane 0.2.0. 0.4 is level with it in our own runs, and has no official run yet.
 - Each entry is as good as its author made it. Thane's was written by Thane's author.
 - A difference of a few hundredths is within what two runs of the same entry differ by.
 

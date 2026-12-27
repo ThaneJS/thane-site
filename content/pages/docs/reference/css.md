@@ -5,7 +5,7 @@ description: Writes the styles of a component. They apply inside its own element
 group: API of thane
 order: 145
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE403, THANE405, THANE413, THANE438]
 related:
   - /docs/guide/styling

@@ -6,7 +6,7 @@ group: Styling
 order: 1000
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [dark mode, light mode, prefers-color-scheme, color-scheme, light-dark, theme toggle]
 comingFrom:
   react: "`next-themes`, or a context with `useState` and a class on `<html>`."

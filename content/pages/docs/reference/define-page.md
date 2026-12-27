@@ -5,7 +5,7 @@ description: Makes the component of a route. It knows its pattern, so its parame
 group: API of thane
 order: 204
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE424]
 related:
   - /docs/guide/routing

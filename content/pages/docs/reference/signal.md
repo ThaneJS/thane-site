@@ -5,7 +5,7 @@ description: Makes a value that is read and written by calling it, and that tell
 group: API of thane
 order: 100
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE414, THANE417, THANE432, THANE434]
 related:
   - /docs/guide/signals

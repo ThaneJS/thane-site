@@ -3,7 +3,7 @@ title: A tour in ten minutes
 heading: Thane in ten minutes
 description: State, derived values, templates, lists, conditionals, props, loading, saving and routes. Nine small examples from one tea shop, all running.
 order: 60
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/learn, /docs/guide/signals, /docs/guide/templates, /docs/reference/cheat-sheet]
 ---
 

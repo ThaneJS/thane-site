@@ -6,7 +6,7 @@ group: Components
 order: 110
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [slot, slots, children, content projection, render props, layout component, wrapper]
 comingFrom:
   react: "`children`, and props that hold JSX. Function props that return JSX, `render` props, have no equivalent."

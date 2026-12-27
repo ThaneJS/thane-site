@@ -5,7 +5,7 @@ group: Components
 order: 30
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE428, THANE415]
 comingFrom:
   react: "`useEffect` with an empty list is `onMount`, and the function it returns is given to `onCleanup()`."

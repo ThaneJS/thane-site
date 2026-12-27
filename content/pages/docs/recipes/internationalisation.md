@@ -6,7 +6,7 @@ group: App concerns
 order: 2020
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`useTranslation` from `react-i18next`, or `<FormattedMessage>` from `react-intl`."
   vue: "`useI18n` and `$t` from `vue-i18n`."

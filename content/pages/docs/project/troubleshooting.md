@@ -2,7 +2,7 @@
 title: Troubleshooting
 description: What you see, why it happens and what to do, from the first install to a page that a host answers with a 404.
 order: 60
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [error, not updating, blank page, 404 on reload, port in use, wrong Bun version, does not work, fix]
 related:
   - /errors
@@ -15,7 +15,7 @@ Run `thane check` before you read on. Many of the symptoms below have an error t
 
 ## Installing and starting {#starting}
 
-### "Thane 0.3.0 builds with Bun 1.5.0, and this is Bun 1.4.2." {#wrong-bun}
+### "Thane 0.4.0 builds with Bun 1.5.0, and this is Bun 1.4.2." {#wrong-bun}
 
 Each version of Thane builds with one version of Bun, and yours is another. The message goes on with the command that installs the right one. In a workflow, take the version from `engines.bun` in `package.json`.
 

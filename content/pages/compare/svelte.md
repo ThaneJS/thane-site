@@ -4,7 +4,7 @@ description: Two compilers with signals. Svelte 5 hides them and Thane shows the
 order: 30
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/migrate/from-svelte, /compare, /docs/concepts/how-the-compiler-works, /benchmarks/js-framework-benchmark, /benchmarks/app-size]
 keywords: [svelte, thane vs svelte, svelte 5, runes, sveltekit]
 ---

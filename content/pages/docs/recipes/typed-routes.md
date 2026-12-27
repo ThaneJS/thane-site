@@ -6,7 +6,7 @@ group: Routing
 order: 870
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [type-safe routing, broken links, route params, autocomplete, href]
 comingFrom:
   react: "TanStack Router, or the generated `href()` of React Router's framework mode."

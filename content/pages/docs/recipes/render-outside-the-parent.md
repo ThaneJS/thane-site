@@ -6,7 +6,7 @@ group: Overlays
 order: 1140
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [portal, teleport, top layer, z-index, overflow hidden, stacking context]
 comingFrom:
   react: "`createPortal(children, element)`."

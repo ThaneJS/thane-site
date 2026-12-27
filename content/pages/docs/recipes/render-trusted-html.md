@@ -6,7 +6,7 @@ group: Templates
 order: 300
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [innerHTML, dangerouslySetInnerHTML, v-html, "@html", sanitise, sanitize, DOMPurify, XSS, Markdown, CMS, rich text]
 comingFrom:
   react: "`dangerouslySetInnerHTML={{ __html }}`, after a sanitiser."

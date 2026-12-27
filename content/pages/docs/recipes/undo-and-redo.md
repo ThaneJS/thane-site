@@ -6,7 +6,7 @@ group: State
 order: 210
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [history, time travel, ctrl+z, revert, command pattern]
 comingFrom:
   react: "`useReducer` with `past`, `present` and `future`, or a package such as `use-undo`."

@@ -2,7 +2,7 @@
 title: Cheat sheet
 description: Every common form of Thane on one page that prints well, with a component, a store and routes to copy from.
 order: 50
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [quick reference, summary, print, overview, syntax]
 related:
   - /docs/reference/template-syntax
@@ -102,7 +102,7 @@ Everything a template can hold is in [template syntax](/docs/reference/template-
 | Form | It is |
 | --- | --- |
 | ``styles: css`.price { … }` `` or an imported `.css` file | Styles of this component alone |
-| `:host { display: block; }` | The component's own element, which is inline until you say so |
+| `:host { display: block; }` | The component's own element, which is inline until you say so. A whole row of a list is a block |
 | `product-card { margin: 0; }` in a parent's styles | A child component, from outside |
 | `registerGlobalStyles(reset, theme)` | Styles of the whole page |
 

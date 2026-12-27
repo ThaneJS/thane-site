@@ -2,7 +2,7 @@
 title: Community
 description: Where to report a bug, ask for a feature, send a change or report a vulnerability in Thane.
 kind: page
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [GitHub, issues, support, help, code of conduct, security contact, contribute]
 related: [/docs/project/contributing, /docs/project/troubleshooting, /docs/project/roadmap]
 ---

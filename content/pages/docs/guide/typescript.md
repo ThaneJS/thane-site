@@ -6,7 +6,7 @@ group: Quality and shipping
 order: 250
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE419, THANE203]
 keywords: [type check, generics, prop types, event types, strict, tsconfig, tsc]
 comingFrom:

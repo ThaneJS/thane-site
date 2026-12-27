@@ -5,7 +5,7 @@ description: Declares a head field of your own that becomes a link tag, for a fe
 group: API of thane/router
 order: 270
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/guide/head-and-seo

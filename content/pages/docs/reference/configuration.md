@@ -2,7 +2,7 @@
 title: Configuration
 description: Every option of thane.config.json, with its type, its default and an example, and how to set the severity of a lint rule.
 order: 30
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [thane.config.json, thane.config.jsonc, options, lint severity, define, outDir, base, publicDir]
 related:
   - /docs/reference/cli

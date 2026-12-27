@@ -6,7 +6,7 @@ group: Tooling
 order: 1740
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "Fast Refresh, which keeps the state of `useState` by the order of the hooks. Here it is kept by name."
   vue: "Hot module replacement of `vue-loader` or Vite, which keeps state when the template or the styles change."

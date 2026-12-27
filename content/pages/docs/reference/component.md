@@ -4,7 +4,7 @@ description: The type of what defineComponent() returns. Write it for a function
 group: Types of thane
 order: 335
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/define-component

@@ -6,7 +6,7 @@ group: Overlays
 order: 1110
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [notification, snackbar, message, undo, status message]
 comingFrom:
   react: "A context with a reducer and a `ToastProvider`, or a library such as `sonner` or `react-toastify`."

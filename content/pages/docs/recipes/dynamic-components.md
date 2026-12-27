@@ -6,7 +6,7 @@ group: Components
 order: 130
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [component map, switch component, tabs, blocks, CMS, polymorphic]
 comingFrom:
   react: "A variable with a capital letter, `<View />`, or a map of components."

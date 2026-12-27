@@ -14,7 +14,7 @@ How a page and an example are made, and what they are held to. `bun run check <p
 | Thane itself, in the version the site documents | `node_modules/thane/`: its `AGENTS.md`, and the types in `dist/runtime/` |
 
 What Thane does is decided by its repository. Read `node_modules/thane/AGENTS.md` before you write any Thane code, and
-the file of [its docs](https://github.com/thanejs/thane/tree/0.3.0/docs) that covers your page before you write its text. Where Thane's docs already have good
+the file of [its docs](https://github.com/thanejs/thane/tree/0.4.0/docs) that covers your page before you write its text. Where Thane's docs already have good
 wording for something, keep it.
 
 ## A page

@@ -6,7 +6,7 @@ group: Tooling
 order: 1710
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`import logo from './logo.svg'`, or the `public` folder of Vite and Next.js."
   vue: "`src=\"@/assets/logo.svg\"` in a template, or the `public` folder of Vite."

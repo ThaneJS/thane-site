@@ -4,7 +4,7 @@ description: What mount() gives back. It has the element that was mounted into, 
 group: Types of thane
 order: 347
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/mount

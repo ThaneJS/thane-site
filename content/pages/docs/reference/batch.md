@@ -5,7 +5,7 @@ description: Makes several writes count as one change, so effects and subscriber
 group: API of thane
 order: 125
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE418, THANE423]
 related:
   - /docs/guide/signals

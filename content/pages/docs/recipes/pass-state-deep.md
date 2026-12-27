@@ -6,7 +6,7 @@ group: State
 order: 200
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [context, provide inject, prop drilling, dependency injection, global state]
 comingFrom:
   react: "`createContext`, a provider component and `useContext`."

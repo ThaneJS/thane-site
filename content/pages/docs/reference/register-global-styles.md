@@ -5,7 +5,7 @@ description: Adds styles to the whole document, without a scope. For design toke
 group: API of thane
 order: 216
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE438]
 related:
   - /docs/guide/styling

@@ -2,7 +2,7 @@
 title: Machine endpoints
 description: The Markdown, text and JSON this site serves to agents and scripts, with what is in each file and when to use it.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [llms.txt, llms-full.txt, markdown, api.json, errors.json, Accept header, content negotiation]
 related:
   - /agents

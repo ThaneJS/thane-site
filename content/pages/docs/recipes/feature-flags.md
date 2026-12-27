@@ -6,7 +6,7 @@ group: App concerns
 order: 2090
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "A provider with a `useFlag` hook, such as the SDK of LaunchDarkly."
   vue: "A composable or a store with the flags, and `v-if`."

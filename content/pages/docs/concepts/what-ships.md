@@ -2,7 +2,7 @@
 title: What ships to the browser
 description: The code a visitor downloads with a Thane app, what decides its size, and which parts of your app make it grow.
 order: 30
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [bundle size, runtime size, kilobytes, gzip, tree shaking, download]
 related:
   - /benchmarks/app-size

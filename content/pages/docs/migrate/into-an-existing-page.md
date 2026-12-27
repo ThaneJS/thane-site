@@ -3,7 +3,7 @@ title: Into an existing page
 heading: Moving into a page that exists
 description: Replace a site one part at a time. How Thane shares a page with older code or another framework, how the two talk, and when to stop.
 order: 60
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/recipes/embed-in-a-page, /docs/recipes/custom-elements, /docs/recipes/micro-frontends, /docs/guide/shared-state, /docs/reference/configuration]
 keywords: [incremental, migration, island, legacy, jquery, widget, custom element]
 ---

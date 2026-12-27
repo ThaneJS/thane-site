@@ -6,7 +6,7 @@ group: Events
 order: 400
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [drag, resize, keydown, arrow keys, hotkey, shortcut, touch, mouse, pointer capture]
 comingFrom:
   react: "`onPointerDown` and `onKeyDown`, with `event.key` tested in the handler."

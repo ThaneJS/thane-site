@@ -5,7 +5,7 @@ group: Components
 order: 20
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE018]
 comingFrom:
   react: "Props, but read as `props.name` where they are used. Destructuring them in the body reads each one once."

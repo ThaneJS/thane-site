@@ -2,7 +2,7 @@
 title: Project layout
 description: What each file of a new Thane project is for, which names and places matter to the build, and a layout that holds as an app grows.
 order: 50
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/start/installation, /docs/guide/shared-state, /docs/reference/configuration, /docs/recipes/static-assets]
 ---
 

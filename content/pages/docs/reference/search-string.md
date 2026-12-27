@@ -5,7 +5,7 @@ description: Reads a text from the query of an address, such as ?q=fern. For the
 group: API of thane/router
 order: 280
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/search-schema

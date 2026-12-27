@@ -6,7 +6,7 @@ group: Testing
 order: 1600
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`renderHook` from Testing Library, or a test of a reducer. A store in Thane needs no component around it."
   vue: "A test of a Pinia store, with `setActivePinia(createPinia())` before each one."

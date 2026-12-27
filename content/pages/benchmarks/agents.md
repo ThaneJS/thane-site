@@ -60,7 +60,7 @@ The harness is [the original's repository](https://github.com/nolanlawson/agent-
 
 - One app, one model, three sessions. Another app could give another order.
 - Next.js, Angular, SvelteKit and Astro offer servers and plugins for an agent's client. They were left out, which may cost those four something.
-- Thane is a version that npm does not have yet.
+- Thane was a version that npm did not have at the time.
 - The finished apps were not read by a person. They pass the tests, and [the defect benchmark](/benchmarks/defects) looks for what tests like these miss.
 
 ## Raw data {#raw-data}

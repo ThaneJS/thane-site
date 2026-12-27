@@ -2,7 +2,7 @@
 title: How the compiler works
 description: What the build does between your component and the browser, shown on a real component, and what that costs.
 order: 10
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [compiler, build pipeline, bundler, compiled output, static template, tree shaking, type check]
 related:
   - /docs/concepts/reactivity-model

@@ -6,7 +6,7 @@ group: Loaded data
 order: 520
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [pager, page numbers, next previous, offset, cursor, keepPreviousData, table]
 comingFrom:
   react: "`useState` for the page and `useQuery` with `placeholderData: keepPreviousData`."

@@ -5,7 +5,7 @@ group: State
 order: 80
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE419]
 comingFrom:
   react: "Context, or a store library. Here you import the signal, and there is no provider."

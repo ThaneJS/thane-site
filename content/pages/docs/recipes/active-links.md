@@ -6,7 +6,7 @@ group: Routing
 order: 840
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [NavLink, current page, aria-current, navigation menu, active class]
 comingFrom:
   react: "`<NavLink>` of React Router, with its `isActive` and `end`."

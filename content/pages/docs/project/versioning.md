@@ -2,7 +2,7 @@
 title: Versioning
 description: What a version number of Thane tells you, what may change before 1.0, and which releases get fixes.
 order: 30
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [semver, semantic versioning, breaking changes, stability, support, release policy, engines]
 related:
   - /docs/project/releases
@@ -47,10 +47,10 @@ Pin the exact version while Thane is below 1.0, and read the [release notes](/do
 ```json file=package.json
 {
   "engines": { "bun": "1.5.0" },
-  "dependencies": { "thane": "0.3.0" }
+  "dependencies": { "thane": "0.4.0" }
 }
 ```
 
 The other way is the lock file, which holds everyone on one version until somebody updates it on purpose. Commit it in either case.
 
-These docs describe one commit of Thane. Pages about something that is not on npm yet say so.
+These docs describe the newest version on npm.

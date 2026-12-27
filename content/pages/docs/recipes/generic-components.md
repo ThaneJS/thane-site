@@ -6,7 +6,7 @@ group: TypeScript
 order: 1500
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "A function component with a type parameter, `function Picker<T>(props: PickerProps<T>)`."
   vue: "The `generic` attribute of `<script setup lang=\"ts\" generic=\"T\">`."

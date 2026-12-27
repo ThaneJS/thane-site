@@ -5,7 +5,7 @@ description: Shows one of two templates, by a condition, by whether a value is t
 group: API of thane
 order: 150
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE014, THANE018, THANE404, THANE414]
 related:
   - /docs/guide/conditionals

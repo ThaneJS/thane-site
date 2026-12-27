@@ -6,7 +6,7 @@ group: Shipping
 order: 1840
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "A nonce in the middleware of Next.js, or a static policy for a Vite app."
   vue: "The `nuxt-security` module, or a static policy for a Vite app."

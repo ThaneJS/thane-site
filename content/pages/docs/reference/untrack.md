@@ -5,7 +5,7 @@ description: Reads signals without following them. For a value that is wanted on
 group: API of thane
 order: 120
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE435]
 related:
   - /docs/reference/effect

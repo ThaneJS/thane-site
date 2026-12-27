@@ -6,7 +6,7 @@ group: Routing
 order: 830
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [404, 500, error boundary, fallback route, catch all, page not found]
 comingFrom:
   react: "`errorElement` and a `path: '*'` route in React Router, or `not-found.tsx` and `error.tsx` in Next.js."
@@ -43,7 +43,7 @@ A list of related books that fails is no reason to lose the book. Load it with a
 
 ### Tell somebody {#report-it}
 
-The router also writes each failure to the console. To hear of it yourself, send `route.error` to your server from the error page's setup. [Report errors](/docs/recipes/error-reporting) goes further.
+In development the router also writes each failure to the console. A production build has no `console` calls, so there it says nothing. To hear of it yourself, send `route.error` to your server from the error page's setup. [Report errors](/docs/recipes/error-reporting) goes further.
 
 ## Pitfalls {#pitfalls}
 

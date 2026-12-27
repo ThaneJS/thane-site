@@ -5,7 +5,7 @@ description: Writes the markup of a component. The build compiles it, so each va
 group: API of thane
 order: 140
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE006, THANE009, THANE403, THANE404, THANE405, THANE413, THANE414]
 related:
   - /docs/guide/templates

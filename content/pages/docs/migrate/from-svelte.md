@@ -2,7 +2,7 @@
 title: Moving from Svelte to Thane
 description: Where Svelte 5's runes, blocks and bindings go in Thane, one reading list in both, and what you give up on the way.
 order: 30
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE434, THANE417, THANE418, THANE435]
 related: [/compare/svelte, /docs/guide/signals, /docs/guide/lists, /docs/guide/styling, /docs/migrate/into-an-existing-page]
 keywords: [svelte, runes, $state, $derived, $effect, snippets, sveltekit]

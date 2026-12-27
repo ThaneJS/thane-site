@@ -5,7 +5,7 @@ description: Reads a number from the query of an address, such as ?page=3, and g
 group: API of thane/router
 order: 282
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/search-schema

@@ -6,7 +6,7 @@ group: App concerns
 order: 2070
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`componentDidCatch` of an error boundary, `onUncaughtError` of `createRoot`, and Sentry's React SDK."
   vue: "`app.config.errorHandler`, and `onErrorCaptured`."

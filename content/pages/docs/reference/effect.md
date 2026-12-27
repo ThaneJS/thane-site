@@ -5,7 +5,7 @@ description: Runs a function now, and again each time a signal it read has chang
 group: API of thane
 order: 110
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE423, THANE428, THANE435]
 related:
   - /docs/guide/effects

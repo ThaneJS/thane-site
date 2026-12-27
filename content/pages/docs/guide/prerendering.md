@@ -5,7 +5,7 @@ group: Pages
 order: 210
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [SSG, static generation, hydration, first contentful paint, headless browser, 200.html]
 comingFrom:
   react: "The static export of Next.js or Astro, without `hydrateRoot()` and its mismatch warnings."

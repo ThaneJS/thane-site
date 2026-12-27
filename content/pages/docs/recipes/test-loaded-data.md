@@ -6,7 +6,7 @@ group: Testing
 order: 1630
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`waitFor` and `findBy…` from Testing Library with Mock Service Worker, or a `QueryClient` made for the test."
   vue: "`flushPromises` from `@vue/test-utils`, with `vi.mock` or Mock Service Worker."

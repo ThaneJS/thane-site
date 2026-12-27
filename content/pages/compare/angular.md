@@ -4,7 +4,7 @@ description: A complete platform beside a small framework. The same list with An
 order: 50
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/migrate/from-angular, /compare, /benchmarks/agents, /docs/project/versioning, /docs/concepts/known-limitations]
 keywords: [angular, thane vs angular, angular signals, zoneless, enterprise, typescript framework]
 ---

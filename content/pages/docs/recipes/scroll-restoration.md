@@ -6,7 +6,7 @@ group: Routing
 order: 850
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [scroll to top, back button, scroll position, hash link, anchor]
 comingFrom:
   react: "`<ScrollRestoration>` of React Router."

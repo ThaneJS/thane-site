@@ -2,7 +2,7 @@
 title: Reactivity rules
 description: The numbered rules a Thane app has to follow for its page to follow its state, each with code that builds and code that does not.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [SG, TM, CP, WH, RP, AS, AC, rules of signals, reactive mistakes]
 related:
   - /docs/concepts/reactivity-model

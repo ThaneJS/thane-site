@@ -6,7 +6,7 @@ group: Working with other code
 order: 1900
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`useRef` for the element, and a `useEffect` that returns the cleanup."
   vue: "A template `ref` with `onMounted`, `watch` and `onBeforeUnmount`."

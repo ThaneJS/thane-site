@@ -22,7 +22,7 @@ capabilities:
   - announcements
   - css-variables-and-theming
   - prerendering
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/examples/basic-store, /docs/recipes/optimistic-updates, /docs/recipes/filters-in-the-url, /docs/recipes/large-lists, /docs/guide/testing]
 ---
 

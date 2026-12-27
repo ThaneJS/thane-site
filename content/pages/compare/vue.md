@@ -4,7 +4,7 @@ description: Vue 3.5 and Thane share the setup that runs once. The same list in 
 order: 20
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/migrate/from-vue, /compare, /docs/guide/templates, /benchmarks/agents, /benchmarks/js-framework-benchmark]
 keywords: [vue, thane vs vue, vue 3, vapor mode, nuxt, pinia, single-file component]
 ---

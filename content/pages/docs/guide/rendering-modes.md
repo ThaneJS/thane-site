@@ -6,7 +6,7 @@ group: Pages
 order: 200
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [client-side rendering, CSR, SPA, SSR, SSG, static site, islands]
 comingFrom:
   react: "`createRoot()` is the usual form here. There is no `renderToString()` and there are no server components."

@@ -6,7 +6,7 @@ group: Tooling
 order: 1750
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "React Developer Tools, and `useDebugValue`. A signal is printed with an `effect()` instead."
   vue: "Vue DevTools, and a `watchEffect` that logs."

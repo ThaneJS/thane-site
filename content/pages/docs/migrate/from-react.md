@@ -2,7 +2,7 @@
 title: Moving from React to Thane
 description: Where each React hook and habit goes in Thane, one invoice written in both, the mistakes the build stops, and a checklist for a real app.
 order: 10
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE404, THANE006, THANE423, THANE428]
 related: [/compare/react, /docs/migrate/into-an-existing-page, /docs/guide/components, /docs/guide/loading-data, /docs/guide/shared-state]
 keywords: [react, jsx, hooks, useState, useEffect, useMemo, next.js]

@@ -6,7 +6,7 @@ group: Routing
 order: 860
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [view transitions, shared element, hero animation, cross-fade, route animation]
 comingFrom:
   react: "`viewTransition` on `<Link>` in React Router, or `<AnimatePresence>` of Motion."

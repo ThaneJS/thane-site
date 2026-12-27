@@ -6,7 +6,7 @@ group: Tooling
 order: 1700
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`import.meta.env.VITE_…` in Vite, or `NEXT_PUBLIC_…` in Next.js."
   vue: "`import.meta.env.VITE_…` in Vite, or `useRuntimeConfig` in Nuxt."

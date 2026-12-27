@@ -6,7 +6,7 @@ group: Testing
 order: 1620
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "The same Playwright or Cypress tests, with `thane serve --prod` where `vite preview` or `next start` was."
   vue: "The same Playwright or Cypress tests, with `thane serve --prod` where `vite preview` was."

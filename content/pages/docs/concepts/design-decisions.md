@@ -2,7 +2,7 @@
 title: Design decisions
 description: Why Thane has no JSX, no virtual DOM and one way to write each thing, and what each of those choices costs.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [why, JSX, virtual DOM, tagged templates, opinionated, trade-offs, Bun, strict]
 related:
   - /docs/concepts/reactivity-model

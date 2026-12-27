@@ -5,7 +5,7 @@ description: Goes to another page of the app from code, after a form or a saved 
 group: API of thane/router
 order: 234
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE437]
 related:
   - /docs/reference/href

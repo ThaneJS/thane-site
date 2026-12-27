@@ -6,7 +6,7 @@ group: Tooling
 order: 1730
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`resolve.alias` in `vite.config.ts` together with `paths`, or `@/…` in Next.js."
   vue: "`resolve.alias` in `vite.config.ts` together with `paths`, where `@` is the `src` folder."

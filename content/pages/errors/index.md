@@ -3,7 +3,7 @@ title: Error codes
 description: Every error and warning of the Thane build, by its code, with the cause and the code to write instead.
 layout: docs
 kind: reference
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [THANE, diagnostics, lint rules, compiler errors, warnings, fix]
 related:
   - /docs/reference/reactivity-rules

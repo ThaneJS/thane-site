@@ -6,7 +6,7 @@ group: State
 order: 220
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [finite state machine, XState, statechart, reducer, discriminated union, wizard, status]
 comingFrom:
   react: "`useReducer` with a state for each case, or XState with `useMachine`."

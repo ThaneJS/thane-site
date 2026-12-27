@@ -6,7 +6,7 @@ group: Templates
 order: 130
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE414, THANE015]
 comingFrom:
   react: "`onClick={…}`. In Thane the event is the browser's own, and `@change` waits until the field is left."

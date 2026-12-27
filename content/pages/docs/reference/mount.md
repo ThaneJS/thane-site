@@ -5,7 +5,7 @@ description: Puts a component, or a route table, into an element of the page and
 group: API of thane
 order: 208
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE411]
 related:
   - /docs/start/project-layout

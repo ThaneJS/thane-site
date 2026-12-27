@@ -2,7 +2,7 @@
 title: The command line
 description: The commands of the thane tool, with every flag, its default and the config key that sets it.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [thane dev, thane build, thane serve, thane check, thane init, thane generate, flags, port, host, prod]
 related:
   - /docs/reference/configuration
@@ -192,7 +192,7 @@ The second line writes `ui/user-card/user-card.component.ts` and `user-card.comp
 | Flag | What it does |
 | --- | --- |
 | `--help`, `-h` | Prints the help and exits |
-| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.3.0 (for Bun 1.5.0)` |
+| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.4.0 (for Bun 1.5.0)` |
 | `--verbose`, `-V` | Prints more of what the build does |
 | `--quiet`, `-q` | Prints errors only |
 

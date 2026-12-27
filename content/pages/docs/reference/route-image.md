@@ -4,7 +4,7 @@ description: The picture of a link preview with its details, for the image field
 group: Types of thane/router
 order: 367
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/recipes/link-preview-images

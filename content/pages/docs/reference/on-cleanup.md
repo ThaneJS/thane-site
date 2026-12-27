@@ -5,7 +5,7 @@ description: Registers what undoes something, a timer, a listener or a connectio
 group: API of thane
 order: 130
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE428]
 related:
   - /docs/guide/lifecycle

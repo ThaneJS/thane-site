@@ -6,7 +6,7 @@ group: Components
 order: 140
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [tree, tree view, nested comments, nested list, folders, recursion]
 comingFrom:
   react: "The same: a component that returns itself in its JSX."

@@ -3,7 +3,7 @@ title: What Thane is
 heading: What is Thane?
 description: Thane is a TypeScript framework for apps that run in the browser. Its build refuses code whose page would not follow its state.
 order: 10
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/start/quick-start, /docs/start/tour, /compare, /docs/concepts/known-limitations]
 ---
 

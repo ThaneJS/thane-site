@@ -137,6 +137,14 @@ if (everything) {
     problems.push(
       `content/thane/ is of Thane ${sourceLines.version}, and ${thanePackage.version} is installed: bun run refresh:thane`,
     );
+  // What a page shows of the version is the installed one's: the output of the command, and a package.json
+  const printed = /thane v([\d.]+) \(for Bun|Thane ([\d.]+) builds with Bun|"thane": "([\d.]+)"/g;
+  for (const { file, body, generated } of site.pages.values()) {
+    if (generated) continue;
+    for (const [text, ...versions] of body.matchAll(printed))
+      if (!versions.includes(thanePackage.version))
+        problems.push(`${file}: "${text}", and Thane ${thanePackage.version} is installed`);
+  }
   const running = [...site.examples.values()]
     .filter(({ meta }) => meta.kind !== 'static')
     .map((example) => Object.values(example.sides.at(-1)!.files).join('\n'));

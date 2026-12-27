@@ -118,8 +118,8 @@ What is not as in the original:
   sessions share in the cache, which is worth $0.09. They are counted as new for all.
 - **The servers and plugins that some frameworks offer to a coding agent's client were left out,** which may cost
   Next.js, Angular, SvelteKit and Astro something.
-- **Thane is a version that npm does not have yet.** The first four rounds installed it from a file, the last two with
-  `npm install thane` from a copy of npm's registry that has it.
+- **Thane was a version that npm did not have at the time.** The first four rounds installed it from a file, the last
+  two with `npm install thane` from a copy of npm's registry that had it.
 - **The lines of ReactiveScript include its `.rx` files,** which the original's script does not know.
 - **The sandbox is not the original's container,** and the prompt has a few lines on how to reach it.
 - **Lighthouse ran on two apps at a time,** each on processors of its own, with the frameworks mixed.

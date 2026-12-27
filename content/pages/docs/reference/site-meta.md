@@ -4,7 +4,7 @@ description: The head of the whole site. Its address, the template for titles, a
 group: Types of thane/router
 order: 364
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/guide/head-and-seo

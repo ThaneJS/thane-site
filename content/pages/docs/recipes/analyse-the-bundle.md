@@ -6,7 +6,7 @@ group: Performance
 order: 1330
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [bundle size, bundle analyzer, metafile, tree shaking, chunk size, webpack-bundle-analyzer]
 comingFrom:
   react: "`rollup-plugin-visualizer` with Vite, or `@next/bundle-analyzer`."

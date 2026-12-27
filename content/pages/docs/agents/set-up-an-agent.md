@@ -2,7 +2,7 @@
 title: Set up an agent
 description: Give a coding agent the Thane guide, the command that checks its work, and the few lines your own project needs.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [AGENTS.md, skill, skills, rules file, instructions, prompt, setup]
 related:
   - /docs/agents/the-check-loop

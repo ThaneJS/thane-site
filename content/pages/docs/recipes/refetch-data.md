@@ -6,7 +6,7 @@ group: Loaded data
 order: 500
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [refetch, reload, refresh, polling, retry, revalidate, setInterval, invalidate]
 comingFrom:
   react: "`refetch()` and `refetchInterval` of TanStack Query, or a counter in the dependencies of `useEffect`."

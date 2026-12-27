@@ -4,7 +4,7 @@ description: The type of what a component's setup is given. It holds the props a
 group: Types of thane
 order: 338
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417]
 related:
   - /docs/reference/define-component

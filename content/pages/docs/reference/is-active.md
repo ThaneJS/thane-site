@@ -5,7 +5,7 @@ description: Says whether the current path belongs to a route, or to anything be
 group: API of thane/router
 order: 250
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/recipes/active-links

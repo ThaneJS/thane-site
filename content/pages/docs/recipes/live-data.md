@@ -6,7 +6,7 @@ group: Loaded data
 order: 540
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [WebSocket, EventSource, server-sent events, SSE, realtime, subscription, streaming, socket]
 comingFrom:
   react: "A `WebSocket` in `useEffect`, closed by the function it returns, or `useSyncExternalStore`."

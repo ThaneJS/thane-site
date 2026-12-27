@@ -6,7 +6,7 @@ group: Loaded data
 order: 510
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [cache, TanStack Query, SWR, stale while revalidate, dedupe, prefetch, invalidate]
 comingFrom:
   react: "`useQuery` of TanStack Query with a `queryKey` and `staleTime`, or `useSWR`."

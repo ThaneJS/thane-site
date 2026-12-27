@@ -6,7 +6,7 @@ group: Working with other code
 order: 1910
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "Custom elements in JSX, which pass props as properties since React 19."
   vue: "`compilerOptions.isCustomElement`, and `defineCustomElement` for the other way."

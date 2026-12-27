@@ -6,7 +6,7 @@ group: Pages
 order: 180
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE437, THANE409]
 keywords: [router, navigation, URL parameters, query string, useParams, loader, 404]
 comingFrom:

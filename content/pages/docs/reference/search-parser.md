@@ -4,7 +4,7 @@ description: The type of a function that reads one parameter of the query. Write
 group: Types of thane/router
 order: 380
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/search-schema

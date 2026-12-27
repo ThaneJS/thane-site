@@ -6,7 +6,7 @@ group: Forms
 order: 710
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [async validator, username taken, unique, check availability, debounce, remote validation]
 comingFrom:
   react: "An `async` function in `validate` of React Hook Form, or `onChangeAsync` of TanStack Form."

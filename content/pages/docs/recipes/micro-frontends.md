@@ -6,7 +6,7 @@ group: Working with other code
 order: 1930
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "Module Federation, or a `mount` function that each part exports."
   vue: "Module Federation, or `createApp` in each part."

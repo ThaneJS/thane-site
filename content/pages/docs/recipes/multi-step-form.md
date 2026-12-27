@@ -6,7 +6,7 @@ group: Forms
 order: 730
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [wizard, stepper, form steps, checkout, onboarding, next and back]
 comingFrom:
   react: "`useState` or `useReducer` above the steps, or one React Hook Form with a `FormProvider`."

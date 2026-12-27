@@ -5,7 +5,7 @@ group: State
 order: 60
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE428, THANE435, THANE417]
 comingFrom:
   react: "`useEffect`, without the list of dependencies. A cleanup is given to `onCleanup()` and not returned."

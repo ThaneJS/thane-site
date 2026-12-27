@@ -4,7 +4,7 @@ description: What computed() gives for an async function. The loaded value, with
 group: Types of thane
 order: 305
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE419, THANE420, THANE424, THANE426, THANE427, THANE429]
 related:
   - /docs/reference/computed

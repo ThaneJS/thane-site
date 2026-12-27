@@ -2,7 +2,7 @@
 title: Roadmap
 description: What is known to be missing in Thane, what is missing on purpose, and what there is no promise for.
 order: 70
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [plans, future, planned features, missing, SSR, 1.0]
 related:
   - /docs/concepts/known-limitations
@@ -18,7 +18,7 @@ There are no dates here, and nothing on this page is promised. It sorts what the
 These are written down as gaps, in the documentation or as tests that are known to fail:
 
 - **A failure of an unexpected class.** A `failed` template that handles one class of error shows nothing for the others, and the build does not notice. The case is under [known limitations](/docs/concepts/known-limitations#not-reported).
-- **A signal made in a function that a computed calls.** The build sees one made in the computed itself, and not one call further.
+- **A signal made two calls deep in a computed.** The build sees one made in the computed itself or in a function it calls, and not one call further.
 - **Cycles in production.** Signals that keep setting each other are stopped with an error in a development build. A production build has no check for it.
 
 ## Not there {#not-there}

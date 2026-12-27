@@ -5,7 +5,7 @@ description: Seven frameworks side by side. What you write, what the browser run
 order: 0
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/compare/react, /compare/vue, /compare/angular, /benchmarks, /docs/concepts/known-limitations]
 keywords: [comparison, alternatives, versus, react, vue, svelte, solid, angular, ripple]
 ---
@@ -55,7 +55,7 @@ js-framework-benchmark has one table app, written for each framework by people w
 | React 19.2.0 | {js-framework-benchmark/score.react} | {js-framework-benchmark/size.react} KB | {js-framework-benchmark/first-paint.react} ms |
 | Angular 22.2.2 | {js-framework-benchmark/score.angular} | {js-framework-benchmark/size.angular} KB | {js-framework-benchmark/first-paint.angular} ms |
 
-The numbers are of these versions, in [the run with Chrome 158](https://krausest.github.io/js-framework-benchmark/2026/chrome158.html), read on 26 December 2026. For Thane that is 0.2.0, and these pages describe 0.3.0, which has no official run yet.
+The numbers are of these versions, in [the run with Chrome 158](https://krausest.github.io/js-framework-benchmark/2026/chrome158.html), read on 26 December 2026. For Thane that is 0.2.0, and these pages describe 0.4.0, which has no official run yet.
 
 ::chart speed
 

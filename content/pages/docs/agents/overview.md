@@ -2,7 +2,7 @@
 title: Working with a coding agent
 description: What an agent is told about Thane, what the build guarantees about its work, and what is left for you to review.
 order: 10
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [ai, agent, llm, vibe coding, AGENTS.md, review, generated code]
 related:
   - /docs/agents/set-up-an-agent

@@ -4,7 +4,7 @@ description: The type of a signal that can be read and not written. Use it for p
 group: Types of thane
 order: 300
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE419]
 related:
   - /docs/reference/signal

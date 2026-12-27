@@ -2,7 +2,7 @@
 title: Contributing
 description: How to report a bug, set the repository up, run its checks and send a change to Thane or to this site.
 order: 40
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [pull request, issue, bug report, development setup, tests, verify]
 related: [/community, /docs/project/roadmap, /docs/concepts/how-the-compiler-works, /docs/concepts/security-model]
 ---

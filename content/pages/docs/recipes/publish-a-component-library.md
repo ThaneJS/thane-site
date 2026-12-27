@@ -6,7 +6,7 @@ group: Working with other code
 order: 1940
 status: not-supported
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "A package of components with `react` as a peer dependency, built with Vite's library mode or `tsup`."
   vue: "A package of components with `vue` as a peer dependency, built with Vite's library mode."

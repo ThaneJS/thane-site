@@ -6,7 +6,7 @@ group: Pages
 order: 190
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [meta tags, Open Graph, og:image, canonical, document.title, react-helmet, useHead]
 comingFrom:
   react: "`<title>` and `<meta>` rendered in a component, React Helmet, or `metadata` in Next.js."

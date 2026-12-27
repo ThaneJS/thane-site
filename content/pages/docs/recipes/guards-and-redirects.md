@@ -6,7 +6,7 @@ group: Routing
 order: 810
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [canActivate, beforeEnter, navigation guard, redirect, moved permanently, middleware]
 comingFrom:
   react: "A `loader` that throws `redirect()` in React Router, or a component that renders `<Navigate>`."
@@ -58,7 +58,7 @@ There is no guard for leaving a page. For a form that is half filled in, keep th
 
 **The guard ran before, and things have changed.** It is asked on entering and not again. If the basket can become empty while the checkout is open, the page has to handle that as well.
 
-**Redirects that chase each other.** `/a` to `/b` and `/b` to `/a` would never end. The router stops after ten in a row and says so in the console.
+**Redirects that chase each other.** `/a` to `/b` and `/b` to `/a` would never end. The router stops after ten in a row, and says so in the console of a development build.
 
 **Search engines.** A redirect of the router needs a script. For an address that has moved for good, let the server or the host answer with a 301 as well.
 

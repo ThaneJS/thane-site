@@ -6,7 +6,7 @@ group: Forms
 order: 720
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [upload, input type file, drag and drop, preview, FormData, createObjectURL, dropzone]
 comingFrom:
   react: "An uncontrolled `<input type=\"file\">` with `onChange`, or `react-dropzone`."

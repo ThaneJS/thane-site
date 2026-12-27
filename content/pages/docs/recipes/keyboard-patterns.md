@@ -6,7 +6,7 @@ group: Accessibility
 order: 1420
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [roving tabindex, arrow keys, tablist, tabs, toolbar, aria]
 comingFrom:
   react: "`Tabs` of Radix or React Aria, or `onKeyDown` with an array of refs."

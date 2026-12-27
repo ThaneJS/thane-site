@@ -6,7 +6,7 @@ group: Working with other code
 order: 1920
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`createRoot(element).render()` for each place."
   vue: "`createApp(Reviews, props).mount(element)` for each place."

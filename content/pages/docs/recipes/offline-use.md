@@ -6,7 +6,7 @@ group: App concerns
 order: 2050
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`vite-plugin-pwa` or `next-pwa`, which write a service worker with Workbox."
   vue: "`vite-plugin-pwa` or `@vite-pwa/nuxt`."

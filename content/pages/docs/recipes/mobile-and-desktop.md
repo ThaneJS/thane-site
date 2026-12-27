@@ -6,7 +6,7 @@ group: Beyond the browser
 order: 2100
 status: not-supported
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "React Native has no counterpart here. Capacitor, Tauri and Electron load a web build."
   vue: "NativeScript-Vue has no counterpart here. Quasar, Capacitor and Tauri load a web build."

@@ -6,7 +6,7 @@ group: Performance
 order: 1300
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [lazy component, dynamic import, code splitting, defer, suspense]
 comingFrom:
   react: "`lazy(() => import('./SeatMap'))` inside `<Suspense>`."

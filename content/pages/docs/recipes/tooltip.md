@@ -6,7 +6,7 @@ group: Overlays
 order: 1130
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [hint, hover, title attribute, icon button, label]
 comingFrom:
   react: "`Tooltip` of Radix or React Aria, or `useState` with `onMouseEnter` and `onFocus`."

@@ -6,7 +6,7 @@ group: Forms
 order: 700
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [validation, required, error message, aria-invalid, schema, Zod, React Hook Form, VeeValidate]
 comingFrom:
   react: "React Hook Form or TanStack Form, or `useActionState` with a schema."

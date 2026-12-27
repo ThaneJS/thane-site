@@ -6,7 +6,7 @@ group: App concerns
 order: 2010
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "A `loader` that throws `redirect`, or a `<RequireAuth>` wrapper in React Router."
   vue: "`router.beforeEach` with `meta.requiresAuth`, or `beforeEnter` of a route."
@@ -59,7 +59,7 @@ Pages are loaded when they are opened, so a visitor who never gets past the guar
 
 - **A guard runs on the way in, and not afterwards.** When somebody signs out on a protected page, it stays on the screen. The example goes to `/` in `signOut`.
 - **The guard protects the page, and not the data.** The server checks every request itself.
-- **Do not guard the sign-in page with the same guard.** It would send the visitor to itself. The router gives up after ten redirects in a row and says so in the console.
+- **Do not guard the sign-in page with the same guard.** It would send the visitor to itself. The router gives up after ten redirects in a row, and says so in the console of a development build.
 - **A prerendered build has nobody signed in.** The build skips a page whose guard sends it away, names it in the log, and leaves the page without content.
 
 ## Accessibility {#accessibility}

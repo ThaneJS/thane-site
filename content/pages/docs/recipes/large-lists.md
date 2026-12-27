@@ -6,7 +6,7 @@ group: Performance
 order: 1310
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [virtual list, virtual scroll, windowing, virtualization, infinite scroll]
 comingFrom:
   react: "`react-window`, or `useVirtualizer` of TanStack Virtual."

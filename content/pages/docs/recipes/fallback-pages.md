@@ -6,7 +6,7 @@ group: Shipping
 order: 1820
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`historyApiFallback` in webpack, or the single-page rewrites that a Vite app needs."
   vue: "The server configuration that `createWebHistory` asks for."

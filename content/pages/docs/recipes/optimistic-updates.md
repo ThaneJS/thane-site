@@ -6,7 +6,7 @@ group: Saving data
 order: 600
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [optimistic UI, useOptimistic, rollback, mutation, instant feedback, like button]
 comingFrom:
   react: "`useOptimistic` with a transition, or `onMutate` and a rollback in TanStack Query."

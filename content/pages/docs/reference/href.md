@@ -5,7 +5,7 @@ description: Fills in a route's pattern and gives the path for a link. Values ar
 group: API of thane/router
 order: 242
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE437]
 related:
   - /docs/reference/navigate

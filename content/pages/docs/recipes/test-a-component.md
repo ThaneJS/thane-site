@@ -6,7 +6,7 @@ group: Testing
 order: 1610
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`render` and `screen` from Testing Library in jsdom, or `mount` of Playwright's component testing."
   vue: "`mount` from `@vue/test-utils`, with `wrapper.setProps` and `wrapper.emitted`."

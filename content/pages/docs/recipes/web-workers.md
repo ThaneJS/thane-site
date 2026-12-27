@@ -6,7 +6,7 @@ group: App concerns
 order: 2060
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`new Worker(new URL(…, import.meta.url))` in an effect, or Comlink."
   vue: "`useWebWorker` or `useWebWorkerFn` from VueUse."

@@ -2,7 +2,7 @@
 title: Moving from Angular to Thane
 description: Signals, inputs, outputs and services have a place in Thane, and classes and injectors do not. One ticket list in both, and a plan for the move.
 order: 50
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE006, THANE417, THANE415, THANE409]
 related: [/compare/angular, /docs/guide/components, /docs/guide/shared-state, /docs/guide/routing, /docs/migrate/into-an-existing-page]
 keywords: [angular, signals, dependency injection, services, rxjs, resource, zoneless, cli]

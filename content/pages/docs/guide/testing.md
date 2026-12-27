@@ -6,7 +6,7 @@ group: Quality and shipping
 order: 260
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [unit test, bun test, vitest, jest, playwright, cypress, testing library, jsdom]
 comingFrom:
   react: "Vitest for functions. React Testing Library has no counterpart, as a component needs a build and a browser."

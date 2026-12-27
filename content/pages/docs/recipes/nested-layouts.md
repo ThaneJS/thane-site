@@ -6,7 +6,7 @@ group: Routing
 order: 800
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [nested routes, child routes, outlet, layout route, sidebar, sub navigation]
 comingFrom:
   react: "Nested routes with `<Outlet>` in React Router, or `layout.tsx` in Next.js."

@@ -2,7 +2,7 @@
 title: Template syntax
 description: Every binding and marker of a Thane template on one page, with what each takes, what it does, and where to read more.
 order: 10
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [html, bind, class toggle, event modifiers, directives, interpolation, whitespace, slot]
 related:
   - /docs/guide/templates

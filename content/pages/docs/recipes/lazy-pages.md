@@ -6,7 +6,7 @@ group: Routing
 order: 820
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [code splitting, lazy route, chunk, dynamic import, prefetch, preload]
 comingFrom:
   react: "`lazy()` with `<Suspense>`, or `lazy` of a route in React Router."

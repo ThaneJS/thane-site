@@ -6,7 +6,7 @@ group: Rendering modes
 order: 1200
 status: not-supported
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [SSR, renderToString, hydration, server components, streaming, isomorphic]
 comingFrom:
   react: "`renderToPipeableStream()` and `hydrateRoot()`, or a framework such as Next.js. Thane has no equivalent."

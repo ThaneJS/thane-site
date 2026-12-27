@@ -4,7 +4,7 @@ description: The query parameters of a route, each with the parser that reads it
 group: Types of thane/router
 order: 383
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/recipes/filters-in-the-url

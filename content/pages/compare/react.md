@@ -4,7 +4,7 @@ description: The same list in React 19 and in Thane, with measured speed and siz
 order: 10
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/docs/migrate/from-react, /compare, /benchmarks/js-framework-benchmark, /benchmarks/agents, /docs/concepts/known-limitations]
 keywords: [react, thane vs react, jsx, hooks, react compiler, next.js, server components]
 ---
@@ -25,7 +25,7 @@ What differs is where things are said. React splits the component, so that the p
 
 ## Measured {#measured}
 
-In js-framework-benchmark, React 19.2.0 scores {js-framework-benchmark/score.react} and Thane 0.2.0 scores {js-framework-benchmark/score.thane}. The score is time against the fastest entry, so less is better. Both come from the run with Chrome 158. This site describes 0.3.0, which has no official run yet.
+In js-framework-benchmark, React 19.2.0 scores {js-framework-benchmark/score.react} and Thane 0.2.0 scores {js-framework-benchmark/score.thane}. The score is time against the fastest entry, so less is better. Both come from the run with Chrome 158. This site describes 0.4.0, which has no official run yet.
 
 ::chart speed
 

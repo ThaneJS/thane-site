@@ -6,7 +6,7 @@ group: Overlays
 order: 1150
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [focus trap, inert, side panel, drawer, sheet, aria-modal]
 comingFrom:
   react: "`focus-trap-react`, or `FocusScope` of Radix and React Aria."

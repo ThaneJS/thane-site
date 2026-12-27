@@ -2,7 +2,7 @@
 title: Renamed and removed APIs
 description: Every API of Thane that has another name now, or is gone, with what to write in its place.
 order: 60
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [whenElse, mountComponent, ComponentHTMLSelector, typecheck, router-outlet, deprecated, breaking changes, old API]
 related:
   - /docs/project/upgrading

@@ -5,7 +5,7 @@ group: Templates
 order: 150
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE016]
 keywords: [useRef, viewChild, bind:this, focus an input, DOM access]
 comingFrom:

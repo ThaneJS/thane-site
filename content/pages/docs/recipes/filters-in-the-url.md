@@ -6,7 +6,7 @@ group: Routing
 order: 880
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [query string, search params, query parameters, useSearchParams, shareable link, nuqs]
 comingFrom:
   react: "`useSearchParams()` of React Router, or `useQueryState()` of nuqs."

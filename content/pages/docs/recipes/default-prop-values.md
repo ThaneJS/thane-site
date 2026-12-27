@@ -6,7 +6,7 @@ group: Components
 order: 100
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [defaultProps, optional props, fallback value, optional input]
 comingFrom:
   react: "A default in the destructured parameter, `function Badge({ unit = 'tins' })`. `defaultProps` did this before."

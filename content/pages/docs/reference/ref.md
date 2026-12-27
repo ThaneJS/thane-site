@@ -5,7 +5,7 @@ description: Gives you one element of the template, for what a binding cannot do
 group: API of thane
 order: 160
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE016]
 related:
   - /docs/guide/element-refs

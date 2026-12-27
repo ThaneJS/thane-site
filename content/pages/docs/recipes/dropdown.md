@@ -6,7 +6,7 @@ group: Overlays
 order: 1120
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [menu, popover, context menu, select, click outside]
 comingFrom:
   react: "`useState` with an outside-click hook, or `DropdownMenu` of Radix and `Menu` of Headless UI."

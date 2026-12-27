@@ -6,7 +6,7 @@ group: Look
 order: 220
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE438, THANE013]
 keywords: [scoped css, css modules, styled-components, ":host", adoptedStyleSheets, css variables]
 comingFrom:
@@ -48,7 +48,7 @@ You can nest rules with `&`, as the first example does. The browsers that Thane 
 
 ## The component's own element {#host}
 
-Every component has an element, named after it, and `:host` is that element. It starts out inline, because a browser does not know the tag. Padding and width then look wrong until you give it a `display`.
+Every component has an element, named after it, and `:host` is that element. It starts out inline, because a browser does not know the tag. Padding and width then look wrong until you give it a `display`. As a whole row of a list it is a block from the start, and `:host { display: … }` changes that too.
 
 `:host(.wide)` matches when the element has that class. `:host-context(.dark)` matches when something further out has it, such as a theme class on the `<body>`.
 

@@ -6,7 +6,7 @@ group: Tooling
 order: 1760
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`eslint-plugin-react-hooks` with its `exhaustive-deps` rule, and Prettier."
   vue: "`eslint-plugin-vue` with `vue-tsc`, and Prettier."

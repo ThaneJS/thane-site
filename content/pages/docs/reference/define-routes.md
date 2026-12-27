@@ -5,7 +5,7 @@ description: The route table of an app. It says which page each path shows, what
 group: API of thane/router
 order: 230
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE413, THANE437]
 related:
   - /docs/guide/routing
@@ -120,7 +120,7 @@ It lies over the page on the screen, in a box that its styles can shape. The rou
 - **A trailing slash makes no difference** to the match, and `route.path` keeps it.
 - **An empty part is no value.** `/walks/` is not `/walks/:id` with an empty `id`.
 - **The whole path is compared.** The router has no option for an app in a folder of its site, which is the subject of [base paths](/docs/recipes/base-path).
-- **Ten redirects in a row are the end.** A loop stops there, with an error in the console.
+- **Ten redirects in a row are the end.** A loop stops there, with an error in the console of a development build.
 - **Keep the table readable for the build.** A spread of another file's routes is fine. With the result of a function in it, such as `...makeRoutes()`, the paths are known to nobody before the app runs, and the types accept any path.
 
 ## Common mistakes {#common-mistakes}

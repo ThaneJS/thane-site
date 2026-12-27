@@ -4,7 +4,7 @@ description: Lets the browser animate the change from one page to the next. Give
 group: API of thane/router
 order: 258
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/recipes/page-transitions

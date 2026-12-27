@@ -4,7 +4,7 @@ description: The type of what the setup of a page is given, with the route that 
 group: Types of thane
 order: 341
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/define-page

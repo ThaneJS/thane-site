@@ -5,7 +5,7 @@ description: Reads one of a list of words from the query of an address, such as 
 group: API of thane/router
 order: 286
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/search-schema

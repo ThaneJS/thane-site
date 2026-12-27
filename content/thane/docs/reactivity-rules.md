@@ -414,7 +414,7 @@ src/main.ts:5:76 - error THANE432: `signal(item.title)` makes a signal inside th
 
 A signal tells what reads it when it is written with another value, and an array that was added to is the array it
 was. A list is written with a new array, and an item that changes is a new object in it: its row is the one that is
-made again.
+updated.
 
 ```ts
 import { defineComponent, signal, html, repeat } from 'thane';

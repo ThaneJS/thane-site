@@ -6,7 +6,7 @@ group: Quality and shipping
 order: 270
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE203]
 keywords: [bundler, vite, webpack, deploy, minify, dist, environment variables, thane.config.json]
 comingFrom:

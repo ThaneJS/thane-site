@@ -6,7 +6,7 @@ group: App concerns
 order: 2030
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`useFormatter` from `next-intl`, `date-fns`, or `Intl` itself."
   vue: "`$d` and `$n` from `vue-i18n`, or `Intl` itself."

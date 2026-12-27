@@ -6,7 +6,7 @@ group: Shipping
 order: 1810
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`base` in Vite with `basename` of React Router, or `basePath` in Next.js. Here the routes carry the folder."
   vue: "`base` in Vite with `createWebHistory(import.meta.env.BASE_URL)`. Here the routes carry the folder."

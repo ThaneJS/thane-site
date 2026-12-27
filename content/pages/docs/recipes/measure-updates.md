@@ -6,7 +6,7 @@ group: Performance
 order: 1320
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [performance, profiling, benchmark, performance.now, devtools, slow render]
 comingFrom:
   react: "`<Profiler onRender={…}>` and the Profiler of React DevTools."

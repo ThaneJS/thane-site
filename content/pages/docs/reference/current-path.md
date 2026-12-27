@@ -5,7 +5,7 @@ description: The path of the page as a signal. What reads it follows each naviga
 group: API of thane/router
 order: 246
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE414, THANE417, THANE419]
 related:
   - /docs/reference/is-active

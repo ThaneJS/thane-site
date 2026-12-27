@@ -6,7 +6,7 @@ group: App concerns
 order: 2040
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`useLocalStorage` from a hooks library, or the `persist` middleware of Zustand."
   vue: "`useLocalStorage` from VueUse, or `pinia-plugin-persistedstate`."

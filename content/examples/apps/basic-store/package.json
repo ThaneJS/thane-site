@@ -10,7 +10,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "thane": ">=0.3.0"
+    "thane": ">=0.4.0"
   },
   "devDependencies": {
     "bun": "1.5.0"

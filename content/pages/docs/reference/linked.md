@@ -5,7 +5,7 @@ description: Makes a signal that starts from other state, can be written, and st
 group: API of thane
 order: 115
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE417, THANE418]
 related:
   - /docs/guide/linked-state

@@ -6,7 +6,7 @@ group: Testing
 order: 1640
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`eslint` with the hooks plugin and `tsc --noEmit` as two steps. `thane check` is both."
   vue: "`vue-tsc` and `eslint-plugin-vue`. `thane check` is both."

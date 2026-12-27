@@ -5,7 +5,7 @@ group: Templates
 order: 120
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE404, THANE007, THANE010, THANE011]
 comingFrom:
   react: "`items.map(…)` with a `key` on the element. The key moves into the options of `repeat()`."
@@ -74,7 +74,9 @@ A bid writes the signal of one lot. The list is not looked at, and one text on t
 
 ## Rows that are components {#rows-that-are-components}
 
-A row can be a component: `repeat(books(), (book) => BookRow({ book }), { key: 'id' })`. There is one thing to know. When `book` is replaced by a new object with the same key, `BookRow` is mounted again, and starts over.
+A row can be a component: `repeat(books(), (book) => BookRow({ book }), { key: 'id' })`. Each row is then a `<book-row>`, one below the other, and a parent's styles reach it by that name.
+
+There is one thing to know. When `book` is replaced by a new object with the same key, `BookRow` is mounted again, and starts over.
 
 If the row holds state of its own, such as an open editor, give it something that stays the same:
 

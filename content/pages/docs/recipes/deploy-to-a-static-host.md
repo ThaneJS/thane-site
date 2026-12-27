@@ -6,7 +6,7 @@ group: Shipping
 order: 1800
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "`vite build` and the `dist` folder, or `output: 'export'` in Next.js."
   vue: "`vite build` and the `dist` folder, or `nuxt generate`."

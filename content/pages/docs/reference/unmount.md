@@ -5,7 +5,7 @@ description: Destroys what a mount() put on the page. Hooks and cleanups run, th
 group: API of thane
 order: 212
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE428]
 related:
   - /docs/reference/mount

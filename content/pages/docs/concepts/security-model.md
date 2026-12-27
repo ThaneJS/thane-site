@@ -2,7 +2,7 @@
 title: Security model
 description: What Thane guarantees about untrusted data, the build and the dev server, and what stays your job.
 order: 50
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [XSS, escaping, sanitise, innerHTML, untrusted data, CSP, Trusted Types, secrets, vulnerability]
 related:
   - /docs/recipes/render-trusted-html

@@ -5,7 +5,7 @@ group: Templates
 order: 90
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE404, THANE006, THANE009, THANE433]
 comingFrom:
   react: "JSX. Write `class` and `for`, `@click` in place of `onClick`, and close every tag as HTML does."

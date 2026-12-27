@@ -6,7 +6,7 @@ group: Components
 order: 120
 status: pattern
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [emit, callback prop, output, lift state up, child to parent communication]
 comingFrom:
   react: "The same: a callback prop, `onQuantity={(n) => …}`."

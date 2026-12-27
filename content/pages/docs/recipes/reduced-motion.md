@@ -6,7 +6,7 @@ group: Accessibility
 order: 1430
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [prefers-reduced-motion, animation, vestibular, matchMedia, accessibility]
 comingFrom:
   react: "`useReducedMotion` of Motion, or a `useMediaQuery` hook."

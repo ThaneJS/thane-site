@@ -6,7 +6,7 @@ group: Overlays
 order: 1100
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [dialog, popup, confirm, lightbox, showModal, overlay]
 comingFrom:
   react: "`createPortal` into `document.body`, or a ref to a `<dialog>` with `showModal()` in `useEffect`."

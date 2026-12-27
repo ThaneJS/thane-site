@@ -4,7 +4,7 @@ description: The type of every path the app has a route for. A list of links or 
 group: Types of thane
 order: 350
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE437]
 related:
   - /docs/recipes/typed-routes

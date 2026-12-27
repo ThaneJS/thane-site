@@ -4,7 +4,7 @@ description: The fields of the document's head that a route can set, from the ti
 group: Types of thane/router
 order: 361
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/guide/head-and-seo

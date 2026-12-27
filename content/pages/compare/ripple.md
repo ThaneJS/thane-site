@@ -4,7 +4,7 @@ description: Two young frameworks that compile to direct DOM updates. The same l
 order: 60
 kind: comparison
 layout: article
-checked: 2026-12-26
+checked: 2026-12-27
 related: [/compare, /compare/solid, /docs/concepts/how-the-compiler-works, /docs/project/roadmap, /benchmarks/js-framework-benchmark]
 keywords: [ripple, ripplejs, thane vs ripple, tsrx, signals]
 ---
@@ -30,7 +30,7 @@ Thane puts all state above the template and names the states of the load in `whe
 
 ## Measured {#measured}
 
-js-framework-benchmark has Ripple 0.3.112 at {js-framework-benchmark/score.ripple} and Thane 0.2.0 at {js-framework-benchmark/score.thane}, with 1 for the fastest entry. The run is the one with Chrome 158. Both have moved on. Ripple is at 0.6.1, and this site describes Thane 0.3.0.
+js-framework-benchmark has Ripple 0.3.112 at {js-framework-benchmark/score.ripple} and Thane 0.2.0 at {js-framework-benchmark/score.thane}, with 1 for the fastest entry. The run is the one with Chrome 158. Both have moved on. Ripple is at 0.6.1, and this site describes Thane 0.4.0.
 
 ::chart nine-operations
 

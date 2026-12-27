@@ -6,7 +6,7 @@ group: Styling
 order: 1030
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [exit animation, mount animation, transition group, starting-style, list animation, fade out]
 comingFrom:
   react: "`<AnimatePresence>` of Motion, or `<TransitionGroup>` of React Transition Group."

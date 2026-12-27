@@ -6,7 +6,7 @@ group: Head and SEO
 order: 900
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [og:image, open graph, twitter card, social preview, meta tags, sharing]
 comingFrom:
   react: "`<meta property=\"og:image\">` in a component in React 19, or `generateMetadata` in Next.js."

@@ -4,7 +4,7 @@ description: One tag of the document's head, written as an object. A function in
 group: Types of thane/router
 order: 376
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: []
 related:
   - /docs/reference/custom-meta-field

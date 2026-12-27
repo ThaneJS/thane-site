@@ -6,7 +6,7 @@ group: App concerns
 order: 2000
 status: pattern
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 comingFrom:
   react: "An `AuthContext` with a `useAuth` hook, or Auth.js with `useSession`."
   vue: "A Pinia store for the user, or `useUserSession` in Nuxt."

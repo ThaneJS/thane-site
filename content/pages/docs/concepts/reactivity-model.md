@@ -2,7 +2,7 @@
 title: The reactivity model
 description: What happens between a write to a signal and the change on the page, in which order, and what that asks of your code.
 order: 20
-checked: 2026-12-26
+checked: 2026-12-27
 keywords: [signals, fine-grained, dependency tracking, notification, glitch, ownership, setup runs once]
 related:
   - /docs/guide/signals

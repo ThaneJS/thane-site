@@ -5,7 +5,7 @@ group: Templates
 order: 110
 status: built-in
 since: 0.2.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE404, THANE414, THANE014]
 comingFrom:
   react: "`{open && <p>…</p>}` and `{open ? <A /> : <B />}` are both `when()`. The build prints the line."

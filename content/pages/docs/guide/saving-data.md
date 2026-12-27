@@ -5,7 +5,7 @@ group: Data
 order: 170
 status: built-in
 since: 0.3.0
-checked: 2026-12-26
+checked: 2026-12-27
 errors: [THANE421, THANE422, THANE425, THANE430]
 keywords: [mutation, POST, submit, useMutation, optimistic update, pending, save button]
 comingFrom:
