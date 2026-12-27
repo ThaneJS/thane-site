@@ -35,6 +35,8 @@ for (const scheme of ['dark', 'light'] as const)
           await page.locator('.cm-content').waitFor({ state: 'attached' });
           await page.locator('.stage .note').first().waitFor({ state: 'hidden', timeout: 20_000 });
         }
+        // Its first example loads a list, which is in view from a tablet's width on
+        if (name === 'comparison' && width !== 'phone') await page.getByText('5 packets').first().waitFor();
         await page.evaluate(() => document.fonts.ready);
         // The part that a reader sees first, and not the whole of a long page: parts further down start as one gets there
         await expect(page).toHaveScreenshot(`${name}-${width}-${scheme}.png`, {
