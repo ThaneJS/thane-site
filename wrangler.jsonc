@@ -1,0 +1,15 @@
+// What Cloudflare serves, and where. The "deploy" job of .github/workflows/ci.yml sends it there
+{
+  "name": "thanejs",
+  "compatibility_date": "2026-12-27",
+  // Files alone: there is no "main", so no code runs on the host
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  // The first deploy makes the DNS record and the certificate of this domain
+  "routes": [{ "pattern": "thanejs.dev", "custom_domain": true }],
+  // The site has one address
+  "workers_dev": false,
+  "preview_urls": false,
+}

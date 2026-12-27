@@ -54,16 +54,17 @@ and the reference and the CLI pages are read from the package. The package does 
 and rules, so `content/thane/` has them. To move to a newer Thane:
 
 ```sh
-bun add --exact thane@0.4.0
+bun add --exact thane@latest
 bun run refresh:thane
 bun run check          # names every page and example that the new version no longer agrees with
 ```
 
 ## Deploying
 
-The site is a folder of files: nothing runs on the host. It goes to [Cloudflare Pages](https://developers.cloudflare.com/pages/),
-at `https://thanejs.dev`, which `site.config.ts` names. The free plan has room for it: 20,000 files where the site has
-under 5,000, and no charge or limit for requests to files.
+The site is a folder of files: nothing runs on the host. It goes to
+[Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), at `https://thanejs.dev`, as
+`wrangler.jsonc` says. The free plan has room for it: 20,000 files where the site has under 5,000, and no charge or limit
+for requests to files.
 
 Nothing is deployed by a push. To deploy, open **Actions**, **CI** and **Run workflow** on GitHub, on `master`. All
 checks run, and the files that passed them go to Cloudflare. The build runs on GitHub, as it needs a browser.
@@ -72,11 +73,10 @@ Once, before the first time:
 
 1. Make a Cloudflare account, and add `thanejs.dev` to it as a site on the free plan. Cloudflare shows two nameservers.
    Enter them where the domain was bought. A domain without a part before it needs that.
-2. In Cloudflare, make an API token with the permission **Account, Cloudflare Pages, Edit**. In this repository's settings
-   on GitHub, under **Secrets and variables**, **Actions**, add it as `CLOUDFLARE_API_TOKEN`, and the account's id as
-   `CLOUDFLARE_ACCOUNT_ID`.
-3. Deploy. The first time makes the project `thanejs`, and the site is at an address that ends in `.pages.dev`.
-4. In the project on Cloudflare, under **Custom domains**, add `thanejs.dev`.
+2. In Cloudflare, make an API token from the template **Edit Cloudflare Workers**, for that account and that domain alone.
+   In this repository's settings on GitHub, under **Secrets and variables**, **Actions**, add it as `CLOUDFLARE_API_TOKEN`,
+   and the account's id as `CLOUDFLARE_ACCOUNT_ID`.
+3. Deploy. The first time makes the Worker `thanejs`, the DNS record of `thanejs.dev` and its certificate.
 
 Another host works if it applies `dist/_headers` and `dist/_redirects`. `PREVIEW_ORIGIN` at build time is optional: a
 second origin for the playground's previews. Without one they run in a frame with an origin of its own.

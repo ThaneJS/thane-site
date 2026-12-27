@@ -1,4 +1,4 @@
-/** The rules a static host reads: `_headers` and `_redirects`, in the form that Cloudflare Pages and Netlify share */
+/** The rules a static host reads: `_headers` and `_redirects`, in the form that Cloudflare and Netlify share */
 import { readFileSync, readdirSync } from 'node:fs';
 import { site } from '../../../site.config.js';
 import type { Page } from '../content.js';

@@ -194,7 +194,7 @@ over(
 for (const name of files.filter((one) => one.startsWith('og/')))
   over(`/${name}`, statSync(`${DIST}/${name}`).size, budgets.image);
 
-// What the host takes: Cloudflare Pages has these limits
+// What the host takes: the limits of a free plan at Cloudflare
 for (const name of files)
   if (statSync(`${DIST}/${name}`).size > 25 * 1024 * 1024) problems.push(`/${name} is larger than 25 MiB`);
 if (files.length > 20_000) problems.push(`${files.length} files: the host takes 20,000`);

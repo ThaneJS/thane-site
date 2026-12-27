@@ -75,6 +75,9 @@ The site is files. The spec also asks for a page's Markdown at the page's own ad
 `Accept: text/markdown`. Only a function on the host can do that, for every page that is asked for, so it was left out:
 an agent gets what a reader gets. The Markdown of a page is a file of its own, at the page's address with `.md`.
 
+Cloudflare has two products for such a site, Workers and Pages, with the same free plan for files. It is on Workers, as
+Cloudflare says to start new sites there. Its settings are in `wrangler.jsonc`.
+
 ## What was left out
 
 | Part | In the spec | Why |
