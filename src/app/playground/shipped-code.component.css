@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+.size {
+  padding: 10px 14px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+pre {
+  margin: 0;
+  padding: 0 14px 14px;
+  color: var(--code-text);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

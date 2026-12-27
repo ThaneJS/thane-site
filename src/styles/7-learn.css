@@ -1,0 +1,40 @@
+/* The list of the tutorial's steps */
+.article .chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 34px 40px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.article .chapters > li {
+  margin: 0;
+}
+.article .chapters > li::marker {
+  content: '';
+}
+.article .chapters h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.chapters p {
+  margin: 6px 0 10px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.chapters ol {
+  margin: 0;
+  padding-left: 30px;
+}
+.chapters ol li::marker {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+.badge {
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font-size: 0.74rem;
+  font-weight: 650;
+}

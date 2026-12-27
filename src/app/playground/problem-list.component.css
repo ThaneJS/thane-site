@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.message {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.message:hover .text {
+  text-decoration: underline;
+}
+.mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.warning .mark {
+  background: transparent;
+  color: var(--warning);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.place,
+.code,
+a {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+a {
+  color: var(--brand-text);
+}
+.fix {
+  margin: 4px 0 0 28px;
+  color: var(--text-muted);
+}
+.fix b {
+  color: var(--success);
+}
+li > a,
+li > .code {
+  margin-left: 28px;
+}
+.none {
+  padding: 14px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}

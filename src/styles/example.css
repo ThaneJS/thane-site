@@ -1,0 +1,154 @@
+/* The plain look every example starts from: in the docs, in the playground and in a project that is downloaded */
+:root,
+:host {
+  color-scheme: dark light;
+  --accent: #0018f0;
+  --accent-text: light-dark(#0018f0, #7c9bff);
+  --ink: light-dark(#0b1026, #e8ecfa);
+  --quiet: light-dark(#4a5578, #9aa5c7);
+  --line: light-dark(#c3cce4, #34406f);
+  --panel: light-dark(#f5f7fd, #0c1022);
+  --page: light-dark(#ffffff, #060814);
+  --good: light-dark(#0b7550, #3ddc97);
+  --bad: light-dark(#c62828, #ff6b6b);
+}
+:root {
+  background: var(--page);
+}
+body,
+.example-root {
+  margin: 0;
+  color: var(--ink);
+  font:
+    16px/1.5 Archivo,
+    system-ui,
+    sans-serif;
+}
+body {
+  padding: 20px;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+h2 {
+  font-size: 1.1rem;
+}
+h3 {
+  font-size: 1rem;
+}
+p,
+ul,
+ol,
+dl,
+form,
+fieldset,
+table {
+  margin: 0 0 12px;
+}
+:is(p, ul, ol, form, table, fieldset):last-child {
+  margin-bottom: 0;
+}
+ul,
+ol {
+  padding-left: 22px;
+}
+a {
+  color: var(--accent-text);
+}
+button,
+input,
+select,
+textarea {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.15);
+}
+/* A line break between two elements leaves no space in a Thane template */
+:where(button + button, label + button, input + button, select + button, output + button) {
+  margin-left: 8px;
+}
+button + :is(p, ul, ol, dl, table, pre) {
+  margin-top: 12px;
+}
+button.quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: inherit;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+input,
+select,
+textarea {
+  padding: 6px 10px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--accent);
+  vertical-align: middle;
+}
+input[type='range'] {
+  padding: 0;
+  accent-color: var(--accent);
+  vertical-align: middle;
+}
+label {
+  display: inline-block;
+  margin: 0 10px 8px 0;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 6px 14px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+code,
+output,
+pre {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.92em;
+}
+[role='alert'] {
+  color: var(--bad);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}

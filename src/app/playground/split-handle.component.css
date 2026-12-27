@@ -1,0 +1,27 @@
+:host {
+  position: relative;
+  display: block;
+  background: var(--border);
+}
+div {
+  position: absolute;
+  z-index: 2;
+  inset: 0 -4px;
+  cursor: col-resize;
+  touch-action: none;
+}
+div.y {
+  inset: -4px 0;
+  cursor: row-resize;
+}
+div:hover,
+div:focus-visible,
+div.held {
+  background: linear-gradient(var(--brand-text), var(--brand-text)) center / 2px 100% no-repeat;
+  outline: none;
+}
+div.y:hover,
+div.y:focus-visible,
+div.y.held {
+  background-size: 100% 2px;
+}

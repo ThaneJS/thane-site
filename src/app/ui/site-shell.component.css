@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+:host > router-outlet {
+  display: block;
+  flex: 1;
+  min-height: 70vh;
+}
+:host > .skip {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+:host > .skip:focus {
+  top: 0;
+}

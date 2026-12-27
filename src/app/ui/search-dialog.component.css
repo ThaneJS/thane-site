@@ -1,0 +1,91 @@
+dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(640px, calc(100dvh - 40px));
+  margin: 8vh auto auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: rgb(3 4 12 / 65%);
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.field-row > input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 1.05rem;
+}
+.field-row > input::placeholder {
+  color: var(--text-muted);
+}
+.close {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 10px;
+}
+.none {
+  padding: 20px 14px;
+  color: var(--text-muted);
+}
+.none p + p {
+  margin-top: 8px;
+}
+.none b {
+  color: var(--text);
+}
+.help {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.help kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--raised);
+}
+.help > [role='status'] {
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  dialog {
+    margin-top: 12px;
+  }
+  .help kbd,
+  .help {
+    font-size: 0;
+  }
+  .help > [role='status'] {
+    font-size: 0.8rem;
+  }
+}

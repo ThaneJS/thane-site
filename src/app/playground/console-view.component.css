@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+.log {
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.warn {
+  color: var(--warning);
+}
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.debug,
+.none {
+  color: var(--text-muted);
+}

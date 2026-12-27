@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+.kind {
+  margin: 14px 12px 4px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.results a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  text-decoration: none;
+}
+.results a:hover {
+  background: var(--surface);
+}
+.results a.active {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.results strong {
+  font-weight: 640;
+}
+.heading::before {
+  content: '› ';
+}
+.heading {
+  margin-left: 6px;
+  font-size: 0.92rem;
+}
+.note {
+  display: block;
+  color: var(--brand-text);
+}
+.excerpt {
+  display: block;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.active .excerpt,
+.active .note {
+  color: inherit;
+}

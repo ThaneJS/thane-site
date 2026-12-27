@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px var(--gutter);
+  outline: none;
+}
+.code {
+  color: var(--brand-text);
+  font-size: clamp(5rem, 18vw, 10rem);
+  font-weight: 880;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+h1 {
+  margin-top: 20px;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+.path {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+form {
+  margin-top: 32px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  gap: 10px;
+}
+.row > input {
+  flex: 1;
+  min-width: 0;
+}
+section {
+  margin-top: 36px;
+}
+h2 {
+  font-size: 1.1rem;
+}
+ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+li > span {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 40px;
+}

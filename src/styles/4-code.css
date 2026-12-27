@@ -1,0 +1,454 @@
+/* The code window: the site's one surface for code, in the docs, on the home page and in the playground */
+.window {
+  container: window / inline-size;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--code-text);
+}
+.window-bar,
+.result-bar,
+.window-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px 0 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.window-tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.window button,
+.window .file-tab {
+  font-size: 0.82rem;
+}
+.file-tab,
+.side-tab {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  line-height: 40px;
+}
+.side-tab {
+  font-family: var(--font);
+  font-weight: 650;
+}
+.file-tab:hover,
+.side-tab:hover {
+  color: var(--text);
+}
+.file-tab[aria-pressed='true'],
+.side-tab[aria-pressed='true'],
+span.file-tab {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 2px var(--brand);
+}
+span.file-tab {
+  box-shadow: none;
+}
+.window-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.locked {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--text-muted);
+}
+.window-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+}
+.window-tool:hover,
+.window-tool[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--text);
+}
+.window-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.window-code {
+  min-width: 0;
+  background: var(--bg);
+}
+.window-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+}
+@container window (min-width: 780px) {
+  .with-result .window-body,
+  .window-body.split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .window-result {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+.window pre {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.window pre:focus-visible {
+  outline-offset: -2px;
+}
+.window pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: 1em;
+  counter-reset: line;
+}
+.window .line {
+  display: inline-block;
+  width: 100%;
+  min-height: 1.6em;
+  padding: 0 18px 0 0;
+}
+.window .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 34px;
+  margin-right: 14px;
+  color: var(--code-comment);
+  text-align: right;
+  user-select: none;
+  cursor: pointer;
+}
+.window.shell .line::before,
+.window pre.plain .line::before {
+  content: none;
+}
+.window.shell .line,
+.window pre.plain .line {
+  padding-left: 18px;
+}
+.window.wrapped pre code {
+  width: 100%;
+}
+.window.wrapped .line {
+  padding-left: 48px;
+  text-indent: -48px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.window .line.mark,
+.window .line.linked {
+  background: var(--brand-soft);
+  box-shadow: inset 3px 0 var(--brand-text);
+}
+.window .line.add {
+  background: var(--success-soft);
+  box-shadow: inset 3px 0 var(--success);
+}
+.window .line.del {
+  background: var(--danger-soft);
+  box-shadow: inset 3px 0 var(--danger);
+}
+.window.folded .panes {
+  max-height: calc(40 * 1.6 * 0.875rem);
+  overflow: hidden;
+  mask: linear-gradient(#000 82%, transparent);
+}
+.window .unfold {
+  width: 100%;
+  min-height: 36px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--brand-text);
+}
+.c {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.s {
+  color: var(--code-string);
+}
+.n {
+  color: var(--code-number);
+}
+.k {
+  color: var(--code-keyword);
+}
+.f {
+  color: var(--code-function);
+}
+.t {
+  color: var(--code-type);
+}
+.g {
+  color: var(--code-tag);
+}
+.a {
+  color: var(--code-attribute);
+}
+.p {
+  color: var(--code-punctuation);
+}
+.d {
+  color: var(--danger);
+}
+.i {
+  color: var(--success);
+}
+.result-bar {
+  min-height: 36px;
+}
+.result-bar button:not(.window-tool) {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+}
+.result-bar button[aria-pressed='true']:not(.window-tool) {
+  color: var(--text);
+  box-shadow: inset 0 -2px var(--brand-text);
+}
+.result {
+  position: relative;
+  flex: 1;
+  background: var(--bg);
+}
+.result-place {
+  padding: 20px;
+}
+.result-place:has(> iframe) {
+  padding: 0;
+}
+.result-place > iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--bg);
+}
+.result .run {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+.example-error {
+  margin: 0 20px 20px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  font-size: 0.9rem;
+}
+.console {
+  flex: 1;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 0;
+  background: var(--bg);
+}
+.log {
+  padding: 3px 18px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+}
+.log.none {
+  border: 0;
+  color: var(--text-muted);
+}
+.log.error {
+  color: var(--danger);
+}
+.log.warn {
+  color: var(--warning);
+}
+.window pre.ships {
+  max-height: 320px;
+  padding: 14px 18px;
+  overflow: auto;
+  background: var(--bg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+}
+.window pre.ships code {
+  width: 100%;
+}
+.window-status {
+  flex-wrap: wrap;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.window-status .builds::before,
+.window-status .fails::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.window-status .fails::before {
+  background: var(--danger);
+  border-radius: 1px;
+}
+.window-status .open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 8px 0;
+}
+.window-status .button {
+  min-height: 30px;
+  font-family: var(--font);
+}
+/* The build card: what the build refuses, and what to write instead */
+.diagnostics {
+  flex: 1;
+  background: var(--bg);
+}
+.diagnostic {
+  padding: 14px 18px 16px;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.diagnostic + .diagnostic {
+  border-top: 1px solid var(--border);
+}
+.diagnostic-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.diagnostic-head a {
+  color: var(--danger);
+  font-weight: 700;
+}
+.diagnostic-head span {
+  color: var(--text-muted);
+}
+.diagnostic-message {
+  margin-top: 6px;
+  color: var(--text);
+}
+.window pre.diagnostic-line,
+pre.diagnostic-line {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--bg);
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+.window pre.diagnostic-line code {
+  width: auto;
+}
+.diagnostic-fix {
+  margin-top: 10px;
+  color: var(--text);
+}
+.diagnostic-fix b {
+  color: var(--success);
+}
+.prompt {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prompt summary {
+  padding: 12px 16px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.prompt pre {
+  margin: 0;
+  padding: 0 16px 16px;
+  white-space: pre-wrap;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.filter input,
+.field {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+}
+/* Until a script has chosen, and without one, every variant of a command would show: the page's choice does */
+html[data-pm='bun'] pre[data-pm]:not([data-pm='bun']),
+html[data-pm='npm'] pre[data-pm]:not([data-pm='npm']),
+html[data-pm='pnpm'] pre[data-pm]:not([data-pm='pnpm']),
+html[data-pm='yarn'] pre[data-pm]:not([data-pm='yarn']) {
+  display: none;
+}
+html[data-from='react'] .notes > :not(.from-react),
+html[data-from='vue'] .notes > :not(.from-vue),
+html[data-from='svelte'] .notes > :not(.from-svelte),
+html[data-from='solid'] .notes > :not(.from-solid),
+html[data-from='angular'] .notes > :not(.from-angular) {
+  display: none;
+}
+@media print {
+  .window-tools,
+  .window-status,
+  .window-result {
+    display: none;
+  }
+  .window.folded .panes {
+    max-height: none;
+    mask: none;
+  }
+}

@@ -1,0 +1,361 @@
+/* The text of a page, as the build makes it from Markdown */
+.content {
+  margin-top: 36px;
+}
+.content > * {
+  margin-block: 0;
+}
+.content > * + * {
+  margin-top: 1.25rem;
+}
+.content p,
+.content ul,
+.content ol {
+  max-width: 72ch;
+}
+.content h2 {
+  margin-top: 3rem;
+  font-size: 1.6rem;
+}
+.content h3 {
+  margin-top: 2.1rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.01em;
+}
+.content h4 {
+  margin-top: 1.6rem;
+  font-size: 1.02rem;
+}
+.content ul,
+.content ol {
+  padding-left: 1.35rem;
+}
+.content li + li {
+  margin-top: 0.4rem;
+}
+.content li::marker {
+  color: var(--text-muted);
+}
+.content :not(pre) > code {
+  padding: 0.1em 0.36em;
+  border-radius: 4px;
+  background: var(--raised);
+  font-size: 0.88em;
+}
+.content a.api {
+  text-decoration: none;
+}
+.content a.api code {
+  color: var(--brand-text);
+}
+.content a.api:hover code {
+  text-decoration: underline;
+}
+.content strong {
+  font-weight: 680;
+}
+.content hr {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+}
+.anchor {
+  margin-left: 0.2em;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+:is(h2, h3, h4):hover > .anchor,
+.anchor:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .anchor {
+    opacity: 0.6;
+  }
+}
+.term {
+  position: relative;
+  border-bottom: 1px dotted var(--text-muted);
+  cursor: help;
+}
+.term > [role='tooltip'] {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  max-width: min(300px, 70vw);
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.45;
+  visibility: hidden;
+}
+.term:hover > [role='tooltip'],
+.term:focus > [role='tooltip'],
+.term:focus-within > [role='tooltip'] {
+  visibility: visible;
+}
+
+/* Callouts and folds */
+.callout {
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.callout > * + * {
+  margin-top: 0.6rem;
+}
+.callout-title {
+  font-weight: 680;
+}
+.callout.warning {
+  border-color: color-mix(in srgb, var(--warning) 45%, var(--border));
+}
+.callout.warning .callout-title {
+  color: var(--warning);
+}
+.fold {
+  border-block: 1px solid var(--border);
+}
+.fold + .fold {
+  margin-top: 0;
+  border-top: 0;
+}
+.fold > summary {
+  padding: 12px 0;
+  font-weight: 640;
+  cursor: pointer;
+}
+.fold-body {
+  padding-bottom: 20px;
+}
+.fold-body > * + * {
+  margin-top: 1rem;
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.content th {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 620;
+  text-align: left;
+  white-space: nowrap;
+}
+.content th,
+.content td {
+  padding: 9px 16px 9px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.content th:last-child,
+.content td:last-child {
+  padding-right: 0;
+}
+.content td code {
+  overflow-wrap: anywhere;
+}
+.content td:first-child code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.content .number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Lists of pages */
+.index {
+  margin-top: 2.6rem;
+}
+.index h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+.content .index-list {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index-list li {
+  display: grid;
+  grid-template-columns: minmax(150px, 15rem) auto minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+.content .index-list li + li {
+  margin-top: 0;
+}
+.index-list a {
+  font-weight: 620;
+  text-decoration: none;
+}
+.content .index-list a code {
+  padding: 0;
+  background: none;
+  font-size: 0.92rem;
+}
+.index-list a:hover {
+  text-decoration: underline;
+}
+.index-list .about {
+  grid-column: 3;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+.badge {
+  grid-column: 2;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--raised);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .index-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .index-list .about {
+    grid-column: 1 / -1;
+  }
+}
+.docs-area {
+  margin-top: 2.4rem;
+}
+.docs-area h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.content .docs-area ul {
+  max-width: none;
+  margin: 10px 0 0;
+  padding: 0;
+  columns: 3 180px;
+  column-gap: 28px;
+  list-style: none;
+}
+.docs-area li {
+  padding: 3px 0;
+  break-inside: avoid;
+}
+.content .docs-area li + li {
+  margin: 0;
+}
+.docs-area a {
+  text-decoration: none;
+}
+.docs-area a:hover {
+  text-decoration: underline;
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 16px;
+}
+.filter label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+.filter input {
+  display: block;
+  width: min(340px, 78vw);
+  margin-top: 5px;
+}
+.filter [role='status'] {
+  padding-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.field,
+.filter input {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+}
+select.field {
+  padding-right: 8px;
+}
+
+/* What to do and what not */
+.do-and-dont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-top: 3rem;
+}
+.do-and-dont h2 {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--brand);
+  font-size: 1.05rem;
+}
+.do-and-dont .dont h2 {
+  border-color: var(--border-strong);
+}
+.do-and-dont ul {
+  margin: 12px 0 0;
+}
+
+.source-link {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.glossary > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.glossary dt {
+  font-weight: 660;
+}
+.glossary dd {
+  max-width: 68ch;
+  margin: 3px 0 0;
+  color: var(--text-muted);
+}
+.picture {
+  margin-inline: 0;
+}
+.picture img {
+  display: block;
+  height: auto;
+  border-radius: var(--radius);
+}
+.picture figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+@media print {
+  .content a {
+    color: inherit;
+  }
+  .anchor,
+  .filter {
+    display: none;
+  }
+}
