@@ -1,0 +1,14 @@
+{
+  "title": "Pages that arrive when they are opened",
+  "summary": "The shell lists the scripts the browser has fetched. Open a page, and its script joins the list.",
+  "frame": true,
+  "height": 330,
+  "files": [
+    "routes.ts",
+    "pages/timetable.page.ts",
+    "pages/fares.page.ts",
+    "fetched-scripts.component.ts",
+    "shell.component.ts",
+    "main.ts"
+  ]
+}

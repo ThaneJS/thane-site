@@ -1,0 +1,7 @@
+{
+  "title": "One picker for rooms and for times",
+  "summary": "The same component is given rooms and then time slots, and each call is typed by its own items.",
+  "files": ["booking.component.ts", "picker.component.ts"],
+  "component": "Booking",
+  "height": 260
+}

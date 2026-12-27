@@ -1,0 +1,6 @@
+{
+  "title": "A function that reads the store",
+  "summary": "Every price on the page goes through one function, and follows the currency that it reads.",
+  "files": ["prices.component.ts", "currency.store.ts"],
+  "height": 150
+}

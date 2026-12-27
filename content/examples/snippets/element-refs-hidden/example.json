@@ -1,0 +1,5 @@
+{
+  "title": "A field that is there while you edit",
+  "summary": "The field exists while its branch shows. The handler shows the branch first, and then selects the text.",
+  "height": 90
+}

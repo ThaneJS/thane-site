@@ -1,0 +1,6 @@
+{
+  "title": "Checking a component from outside",
+  "summary": "Each check mounts the price label into an element that is on no page, reads what it shows and takes it out again.",
+  "height": 170,
+  "files": ["price-checks.component.ts", "price-label.component.ts"]
+}

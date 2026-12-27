@@ -1,0 +1,6 @@
+{
+  "title": "A radio group with bind:group",
+  "summary": "Radio buttons share one signal: each compares it, and writes its own value.",
+  "code": "THANE017",
+  "height": 130
+}

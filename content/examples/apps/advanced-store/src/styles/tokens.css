@@ -1,0 +1,17 @@
+/* Each colour has its light side and its dark one. `color-scheme` on the page chooses between them */
+:root {
+  color-scheme: light dark;
+  --accent: #0a1ef5;
+  --accent-text: light-dark(#0a1ef5, #7c9bff);
+  --ink: light-dark(#0b1026, #e8ecfa);
+  --quiet: light-dark(#4a5578, #9aa5c7);
+  --line: light-dark(#dce3f5, #232b4d);
+  --edge: light-dark(#7f8bb3, #5a679a);
+  --tile: light-dark(#e6ebfa, #131a36);
+  --page: light-dark(#ffffff, #060814);
+  --raised: light-dark(#ffffff, #0f1530);
+  --good: light-dark(#0b7550, #3ddc97);
+  --bad: light-dark(#c62828, #ff7b7b);
+  --shadow: 0 12px 40px light-dark(rgb(11 16 38 / 18%), rgb(0 0 0 / 60%));
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}

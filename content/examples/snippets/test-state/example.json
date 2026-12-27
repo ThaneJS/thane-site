@@ -1,0 +1,6 @@
+{
+  "title": "A basket whose rules are in a store",
+  "summary": "The component shows the store and calls its functions, so the rules can be tested without it.",
+  "files": ["basket.store.ts", "basket.component.ts"],
+  "height": 210
+}

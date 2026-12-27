@@ -1,0 +1,5 @@
+{
+  "title": "A note that survives a reload",
+  "summary": "Type something and reload this page. The effect writes the text to the browser's storage.",
+  "height": 160
+}

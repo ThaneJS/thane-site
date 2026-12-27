@@ -1,0 +1,5 @@
+{
+  "title": "A line that writes back",
+  "summary": "The child writes the amount through a signal prop, and asks its parent to remove the line.",
+  "height": 150
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A booking card with two slots",
+  "summary": "The parent writes the body and the buttons, and they read the parent's own signals.",
+  "height": 220
+}

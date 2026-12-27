@@ -1,0 +1,6 @@
+{
+  "title": "An early return",
+  "summary": "The setup runs once, so the free table and the booked one are two branches.",
+  "code": "THANE412",
+  "height": 110
+}

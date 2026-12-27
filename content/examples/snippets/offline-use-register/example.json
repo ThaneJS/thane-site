@@ -1,0 +1,5 @@
+{
+  "title": "The registration of the service worker",
+  "summary": "main.ts calls this once. The variable is set where the app is built for its users.",
+  "kind": "static"
+}

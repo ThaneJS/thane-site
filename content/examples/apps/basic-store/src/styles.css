@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --accent: #0a1ef5;
+  --accent-text: light-dark(#0a1ef5, #7c9bff);
+  --ink: light-dark(#0b1026, #e8ecfa);
+  --quiet: light-dark(#4a5578, #9aa5c7);
+  --line: light-dark(#dce3f5, #232b4d);
+  --tile: light-dark(#e6ebfa, #131a36);
+  --page: light-dark(#ffffff, #060814);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font: 500 2.5rem/1.15 var(--serif);
+}
+h2 {
+  font-size: 1.2rem;
+}
+a {
+  color: var(--accent-text);
+}
+button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.2);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}

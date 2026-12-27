@@ -1,0 +1,6 @@
+{
+  "title": "A package that starts its component itself",
+  "summary": "The entry exports a function. The component and the signal behind it stay inside.",
+  "kind": "static",
+  "files": ["index.ts", "star-rating.component.ts", "kept-names.ts"]
+}

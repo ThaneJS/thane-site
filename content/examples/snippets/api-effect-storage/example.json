@@ -1,0 +1,5 @@
+{
+  "title": "A draft that is still there after a reload",
+  "summary": "The signal starts from what the browser kept, and the effect writes back each change.",
+  "height": 150
+}

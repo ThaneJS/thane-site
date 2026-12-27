@@ -1,0 +1,5 @@
+{
+  "title": "A clean-up that nothing would run",
+  "summary": "A function that an effect returns is ignored here, so the build refuses it.",
+  "code": "THANE428"
+}

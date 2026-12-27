@@ -1,0 +1,6 @@
+{
+  "title": "Markup that two files share",
+  "summary": "A module exports the fragment, and a component places it twice. Both copies follow the module's signal.",
+  "height": 160,
+  "files": ["ferry-times.component.ts", "pieces.ts"]
+}

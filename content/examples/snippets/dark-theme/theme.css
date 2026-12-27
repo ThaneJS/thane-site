@@ -1,0 +1,9 @@
+:root {
+  --paper: light-dark(#fbf6ec, #1d1a16);
+  --text: light-dark(#2a2118, #f3e9da);
+  --leaf: light-dark(#3f6b2f, #a7cf8f);
+  background: var(--paper);
+}
+body {
+  color: var(--text);
+}

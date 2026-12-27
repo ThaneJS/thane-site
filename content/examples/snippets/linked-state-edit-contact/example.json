@@ -1,0 +1,5 @@
+{
+  "title": "A form over saved values",
+  "summary": "The fields start from the contact. Cancel puts the saved values back, and Save makes them the new ones.",
+  "height": 190
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A string, with and without a fallback",
+  "summary": "Each row is an address. A parameter that is there and empty is an empty string, and one that is missing is the fallback.",
+  "height": 210
+}

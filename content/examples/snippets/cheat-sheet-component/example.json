@@ -1,0 +1,6 @@
+{
+  "title": "A component with everything",
+  "summary": "Props, state, a derived value, an effect with its clean-up, a ref, styles and a mount hook in one file.",
+  "height": 170,
+  "files": ["countdown.component.ts"]
+}

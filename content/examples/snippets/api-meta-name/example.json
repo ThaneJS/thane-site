@@ -1,0 +1,7 @@
+{
+  "title": "Who wrote the page",
+  "summary": "The app declares a head field of its own, and each route gives it a value.",
+  "frame": true,
+  "height": 210,
+  "files": ["routes.ts", "pages/newsletter.page.ts", "main.ts", "head-view.component.ts"]
+}

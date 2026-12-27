@@ -1,0 +1,5 @@
+{
+  "title": "A bar whose length is a signal",
+  "summary": "The stylesheet stays as it is. The template writes one custom property, and the rule reads it.",
+  "height": 150
+}

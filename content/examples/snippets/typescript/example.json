@@ -1,0 +1,6 @@
+{
+  "title": "Props of every kind",
+  "summary": "A number, a union, a signal, a slot that may be left out and a function, all in one type.",
+  "component": "Fares",
+  "height": 300
+}

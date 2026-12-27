@@ -1,0 +1,6 @@
+{
+  "title": "A crew that waits for its ship",
+  "summary": "The second load needs the first one's answer. Another ship loads both again, in order.",
+  "height": 120,
+  "files": ["harbour.component.ts", "harbour.store.ts", "api.ts"]
+}

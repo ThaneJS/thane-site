@@ -1,0 +1,5 @@
+{
+  "title": "Focus a field as it opens",
+  "summary": "The field's component finds its element with a ref, once it is on the page.",
+  "height": 90
+}

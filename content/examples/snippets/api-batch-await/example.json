@@ -1,0 +1,7 @@
+{
+  "title": "A batch that waits for a request",
+  "summary": "The batch ends at the first await. Load first, then batch the writes.",
+  "code": "THANE423",
+  "height": 130,
+  "files": ["tide-table.component.ts", "api.ts"]
+}

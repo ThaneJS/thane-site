@@ -1,0 +1,7 @@
+{
+  "title": "A reading list in Thane and in Svelte",
+  "summary": "Books are added, ticked off and counted.",
+  "height": 260,
+  "files": ["reading-list.component.ts", "ReadingList.svelte"],
+  "unchecked": "This site does not install Svelte. The file was type-checked, built and run with Svelte 5.63.0 on 26 December 2026."
+}

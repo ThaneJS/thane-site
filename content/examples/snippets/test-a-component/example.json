@@ -1,0 +1,7 @@
+{
+  "title": "A component on its stage",
+  "summary": "The stage is a small parent: it gives the component its props, and shows what the component told it.",
+  "files": ["quantity-field.component.ts", "stage.component.ts"],
+  "component": "Stage",
+  "height": 160
+}

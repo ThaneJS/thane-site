@@ -1,0 +1,5 @@
+{
+  "title": "An address that the build fills in",
+  "summary": "With no variable set, the requests go to the server that the page came from.",
+  "kind": "static"
+}

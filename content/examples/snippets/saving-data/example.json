@@ -1,0 +1,6 @@
+{
+  "title": "A note that is saved",
+  "summary": "The first save fails, and the page says so. Press Save again, and the second one works.",
+  "height": 130,
+  "files": ["doctor-note.component.ts", "api.ts"]
+}

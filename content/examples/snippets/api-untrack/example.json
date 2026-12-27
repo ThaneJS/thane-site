@@ -1,0 +1,5 @@
+{
+  "title": "A price list that remembers",
+  "summary": "Each new price is added to the list of earlier ones, which the effect reads and does not follow.",
+  "height": 120
+}

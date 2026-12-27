@@ -1,0 +1,5 @@
+{
+  "title": "One helper for several setups",
+  "summary": "The helper takes the context of any component, and measures the element the component is in. Drag the slider.",
+  "height": 150
+}

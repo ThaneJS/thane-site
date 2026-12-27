@@ -1,0 +1,5 @@
+{
+  "title": "A limit that is told of when it is crossed",
+  "summary": "Type past 20 characters and back. The log gets a line at each crossing, and none for the keys between.",
+  "height": 110
+}

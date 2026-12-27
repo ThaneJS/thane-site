@@ -1,0 +1,5 @@
+{
+  "title": "A filter that is announced",
+  "summary": "The count is in a status region that is always on the page, so a screen reader hears it change.",
+  "height": 180
+}

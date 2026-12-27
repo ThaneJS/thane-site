@@ -1,0 +1,7 @@
+{
+  "title": "Books, with the filters in the address",
+  "summary": "The address follows the fields without a new page, and the page starts from what the address says.",
+  "frame": true,
+  "height": 330,
+  "files": ["books.page.ts", "routes.ts", "main.ts"]
+}

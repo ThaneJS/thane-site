@@ -1,0 +1,6 @@
+{
+  "title": "A departure board that is loaded again",
+  "summary": "Refresh it by hand or let it follow the clock. Each fourth request fails, and the times stay on the board.",
+  "height": 260,
+  "files": ["departures.component.ts", "api.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "The width of the window",
+  "summary": "The listener is added when the component mounts, and the line below it says how it goes.",
+  "height": 70
+}

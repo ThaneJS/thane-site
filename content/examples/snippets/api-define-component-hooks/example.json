@@ -1,0 +1,5 @@
+{
+  "title": "A clock that stops when it goes",
+  "summary": "The interval starts in onMount and is cleared by onCleanup, so hiding the clock leaves no timer behind.",
+  "height": 150
+}

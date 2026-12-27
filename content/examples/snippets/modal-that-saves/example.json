@@ -1,0 +1,6 @@
+{
+  "title": "A dialog that stays open until it has saved",
+  "summary": "The form saves with an action. The dialog closes when it succeeds, and shows what went wrong when it does not.",
+  "height": 130,
+  "files": ["rename-list.component.ts", "api.ts"]
+}

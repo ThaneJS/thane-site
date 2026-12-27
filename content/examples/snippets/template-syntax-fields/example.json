@@ -1,0 +1,5 @@
+{
+  "title": "Fields that write their signals",
+  "summary": "A text field, a select, a checkbox and two radio buttons, each with the signal it shows and writes.",
+  "height": 290
+}

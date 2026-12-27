@@ -1,0 +1,7 @@
+{
+  "title": "A count from before the wait",
+  "summary": "Two fast clicks would both write 42, as both read 41 before they waited.",
+  "code": "THANE422",
+  "files": ["article-likes.component.ts", "api.ts"],
+  "height": 100
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Two writes, one lookup",
+  "summary": "Swapping the stations writes two signals. In a batch, the effect that looks up times runs once.",
+  "height": 160
+}

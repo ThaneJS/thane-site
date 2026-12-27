@@ -1,0 +1,5 @@
+{
+  "title": "A reading list",
+  "summary": "Rows are added, moved up and taken off. Each book keeps its row, because the key is its id.",
+  "height": 270
+}

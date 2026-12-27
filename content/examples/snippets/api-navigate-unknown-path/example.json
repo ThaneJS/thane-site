@@ -1,0 +1,8 @@
+{
+  "title": "A path that is not in the table",
+  "summary": "The button goes to `/checkout`, and the route is called `/pay`.",
+  "code": "THANE437",
+  "frame": true,
+  "height": 130,
+  "files": ["bill.component.ts", "routes.ts", "main.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A ternary of two templates",
+  "summary": "The choice between two templates is `when()`: the condition, then both of them.",
+  "code": "THANE404",
+  "height": 110
+}

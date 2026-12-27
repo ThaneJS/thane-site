@@ -1,0 +1,6 @@
+{
+  "title": "An event in camel case",
+  "summary": "The event is `keydown`: with `@keyDown` the Escape key would clear nothing.",
+  "code": "THANE015",
+  "height": 110
+}

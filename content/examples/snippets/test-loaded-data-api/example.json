@@ -1,0 +1,5 @@
+{
+  "title": "The request, in a file of its own",
+  "summary": "A plain function: a unit test calls it, and a browser test answers for the server.",
+  "kind": "static"
+}

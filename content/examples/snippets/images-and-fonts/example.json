@@ -1,0 +1,7 @@
+{
+  "title": "One icon in three places",
+  "summary": "The drawing is a component. It takes its colour and its size from the text around it.",
+  "files": ["cup-icon.component.ts", "tea-room.component.ts"],
+  "component": "TeaRoom",
+  "height": 170
+}

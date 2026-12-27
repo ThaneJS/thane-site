@@ -1,0 +1,6 @@
+{
+  "title": "One file per language, loaded when chosen",
+  "summary": "English is in the first script. The others are chunks of their own.",
+  "kind": "static",
+  "files": ["words.store.ts", "words.en.ts", "words.de.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A cleanup that an effect returns",
+  "summary": "Nothing calls it, so every new interval would run beside the ones before it.",
+  "code": "THANE428"
+}

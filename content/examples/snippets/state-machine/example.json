@@ -1,0 +1,5 @@
+{
+  "title": "A voice memo that is always in one state",
+  "summary": "A table says which moves each state allows, and the buttons come from that table.",
+  "height": 180
+}

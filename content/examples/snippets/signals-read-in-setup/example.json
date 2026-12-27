@@ -1,0 +1,5 @@
+{
+  "title": "A value read in the setup",
+  "summary": "The setup runs once, so the total would stay at the price of two tickets.",
+  "code": "THANE417"
+}

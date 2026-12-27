@@ -1,0 +1,6 @@
+{
+  "title": "A ferry that stands still on request",
+  "summary": "It follows the setting of the system until the reader makes a choice of their own.",
+  "height": 210,
+  "files": ["ferry.component.ts", "motion.store.ts"]
+}

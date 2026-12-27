@@ -1,0 +1,5 @@
+{
+  "title": "A form that is bound both ways",
+  "summary": "A signal for each field, and a sentence that follows all of them as they change.",
+  "height": 260
+}

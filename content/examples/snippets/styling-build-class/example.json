@@ -1,0 +1,6 @@
+{
+  "title": "The build's own class in a stylesheet",
+  "summary": "It matches in development only: in production the class has a short name.",
+  "code": "THANE438",
+  "height": 70
+}

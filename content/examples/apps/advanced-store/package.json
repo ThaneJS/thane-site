@@ -1,0 +1,22 @@
+{
+  "name": "advanced-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "thane dev",
+    "build": "thane build --prod --prerender",
+    "serve": "thane serve --prod --prerender",
+    "check": "thane check",
+    "test": "bun test",
+    "sizes": "bun scripts/sizes.ts"
+  },
+  "dependencies": {
+    "thane": ">=0.3.0"
+  },
+  "devDependencies": {
+    "bun": "1.5.0"
+  },
+  "engines": {
+    "bun": "1.5.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A condition without its call",
+  "summary": "A signal is a function, and a function is always truthy.",
+  "code": "THANE414"
+}

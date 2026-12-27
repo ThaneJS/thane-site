@@ -1,0 +1,5 @@
+{
+  "title": "A counter",
+  "summary": "A piece of state, a value worked out from it, an event that changes it, and one conditional.",
+  "height": 120
+}

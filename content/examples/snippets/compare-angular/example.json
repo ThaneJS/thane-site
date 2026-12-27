@@ -1,0 +1,7 @@
+{
+  "title": "A seed list in Thane and in Angular",
+  "summary": "It loads five packets of seeds, filters them by name and adds up the prices of the ones that show.",
+  "height": 300,
+  "files": ["seed-list.component.ts", "seed-list.ts", "api.ts"],
+  "unchecked": "This site does not install Angular. The file was type-checked, built and run with Angular 22.3.4 on 26 December 2026."
+}

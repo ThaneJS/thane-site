@@ -1,0 +1,5 @@
+{
+  "title": "Numbers from fields",
+  "summary": "A number has its own binding and handler: the field gives it as `valueAsNumber`, and an empty field as `NaN`.",
+  "height": 170
+}

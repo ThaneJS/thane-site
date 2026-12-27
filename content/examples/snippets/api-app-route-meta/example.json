@@ -1,0 +1,7 @@
+{
+  "title": "The head of a talk, made in one place",
+  "summary": "The function returns the app's head fields, its own among them, and both pages of a talk use it.",
+  "frame": true,
+  "height": 250,
+  "files": ["pages/talk.page.ts", "routes.ts", "main.ts", "head-view.component.ts"]
+}

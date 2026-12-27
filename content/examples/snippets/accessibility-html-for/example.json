@@ -1,0 +1,6 @@
+{
+  "title": "A label with htmlFor",
+  "summary": "To HTML the attribute is unknown, so the label would name no field.",
+  "code": "THANE006",
+  "height": 90
+}

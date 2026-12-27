@@ -1,0 +1,5 @@
+{
+  "title": "What runs when a signal changes",
+  "summary": "The setup runs once. Each text has a count of its own, and only the one that read the signal goes up.",
+  "height": 190
+}

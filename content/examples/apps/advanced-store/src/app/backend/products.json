@@ -1,0 +1,217 @@
+[
+  {
+    "id": "espresso-cup",
+    "name": "Espresso cup",
+    "price": 1400,
+    "size": "80 ml",
+    "description": "Thick walls and a narrow foot, so a small coffee stays hot to the last sip.",
+    "category": "cups",
+    "stock": 24,
+    "art": {
+      "glaze": "#0a1ef5",
+      "dip": 138,
+      "rim": {
+        "y": 92,
+        "rx": 38,
+        "ry": 9
+      },
+      "handle": "M136 104C168 98 164 144 130 140",
+      "body": "M62 92H138C138 132 128 152 116 160V168H84V160C72 152 62 132 62 92Z"
+    }
+  },
+  {
+    "id": "breakfast-mug",
+    "name": "Breakfast mug",
+    "price": 2200,
+    "size": "350 ml",
+    "description": "A straight, wide mug with a handle that takes four fingers.",
+    "category": "cups",
+    "stock": 9,
+    "art": {
+      "glaze": "#ffffff",
+      "dip": 128,
+      "rim": {
+        "y": 62,
+        "rx": 48,
+        "ry": 10
+      },
+      "handle": "M146 84C186 80 186 146 146 140",
+      "body": "M52 62H148V152Q148 168 132 168H68Q52 168 52 152Z"
+    }
+  },
+  {
+    "id": "tea-bowl",
+    "name": "Tea bowl",
+    "price": 1900,
+    "size": "200 ml",
+    "description": "No handle: when the bowl is cool enough to hold, the tea is cool enough to drink.",
+    "category": "cups",
+    "stock": 3,
+    "art": {
+      "glaze": "#9fc9b5",
+      "dip": 138,
+      "rim": {
+        "y": 88,
+        "rx": 52,
+        "ry": 11
+      },
+      "body": "M48 88C48 136 64 156 82 160V168H118V160C136 156 152 136 152 88Z"
+    }
+  },
+  {
+    "id": "teapot",
+    "name": "Teapot for two",
+    "price": 6400,
+    "size": "700 ml",
+    "description": "A spout that does not drip, and a lid that stays on when you pour.",
+    "category": "pouring",
+    "stock": 5,
+    "art": {
+      "glaze": "#0a1ef5",
+      "dip": 146,
+      "handle": "M50 88C6 74 6 150 48 142",
+      "body": "M100 60C126 60 146 70 154 88L180 70L190 76L162 124C158 154 134 168 100 168S38 152 38 116C38 82 66 60 100 60ZM100 42a9 9 0 1 1-.01 0Z"
+    }
+  },
+  {
+    "id": "milk-jug",
+    "name": "Milk jug",
+    "price": 2600,
+    "size": "300 ml",
+    "description": "Enough milk for a table of four, and light enough to pour with one hand.",
+    "category": "pouring",
+    "stock": 12,
+    "art": {
+      "glaze": "#e8a987",
+      "dip": 132,
+      "handle": "M70 76C24 68 26 138 56 134",
+      "body": "M66 52Q100 62 146 44L134 70C134 92 150 104 150 134C150 158 130 168 100 168S52 158 52 134C52 106 70 92 66 52Z"
+    }
+  },
+  {
+    "id": "bud-vase",
+    "name": "Bud vase",
+    "price": 2400,
+    "size": "16 cm",
+    "description": "For one stem. The neck holds it upright and the foot is weighted.",
+    "category": "home",
+    "stock": 7,
+    "art": {
+      "glaze": "#4a3630",
+      "dip": 124,
+      "rim": {
+        "y": 50,
+        "rx": 13,
+        "ry": 4
+      },
+      "stem": "M100 48C98 32 104 18 114 8M101 32C92 28 88 22 88 14",
+      "body": "M87 50H113C112 82 110 90 124 104C148 128 142 168 100 168S52 128 76 104C90 90 88 82 87 50Z"
+    }
+  },
+  {
+    "id": "dinner-plate",
+    "name": "Dinner plate",
+    "price": 2800,
+    "size": "27 cm",
+    "description": "A flat middle and a raised edge, so the sauce stays where you put it.",
+    "category": "table",
+    "stock": 30,
+    "art": {
+      "glaze": "#0a1ef5",
+      "dip": 200,
+      "rim": {
+        "y": 100,
+        "rx": 48,
+        "ry": 48
+      },
+      "body": "M100 30a70 70 0 1 1-.01 0Z"
+    }
+  },
+  {
+    "id": "soup-bowl",
+    "name": "Soup bowl",
+    "price": 2400,
+    "size": "600 ml",
+    "description": "Wide and deep. It is also the bowl you will reach for at breakfast.",
+    "category": "table",
+    "stock": 16,
+    "art": {
+      "glaze": "#9fc9b5",
+      "dip": 134,
+      "rim": {
+        "y": 92,
+        "rx": 68,
+        "ry": 13
+      },
+      "body": "M32 92C34 138 66 158 80 160V168H120V160C134 158 166 138 168 92Z"
+    }
+  },
+  {
+    "id": "butter-dish",
+    "name": "Butter dish",
+    "price": 3800,
+    "size": "250 g",
+    "description": "The lid keeps a whole block soft and covered on the worktop.",
+    "was": 4400,
+    "category": "table",
+    "stock": 4,
+    "art": {
+      "glaze": "#e8a987",
+      "dip": 159,
+      "body": "M100 76a11 11 0 1 1-.01 0ZM50 148V118Q50 98 70 98H130Q150 98 150 118V148ZM30 152H170L160 168H40Z"
+    }
+  },
+  {
+    "id": "carafe",
+    "name": "Water carafe",
+    "price": 4600,
+    "size": "1 litre",
+    "description": "Keeps water cool without a fridge: the clay sees to that.",
+    "category": "pouring",
+    "stock": 0,
+    "art": {
+      "glaze": "#ffffff",
+      "dip": 118,
+      "rim": {
+        "y": 36,
+        "rx": 18,
+        "ry": 5
+      },
+      "body": "M82 36H118L116 78C140 94 152 116 152 140C152 160 132 168 100 168S48 160 48 140C48 116 60 94 84 78Z"
+    }
+  },
+  {
+    "id": "planter",
+    "name": "Herb planter",
+    "price": 3400,
+    "size": "14 cm",
+    "description": "A hole in the foot and a saucer to match, for basil that lives past June.",
+    "category": "home",
+    "stock": 11,
+    "art": {
+      "glaze": "#6f8552",
+      "dip": 120,
+      "rim": {
+        "y": 72,
+        "rx": 56,
+        "ry": 8
+      },
+      "stem": "M100 72C100 48 96 32 84 18M100 60C108 44 120 36 134 34M99 52C88 46 76 44 64 48",
+      "body": "M44 72H156V92H148L138 168H62L52 92H44Z"
+    }
+  },
+  {
+    "id": "salt-jar",
+    "name": "Salt jar",
+    "price": 3200,
+    "size": "400 g",
+    "description": "Stays by the stove. The lid is loose enough to lift with one hand.",
+    "category": "home",
+    "stock": 2,
+    "art": {
+      "glaze": "#4a3630",
+      "dip": 136,
+      "body": "M100 30a10 10 0 1 1-.01 0ZM52 70Q56 50 100 50T148 70ZM58 74H142V150Q142 168 124 168H76Q58 168 58 150Z"
+    }
+  }
+]

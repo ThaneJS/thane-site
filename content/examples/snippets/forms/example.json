@@ -1,0 +1,5 @@
+{
+  "title": "Four fields, four signals",
+  "summary": "A text field, a select, a checkbox and a textarea, each bound to a signal that the sentence below them reads.",
+  "height": 330
+}

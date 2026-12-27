@@ -1,0 +1,5 @@
+{
+  "title": "Values that the build writes in",
+  "summary": "Both variables were unset when this example was built, so the page shows what stands after `??`.",
+  "height": 120
+}

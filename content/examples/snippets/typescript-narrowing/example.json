@@ -1,0 +1,5 @@
+{
+  "title": "A passenger who may be missing",
+  "summary": "In the branch the passenger is a `Passenger`, without the `null` that the signal may hold.",
+  "height": 100
+}

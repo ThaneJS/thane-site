@@ -1,0 +1,5 @@
+{
+  "title": "A computed that writes",
+  "summary": "The highest bid is written as a side effect of reading another value.",
+  "code": "THANE418"
+}

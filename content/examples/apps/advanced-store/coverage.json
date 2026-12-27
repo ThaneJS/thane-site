@@ -1,0 +1,315 @@
+[
+  {
+    "capability": "Loaded data: products load, and a newer request cancels an older one",
+    "file": "src/app/services/products.store.ts",
+    "line": 66,
+    "exports": ["computed"]
+  },
+  {
+    "capability": "Loaded data: loading, empty and failed states, with a retry",
+    "file": "src/app/views/products.page.ts",
+    "line": 55,
+    "exports": ["when"]
+  },
+  {
+    "capability": "Saving: updates that appear at once, and roll back when the save fails",
+    "file": "src/app/services/basket.store.ts",
+    "line": 28,
+    "exports": ["action"]
+  },
+  {
+    "capability": "Saving: pending and failed states of a save",
+    "file": "src/app/services/orders.store.ts",
+    "line": 11,
+    "exports": ["action"]
+  },
+  {
+    "capability": "Saving: a failure is told wherever the visitor is",
+    "file": "src/app/ui/shell.component.ts",
+    "line": 24,
+    "exports": ["untrack", "effect"]
+  },
+  {
+    "capability": "Failure on demand: delay and failure rate of the mock API",
+    "file": "src/app/services/network.store.ts",
+    "line": 5,
+    "exports": ["signal"]
+  },
+  {
+    "capability": "Search and filters: held in the URL, and typed",
+    "file": "src/app/routes.ts",
+    "line": 23,
+    "exports": ["searchString", "searchOneOf", "searchNumber", "searchFlag"]
+  },
+  {
+    "capability": "Search and filters: a debounced search",
+    "file": "src/app/ui/filter-bar.component.ts",
+    "line": 29,
+    "exports": ["linked", "effect", "onCleanup"]
+  },
+  {
+    "capability": "Search and filters: the address follows the filters",
+    "file": "src/app/views/products.page.ts",
+    "line": 16,
+    "exports": ["effect", "href"]
+  },
+  {
+    "capability": "Large lists: a change of 1,000 rows in 10,000",
+    "file": "src/app/services/products.store.ts",
+    "line": 72,
+    "exports": ["action"]
+  },
+  {
+    "capability": "Large lists: 10,000 keyed rows",
+    "file": "src/app/ui/numbered-list.component.ts",
+    "line": 59,
+    "exports": ["repeat"]
+  },
+  {
+    "capability": "Large lists: a counter of the DOM nodes that were touched",
+    "file": "src/app/ui/numbered-list.component.ts",
+    "line": 81,
+    "exports": ["ref"]
+  },
+  {
+    "capability": "Routing: lazy-loaded pages",
+    "file": "src/app/routes.ts",
+    "line": 20,
+    "exports": ["defineRoutes"]
+  },
+  {
+    "capability": "Routing: a guard on the checkout",
+    "file": "src/app/routes.ts",
+    "line": 43,
+    "exports": ["defineRoutes"]
+  },
+  {
+    "capability": "Routing: following the address",
+    "file": "src/app/ui/dropdown.component.ts",
+    "line": 16,
+    "exports": ["currentPath"]
+  },
+  {
+    "capability": "Routing: links that show the part of the shop the visitor is in",
+    "file": "src/app/ui/shell.component.ts",
+    "line": 18,
+    "exports": ["isActive"]
+  },
+  {
+    "capability": "Routing: an error route",
+    "file": "src/app/views/error.page.ts",
+    "line": 9,
+    "exports": ["definePage"]
+  },
+  {
+    "capability": "Routing: a not-found route",
+    "file": "src/app/views/not-found.page.ts",
+    "line": 6,
+    "exports": ["definePage"]
+  },
+  {
+    "capability": "Routing: typed parameters, and data that a page waits for",
+    "file": "src/app/views/product.page.ts",
+    "line": 17,
+    "exports": ["definePage"]
+  },
+  {
+    "capability": "Routing: back to where the visitor was",
+    "file": "src/app/views/product.page.ts",
+    "line": 57,
+    "exports": ["navigateBack"]
+  },
+  {
+    "capability": "Routing: transitions between routes, and scroll restoration",
+    "file": "src/main.ts",
+    "line": 15,
+    "exports": ["mount", "viewTransition"]
+  },
+  {
+    "capability": "Head data: a title, a description and a preview image for each page",
+    "file": "src/app/routes.ts",
+    "line": 62,
+    "exports": ["defineRoutes"]
+  },
+  {
+    "capability": "Head data: tags of the shop's own",
+    "file": "src/app/routes.ts",
+    "line": 74,
+    "exports": ["metaName", "metaProperty", "linkTag"]
+  },
+  {
+    "capability": "Head data: a product's own title, preview image and structured data",
+    "file": "src/app/views/product.page.ts",
+    "line": 26,
+    "exports": ["setMeta"]
+  },
+  {
+    "capability": "Forms: validation as you type and on submit",
+    "file": "src/app/services/checkout.form.ts",
+    "line": 45,
+    "exports": ["computed"]
+  },
+  {
+    "capability": "Forms: two-way binding",
+    "file": "src/app/ui/field.component.ts",
+    "line": 15,
+    "exports": ["defineComponent"]
+  },
+  {
+    "capability": "Forms: submit states",
+    "file": "src/app/views/checkout.page.ts",
+    "line": 22,
+    "exports": ["action", "navigate"]
+  },
+  {
+    "capability": "Composition: a component mounted from code, and taken away again",
+    "file": "src/app/ui/confirm.component.ts",
+    "line": 30,
+    "exports": ["mount", "unmount"]
+  },
+  {
+    "capability": "Composition: a dropdown that any content goes into",
+    "file": "src/app/ui/dropdown.component.ts",
+    "line": 6,
+    "exports": ["when"]
+  },
+  {
+    "capability": "Composition: a modal from reusable parts, with slots",
+    "file": "src/app/ui/modal.component.ts",
+    "line": 16,
+    "exports": ["html"]
+  },
+  {
+    "capability": "Composition: toasts",
+    "file": "src/app/ui/toasts.component.ts",
+    "line": 64,
+    "exports": ["repeat"]
+  },
+  {
+    "capability": "DOM access: focus in a modal, and back to where it was",
+    "file": "src/app/ui/modal.component.ts",
+    "line": 56,
+    "exports": ["ref", "onCleanup"]
+  },
+  {
+    "capability": "DOM access: focus after a change of route",
+    "file": "src/app/ui/page-heading.component.ts",
+    "line": 17,
+    "exports": ["ref"]
+  },
+  {
+    "capability": "Effects: keyboard shortcuts, taken off when a component leaves",
+    "file": "src/app/services/keys.ts",
+    "line": 9,
+    "exports": ["onCleanup"]
+  },
+  {
+    "capability": "Effects: a timer that is cleared when a component leaves",
+    "file": "src/app/ui/toasts.component.ts",
+    "line": 9,
+    "exports": ["effect", "onCleanup"]
+  },
+  {
+    "capability": "Fine control: a read that is not followed",
+    "file": "src/app/backend/request.ts",
+    "line": 13,
+    "exports": ["untrack"]
+  },
+  {
+    "capability": "Fine control: state linked to other state",
+    "file": "src/app/services/checkout.form.ts",
+    "line": 30,
+    "exports": ["linked"]
+  },
+  {
+    "capability": "Fine control: several writes as one change",
+    "file": "src/app/services/products.store.ts",
+    "line": 51,
+    "exports": ["batch"]
+  },
+  {
+    "capability": "Fine control: reads that are not followed, so that writing a row does not start the effect again",
+    "file": "src/app/ui/numbered-list.component.ts",
+    "line": 26,
+    "exports": ["untrack"]
+  },
+  {
+    "capability": "Persistence: the basket, in step across tabs",
+    "file": "src/app/services/basket.store.ts",
+    "line": 46,
+    "exports": ["computed"]
+  },
+  {
+    "capability": "Persistence: preferences on the device, in step across tabs",
+    "file": "src/app/services/storage.ts",
+    "line": 36,
+    "exports": ["signal", "effect"]
+  },
+  {
+    "capability": "Theming: light and dark through CSS variables",
+    "file": "src/app/services/preferences.store.ts",
+    "line": 16,
+    "exports": ["effect"]
+  },
+  {
+    "capability": "Theming: one component styled three ways",
+    "file": "src/app/ui/price-tag.component.ts",
+    "line": 12,
+    "exports": ["css"]
+  },
+  {
+    "capability": "Theming: the document's own stylesheets",
+    "file": "src/main.ts",
+    "line": 9,
+    "exports": ["registerGlobalStyles"]
+  },
+  {
+    "capability": "Accessibility: basket changes are announced",
+    "file": "src/app/services/announcer.store.ts",
+    "line": 9,
+    "exports": ["signal"]
+  },
+  {
+    "capability": "Accessibility: the keyboard keeps its place when one button takes that of another",
+    "file": "src/app/ui/basket-button.component.ts",
+    "line": 11,
+    "exports": ["ref"]
+  },
+  {
+    "capability": "Accessibility: the link to the current page says so",
+    "file": "src/main.ts",
+    "line": 11,
+    "exports": ["markActiveLinks"]
+  },
+  {
+    "capability": "Accessibility: a focus that can be seen",
+    "file": "src/styles/base.css",
+    "line": 106
+  },
+  {
+    "capability": "Delivery: code splitting, a file for each page",
+    "file": "src/app/routes.ts",
+    "line": 20,
+    "exports": ["defineRoutes"]
+  },
+  {
+    "capability": "Delivery: prerendered pages",
+    "file": "package.json",
+    "line": 7
+  },
+  {
+    "capability": "Delivery: a size report",
+    "file": "README.md",
+    "line": 38
+  },
+  {
+    "capability": "Tests: unit tests for the state",
+    "file": "tests/checkout.form.test.ts",
+    "line": 9
+  },
+  {
+    "capability": "Tests: end-to-end tests for the main flows",
+    "file": "../tests/advanced-store.spec.ts",
+    "line": 21
+  }
+]

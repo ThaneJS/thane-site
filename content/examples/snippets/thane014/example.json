@@ -1,0 +1,6 @@
+{
+  "title": "A branch that is a function of nothing",
+  "summary": "A branch of `when()` is the template itself, as nothing would call a function.",
+  "code": "THANE014",
+  "height": 110
+}

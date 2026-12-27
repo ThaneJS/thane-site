@@ -1,0 +1,5 @@
+{
+  "title": "A meter that only reads",
+  "summary": "One meter is given a signal and the other a computed. It takes either, and can write neither.",
+  "height": 140
+}

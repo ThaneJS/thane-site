@@ -1,0 +1,8 @@
+{
+  "title": "A path typed as any text",
+  "summary": "A list of plain strings may hold an address that no route answers.",
+  "code": "TS2345",
+  "frame": true,
+  "height": 170,
+  "files": ["stops.component.ts", "routes.ts", "main.ts"]
+}

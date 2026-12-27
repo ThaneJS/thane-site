@@ -1,0 +1,5 @@
+{
+  "title": "Two writes, and one batch",
+  "summary": "Each line is one run of the effect. Two writes run it twice, and the first time it sees half of the change.",
+  "height": 270
+}

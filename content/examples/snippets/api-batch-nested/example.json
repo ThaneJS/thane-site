@@ -1,0 +1,6 @@
+{
+  "title": "A batch that calls a batch",
+  "summary": "Each function batches its own writes. Called together, they are one change and one line in the log.",
+  "height": 120,
+  "files": ["market-stall.component.ts", "stall.store.ts"]
+}

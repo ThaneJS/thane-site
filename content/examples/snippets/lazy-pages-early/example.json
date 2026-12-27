@@ -1,0 +1,15 @@
+{
+  "title": "A page fetched before its link is clicked",
+  "summary": "Move the pointer over a link, or give it the focus: its script is in the list before you click.",
+  "frame": true,
+  "height": 330,
+  "files": [
+    "shell.component.ts",
+    "routes.ts",
+    "pages/timetable.page.ts",
+    "pages/fares.page.ts",
+    "fetched-scripts.component.ts",
+    "main.ts"
+  ],
+  "mark": "4-6"
+}

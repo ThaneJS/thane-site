@@ -1,0 +1,6 @@
+{
+  "title": "bind:value on a signal of a number",
+  "summary": "The value of a field is text. So is the signal, and the number is computed from it.",
+  "code": "TS1360",
+  "height": 90
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A signal that an effect keeps up to date",
+  "summary": "`linked()` follows the time that each tea needs, and can be changed by hand.",
+  "code": "THANE417",
+  "height": 140
+}

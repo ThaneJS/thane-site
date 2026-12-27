@@ -1,0 +1,6 @@
+{
+  "title": "An effect that runs itself",
+  "summary": "The effect reads the list that it writes, so each write would start it again.",
+  "code": "THANE435",
+  "height": 100
+}

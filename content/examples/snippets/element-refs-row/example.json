@@ -1,0 +1,5 @@
+{
+  "title": "A row that holds a ref",
+  "summary": "Each row is a component, so each has a ref of its own to its own field.",
+  "height": 110
+}

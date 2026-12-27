@@ -1,0 +1,5 @@
+{
+  "title": "A field that starts from other state",
+  "summary": "The field holds what is typed until another contact is chosen, and then that contact's number.",
+  "height": 180
+}

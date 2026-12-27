@@ -1,0 +1,8 @@
+{
+  "title": "A path read when the shell is made",
+  "summary": "The setup runs once, so the heading would name the first page for ever.",
+  "code": "THANE417",
+  "frame": true,
+  "height": 170,
+  "files": ["shell.component.ts", "routes.ts", "main.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A default in the parameter",
+  "summary": "A default given where the props are taken apart is read once, and the build says so.",
+  "code": "THANE417"
+}

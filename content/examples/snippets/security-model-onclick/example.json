@@ -1,0 +1,5 @@
+{
+  "title": "Code in an attribute",
+  "summary": "An on… attribute holds a program as text. The build asks for an event binding.",
+  "code": "THANE006"
+}

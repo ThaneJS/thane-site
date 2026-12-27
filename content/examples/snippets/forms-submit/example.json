@@ -1,0 +1,5 @@
+{
+  "title": "Submit, then empty the form",
+  "summary": "The browser holds the form back until both fields are filled in. The handler reads the signals and empties them.",
+  "height": 260
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A parameter that the route does not have",
+  "summary": "The route has an id, and the link gives it a name.",
+  "code": "TS2353",
+  "files": ["rooms.pages.ts", "routes.ts", "main.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A divider to drag or move with keys",
+  "summary": "Drag the divider, or focus it and press an arrow key. Both change one signal.",
+  "height": 190
+}

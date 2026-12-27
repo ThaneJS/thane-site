@@ -1,0 +1,7 @@
+{
+  "title": "A page behind a sign-in",
+  "summary": "The guard of the orders page sends a visitor to the sign-in page, which sends them back once they are signed in.",
+  "frame": true,
+  "height": 230,
+  "files": ["routes.ts", "session.store.ts", "pages/account.page.ts", "shell.component.ts", "main.ts"]
+}

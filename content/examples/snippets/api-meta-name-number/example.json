@@ -1,0 +1,8 @@
+{
+  "title": "A number for a field that takes text",
+  "summary": "A field made by a helper takes text, so the number becomes text on the way in.",
+  "code": "TS2322",
+  "frame": true,
+  "height": 140,
+  "files": ["routes.ts", "main.ts"]
+}

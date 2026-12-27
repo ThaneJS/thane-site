@@ -1,0 +1,7 @@
+{
+  "title": "A loading page of the app's own",
+  "summary": "It is given the route that is on its way, so it can say which gallery the visitor is walking to.",
+  "frame": true,
+  "height": 220,
+  "files": ["pages/loading.page.ts", "routes.ts", "pages/gallery.page.ts", "main.ts"]
+}

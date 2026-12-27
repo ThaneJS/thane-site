@@ -1,0 +1,7 @@
+{
+  "title": "An optimistic value from an old read",
+  "summary": "A function of the count that is shown adds the clap to whichever loads next.",
+  "code": "THANE430",
+  "files": ["claps.component.ts", "api.ts"],
+  "height": 100
+}

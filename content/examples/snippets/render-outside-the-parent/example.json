@@ -1,0 +1,5 @@
+{
+  "title": "A panel that its card does not cut off",
+  "summary": "Both panels are in the same card, which hides what goes over its edge. One of them is a popover.",
+  "height": 200
+}

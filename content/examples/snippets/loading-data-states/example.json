@@ -1,0 +1,6 @@
+{
+  "title": "Every state of a load",
+  "summary": "Choose how the server behaves, then ask for another member or reload. A reload that fails keeps the list.",
+  "height": 260,
+  "files": ["loans.component.ts", "api.ts"]
+}

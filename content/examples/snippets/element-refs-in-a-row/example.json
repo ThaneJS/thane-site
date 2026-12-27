@@ -1,0 +1,6 @@
+{
+  "title": "One ref for many rows",
+  "summary": "A ref names one element, and a list has many. The class follows state instead.",
+  "code": "THANE016",
+  "height": 150
+}

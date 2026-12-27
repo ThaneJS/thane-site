@@ -1,0 +1,7 @@
+{
+  "title": "A setup that is a function of its own",
+  "summary": "The setup is long enough to have a name. Its parameter is the context of a page that has loaded a boat.",
+  "frame": true,
+  "height": 220,
+  "files": ["pages/boat.page.ts", "boats.ts", "routes.ts", "main.ts"]
+}

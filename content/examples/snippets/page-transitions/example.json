@@ -1,0 +1,7 @@
+{
+  "title": "A tin that grows into its own page",
+  "summary": "The browser fades from one page to the next, and moves the element that both pages have.",
+  "frame": true,
+  "height": 300,
+  "files": ["main.ts", "teas.pages.ts", "routes.ts"]
+}

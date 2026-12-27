@@ -1,0 +1,5 @@
+{
+  "title": "A button that puts you in the field",
+  "summary": "The ref names the input, and the handler calls the element's own focus().",
+  "height": 130
+}

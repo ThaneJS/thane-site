@@ -1,0 +1,6 @@
+{
+  "title": "html under another name",
+  "summary": "The build finds templates by the name `html`, and leaves an `h` as it is.",
+  "code": "THANE413",
+  "height": 60
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A signal in the text without its call",
+  "summary": "`seats` is a function, and `seats()` is the number of seats that are left.",
+  "code": "THANE414",
+  "height": 100
+}

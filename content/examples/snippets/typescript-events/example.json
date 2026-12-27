@@ -1,0 +1,5 @@
+{
+  "title": "A handler that is declared by itself",
+  "summary": "Outside the template a handler names its event's type, with the element as its `currentTarget`.",
+  "height": 110
+}

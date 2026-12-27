@@ -1,0 +1,6 @@
+{
+  "title": "A button that starts the count again",
+  "summary": "One line in the store and one in the template.",
+  "height": 210,
+  "files": ["app/app.component.ts", "app/app.store.ts", "app/app.component.css"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Focus after a removal",
+  "summary": "The button goes with its row, so the handler gives the focus to the heading, which says how many are left.",
+  "height": 190
+}

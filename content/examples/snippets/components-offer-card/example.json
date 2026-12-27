@@ -1,0 +1,6 @@
+{
+  "title": "A component in a file of its own",
+  "summary": "The card has a template and styles. The page mounts it twice and gives each its values.",
+  "files": ["offers.component.ts", "offer-card.component.ts"],
+  "height": 150
+}

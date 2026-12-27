@@ -1,0 +1,5 @@
+{
+  "title": "A stock badge with three optional props",
+  "summary": "Two teas leave props out and get the defaults; the third names its own limit and unit.",
+  "height": 170
+}

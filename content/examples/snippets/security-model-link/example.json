@@ -1,0 +1,5 @@
+{
+  "title": "Check an address before it becomes a link",
+  "summary": "Web addresses pass, and anything else leaves the link without an href.",
+  "height": 160
+}

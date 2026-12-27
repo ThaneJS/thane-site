@@ -1,0 +1,7 @@
+{
+  "title": "Counting page views",
+  "summary": "An effect that reads the path runs for each address the visitor goes to, and writes a line for it.",
+  "frame": true,
+  "height": 200,
+  "files": ["main.ts", "views.store.ts", "radio.component.ts", "routes.ts"]
+}

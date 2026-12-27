@@ -1,0 +1,5 @@
+{
+  "title": "A count of results that is read out",
+  "summary": "The count is on the page for everyone, in an element with the role status.",
+  "height": 230
+}

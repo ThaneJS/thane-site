@@ -1,0 +1,6 @@
+{
+  "title": "A total that would not follow its cups",
+  "summary": "The total is worked out once, so the build refuses it. A computed follows the cups.",
+  "code": "THANE417",
+  "height": 110
+}

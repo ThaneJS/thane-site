@@ -1,0 +1,6 @@
+{
+  "title": "Three kinds of content",
+  "summary": "The heading is the same for everyone, the seats come from a server, and the day comes from the reader's clock.",
+  "height": 150,
+  "files": ["matinee.component.ts", "api.ts"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Routes, a page with a load, and a shell",
+  "summary": "Two pages, a load that runs before the page shows, and the page for an address that no route has.",
+  "frame": true,
+  "height": 240,
+  "files": ["routes.ts", "trains.page.ts", "shell.component.ts", "main.ts"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "A colour that grows into its page",
+  "summary": "The swatch of the list and the swatch of the page have one name, so the browser moves the first into the second.",
+  "frame": true,
+  "height": 260,
+  "files": ["main.ts", "pages/paints.page.ts", "routes.ts"]
+}

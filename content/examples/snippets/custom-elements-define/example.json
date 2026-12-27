@@ -1,0 +1,7 @@
+{
+  "title": "A Thane component as a custom element",
+  "summary": "A small class mounts the component, passes its attributes on, and tells the page with an event.",
+  "files": ["tea-rating.element.ts", "stars.component.ts", "page.component.ts"],
+  "component": "RatingPage",
+  "height": 140
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A metronome",
+  "summary": "The effect owns an interval. A new tempo stops the old one and starts another.",
+  "height": 150
+}

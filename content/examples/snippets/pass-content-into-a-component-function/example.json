@@ -1,0 +1,5 @@
+{
+  "title": "A function that returns markup",
+  "summary": "A template that a function gives back is a value, which the compiler does not see.",
+  "code": "THANE403"
+}

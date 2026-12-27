@@ -1,0 +1,5 @@
+{
+  "title": "A basket line that reports to its basket",
+  "summary": "The line shows a quantity and calls two functions. The basket owns the data and decides.",
+  "height": 160
+}

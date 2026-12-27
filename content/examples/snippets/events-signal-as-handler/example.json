@@ -1,0 +1,5 @@
+{
+  "title": "A signal given as the handler",
+  "summary": "The event would be written into the signal. The fix writes the text of the field.",
+  "code": "THANE414"
+}

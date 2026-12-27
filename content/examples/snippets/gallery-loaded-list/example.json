@@ -1,0 +1,6 @@
+{
+  "title": "A list that is loaded",
+  "summary": "An async computed loads the ferries, and when() shows it waiting, failed or loaded.",
+  "files": ["ferries.component.ts", "api.ts"],
+  "height": 220
+}

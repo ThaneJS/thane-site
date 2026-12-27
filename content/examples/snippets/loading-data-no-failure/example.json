@@ -1,0 +1,7 @@
+{
+  "title": "A load without its failure",
+  "summary": "Nothing on the page would say that the request failed.",
+  "code": "THANE420",
+  "files": ["balance.component.ts", "api.ts"],
+  "height": 60
+}

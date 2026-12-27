@@ -1,0 +1,7 @@
+{
+  "title": "The page number in the address",
+  "summary": "Each page is a link, so it can be opened, shared and gone back to. The route reads the number.",
+  "frame": true,
+  "height": 260,
+  "files": ["trips.page.ts", "routes.ts", "main.ts"]
+}

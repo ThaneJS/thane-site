@@ -1,0 +1,5 @@
+{
+  "title": "An invoice line that adds itself up",
+  "summary": "The net amount follows the hours, and the total follows the net amount.",
+  "height": 150
+}

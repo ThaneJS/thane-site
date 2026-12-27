@@ -1,0 +1,5 @@
+{
+  "title": "300 rows and one bid",
+  "summary": "Each bid writes a new array of 300 lots. The browser reports how much of the page changed for it.",
+  "height": 260
+}

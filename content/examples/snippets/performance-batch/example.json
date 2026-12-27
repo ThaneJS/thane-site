@@ -1,0 +1,5 @@
+{
+  "title": "Two writes, one run",
+  "summary": "Turning the picture writes two signals. Without a batch the effect runs for each of them, and in one it runs once.",
+  "height": 90
+}

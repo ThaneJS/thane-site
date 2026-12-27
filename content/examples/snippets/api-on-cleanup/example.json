@@ -1,0 +1,5 @@
+{
+  "title": "An egg timer that stops when it is put away",
+  "summary": "Hiding the timer destroys it. Its interval is cleared, which the log says, and the next one starts at zero.",
+  "height": 110
+}

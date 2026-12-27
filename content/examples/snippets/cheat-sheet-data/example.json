@@ -1,0 +1,6 @@
+{
+  "title": "Load a list, and save a change to it",
+  "summary": "An async computed that loads, an action that saves, the choice on screen before the answer, and both failures shown.",
+  "height": 220,
+  "files": ["chores.component.ts", "chores.store.ts", "api.ts"]
+}

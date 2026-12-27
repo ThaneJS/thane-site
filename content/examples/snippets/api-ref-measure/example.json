@@ -1,0 +1,5 @@
+{
+  "title": "How much of a text is on screen",
+  "summary": "The observer is given the element when the component mounts, and is stopped when it goes.",
+  "height": 180
+}

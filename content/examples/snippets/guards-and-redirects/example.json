@@ -1,0 +1,7 @@
+{
+  "title": "A checkout with a guard, and two redirects",
+  "summary": "The guard sends an empty basket back to the menu, and an old address leads to the new one.",
+  "frame": true,
+  "height": 290,
+  "files": ["routes.ts", "basket.store.ts", "cafe.pages.ts", "shell.component.ts", "main.ts"]
+}

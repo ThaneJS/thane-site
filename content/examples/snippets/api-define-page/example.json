@@ -1,0 +1,7 @@
+{
+  "title": "Two pages of a museum",
+  "summary": "The second page reads the room from its address. Its pattern gives `route.params` the type.",
+  "frame": true,
+  "height": 220,
+  "files": ["pages/museum.page.ts", "routes.ts", "main.ts"]
+}

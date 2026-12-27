@@ -1,0 +1,6 @@
+{
+  "title": "A component in the popup of a map",
+  "summary": "The map is plain DOM code. It asks for something to put into a popup, and gets a function that takes it out again.",
+  "height": 230,
+  "files": ["harbour-map.component.ts", "map.ts"]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A transition that is called too early",
+  "summary": "The option takes the function itself, and the router calls it for each navigation.",
+  "code": "TS2322",
+  "frame": true,
+  "height": 140,
+  "files": ["main.ts", "routes.ts"]
+}

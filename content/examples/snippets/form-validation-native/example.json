@@ -1,0 +1,5 @@
+{
+  "title": "The browser's own validation",
+  "summary": "The attributes hold the rules, and the submit event comes when the browser finds nothing wrong.",
+  "height": 120
+}

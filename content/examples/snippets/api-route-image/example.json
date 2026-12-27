@@ -1,0 +1,7 @@
+{
+  "title": "A preview image with its details",
+  "summary": "The function makes the image of a dish. The address becomes absolute, and the size and the text have tags of their own.",
+  "frame": true,
+  "height": 390,
+  "files": ["pages/dish.page.ts", "routes.ts", "main.ts", "head-view.component.ts"]
+}

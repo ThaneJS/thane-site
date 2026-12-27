@@ -1,0 +1,6 @@
+{
+  "title": "A type error stops the build",
+  "summary": "JavaScript would run this, and the build refuses it: the types do not fit.",
+  "code": "TS2345",
+  "height": 100
+}

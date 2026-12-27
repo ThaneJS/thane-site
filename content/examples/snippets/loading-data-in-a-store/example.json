@@ -1,0 +1,7 @@
+{
+  "title": "One load, two components",
+  "summary": "The heading and the opening hours read the same async computed of a store, and one request is sent.",
+  "height": 90,
+  "component": "ShopPage",
+  "files": ["shop-page.component.ts", "shop.store.ts", "api.ts"]
+}

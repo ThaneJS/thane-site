@@ -1,0 +1,15 @@
+{
+  "title": "Support tickets in Thane and in Angular",
+  "summary": "The tickets live in their own module. One component shows a ticket, another lists the open ones.",
+  "height": 210,
+  "files": [
+    "ticket-list.component.ts",
+    "ticket-row.component.ts",
+    "tickets.store.ts",
+    "ticket-list.ts",
+    "ticket-row.ts",
+    "tickets.ts"
+  ],
+  "component": "TicketList",
+  "unchecked": "This site does not install Angular. The file was type-checked, built and run with Angular 22.3.4 on 26 December 2026."
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Loaded data, by its state",
+  "summary": "One form for the three states: loading, what loaded, and a failure with a way to try again.",
+  "height": 150
+}

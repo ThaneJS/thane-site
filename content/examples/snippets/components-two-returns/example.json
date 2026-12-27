@@ -1,0 +1,5 @@
+{
+  "title": "A setup that returns twice",
+  "summary": "The early return looks like a condition, but the setup runs once, with one template.",
+  "code": "THANE412"
+}

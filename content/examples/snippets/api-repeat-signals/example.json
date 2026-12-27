@@ -1,0 +1,5 @@
+{
+  "title": "Votes counted in each row",
+  "summary": "Each song holds a signal of its own. A vote writes that signal, and the list itself is not written.",
+  "height": 200
+}

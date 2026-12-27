@@ -1,0 +1,6 @@
+{
+  "title": "A prop with a value it does not take",
+  "summary": "The call of a component is a function call, so TypeScript reports it as one.",
+  "code": "TS2820",
+  "height": 50
+}

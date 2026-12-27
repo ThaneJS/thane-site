@@ -1,0 +1,7 @@
+{
+  "title": "A link for each language of a page",
+  "summary": "The field takes the addresses by language and returns a list of tags. A page without a translation has none.",
+  "frame": true,
+  "height": 250,
+  "files": ["languages.ts", "routes.ts", "pages/ferry.page.ts", "main.ts", "head-view.component.ts"]
+}

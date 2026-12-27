@@ -1,0 +1,6 @@
+{
+  "title": "A store that keeps its writes to itself",
+  "summary": "Others can read the count and call the two functions. A write from outside is a type error.",
+  "height": 120,
+  "files": ["library-door.component.ts", "visitors.store.ts"]
+}

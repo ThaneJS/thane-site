@@ -1,0 +1,7 @@
+{
+  "title": "Two routes and their heads",
+  "summary": "Each route states its title and description once, and the list shows the tags that the router wrote from them.",
+  "frame": true,
+  "height": 420,
+  "files": ["routes.ts", "pages/walks.page.ts", "shell.component.ts", "main.ts"]
+}

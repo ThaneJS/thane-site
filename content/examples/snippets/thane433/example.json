@@ -1,0 +1,6 @@
+{
+  "title": "Braces of another framework",
+  "summary": "In a template literal `{{ guest() }}` is text, and a value is `${…}`.",
+  "code": "THANE433",
+  "height": 110
+}

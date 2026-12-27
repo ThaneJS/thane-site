@@ -1,0 +1,5 @@
+{
+  "title": "Two boxes of one kind",
+  "summary": "The parent holds the state. Each child is given values to show and a function to call.",
+  "height": 160
+}

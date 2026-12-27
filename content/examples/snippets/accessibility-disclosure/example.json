@@ -1,0 +1,6 @@
+{
+  "title": "Questions that open",
+  "summary": "A real button takes the keyboard, and `aria-expanded` says whether its answer shows.",
+  "component": "Faq",
+  "height": 150
+}

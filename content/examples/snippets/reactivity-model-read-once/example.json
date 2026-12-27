@@ -1,0 +1,5 @@
+{
+  "title": "A value that was read once",
+  "summary": "The total is worked out in the setup, which never runs again.",
+  "code": "THANE417"
+}

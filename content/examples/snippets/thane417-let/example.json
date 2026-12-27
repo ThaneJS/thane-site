@@ -1,0 +1,6 @@
+{
+  "title": "A let as state",
+  "summary": "Nothing tells the template that a variable changed, and a signal does.",
+  "code": "THANE417",
+  "height": 100
+}

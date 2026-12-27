@@ -1,0 +1,6 @@
+{
+  "title": "The page for a page that failed",
+  "summary": "The router hands the error to the error route, and the route reports it.",
+  "kind": "static",
+  "files": ["error.page.ts", "report.ts"]
+}

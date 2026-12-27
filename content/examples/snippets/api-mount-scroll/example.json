@@ -1,0 +1,7 @@
+{
+  "title": "Tabs that keep the scroll position",
+  "summary": "Scroll down and change the tab. Each tab is a route, and `resetOnNavigate: false` leaves the reader where the tabs are.",
+  "frame": true,
+  "height": 330,
+  "files": ["main.ts", "cottage.component.ts", "routes.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "An expression that gives a handler",
+  "summary": "The expression runs on the click, and the function it gives is never called.",
+  "code": "TS2345"
+}

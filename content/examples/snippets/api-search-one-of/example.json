@@ -1,0 +1,5 @@
+{
+  "title": "A sort order that cannot be anything else",
+  "summary": "Type an order into the query. A word that is not in the list gives the fallback, also in capitals.",
+  "height": 205
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A pattern that is no route",
+  "summary": "`isActive()` takes a pattern of the table, so a renamed route is found here too.",
+  "code": "TS2345",
+  "frame": true,
+  "height": 150,
+  "files": ["shell.component.ts", "routes.ts", "main.ts"]
+}

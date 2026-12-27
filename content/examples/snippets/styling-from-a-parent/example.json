@@ -1,0 +1,5 @@
+{
+  "title": "Two ways in from outside",
+  "summary": "The parent makes the tags bold by their element's name, and colours one through a variable that the tag reads.",
+  "height": 100
+}

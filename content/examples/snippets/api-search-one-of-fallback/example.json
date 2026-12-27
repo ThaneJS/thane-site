@@ -1,0 +1,8 @@
+{
+  "title": "A fallback that is not on the list",
+  "summary": "The page would open sorted in a way that no code of it knows.",
+  "code": "TS2345",
+  "frame": true,
+  "height": 170,
+  "files": ["routes.ts", "mushrooms.page.ts", "main.ts"]
+}

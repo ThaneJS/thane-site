@@ -1,0 +1,6 @@
+{
+  "title": "A prop given as the handler",
+  "summary": "A function that stands alone is the listener, so it would get the event. The call hands over the tea.",
+  "code": "TS1360",
+  "height": 90
+}

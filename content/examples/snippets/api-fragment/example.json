@@ -1,0 +1,5 @@
+{
+  "title": "A panel that is given its content",
+  "summary": "The parent writes the markup, with its own signals and handlers, and the panel says where it goes.",
+  "height": 190
+}

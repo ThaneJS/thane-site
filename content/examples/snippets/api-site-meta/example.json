@@ -1,0 +1,7 @@
+{
+  "title": "Defaults for the whole site",
+  "summary": "The first page has no title, so it shows the site's as it is. The second goes through the template.",
+  "frame": true,
+  "height": 280,
+  "files": ["routes.ts", "main.ts", "head-view.component.ts"]
+}

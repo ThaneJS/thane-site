@@ -1,0 +1,6 @@
+{
+  "title": "A boat that is given another name",
+  "summary": "The button waits while the save runs, and the reason shows when it fails: Nordlys is taken.",
+  "height": 210,
+  "files": ["boat-name.component.ts", "api.ts"]
+}

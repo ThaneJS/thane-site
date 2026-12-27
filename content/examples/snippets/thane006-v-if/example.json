@@ -1,0 +1,6 @@
+{
+  "title": "A v-if on the element",
+  "summary": "A condition is no attribute here: `when()` stands around the element.",
+  "code": "THANE006",
+  "height": 100
+}

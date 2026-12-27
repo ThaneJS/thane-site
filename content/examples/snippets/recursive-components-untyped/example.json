@@ -1,0 +1,5 @@
+{
+  "title": "A component without a written type",
+  "summary": "The value of the constant names the constant, so TypeScript cannot work out its type.",
+  "code": "TS7022"
+}

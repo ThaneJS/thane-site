@@ -1,0 +1,7 @@
+{
+  "title": "A page for each way a page can be missing",
+  "summary": "An unknown address and a missing book show one page, and a load that fails shows the other.",
+  "frame": true,
+  "height": 280,
+  "files": ["routes.ts", "pages/book.page.ts", "pages/fallbacks.page.ts", "api.ts", "shell.component.ts", "main.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A helper that is given a ref",
+  "summary": "The function reads the element when it runs, which is after the template has filled the ref.",
+  "height": 140
+}

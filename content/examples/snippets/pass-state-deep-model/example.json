@@ -1,0 +1,5 @@
+{
+  "title": "Two timers, each with a model of its own",
+  "summary": "The middle component takes one prop and hands it on without reading it.",
+  "height": 140
+}

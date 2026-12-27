@@ -1,0 +1,6 @@
+{
+  "title": "Is this name still free?",
+  "summary": "The name is checked when the typing rests. Try `sencha`, which is taken, and `sencha-2`.",
+  "height": 120,
+  "files": ["shop-name.component.ts", "api.ts"]
+}

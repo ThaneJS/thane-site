@@ -1,0 +1,7 @@
+{
+  "title": "Light, dark, or what the system says",
+  "summary": "One signal holds the choice, one effect writes it on the page, and the colours follow in CSS.",
+  "frame": true,
+  "height": 240,
+  "files": ["theme.store.ts", "theme.css", "settings.component.ts", "main.ts"]
+}

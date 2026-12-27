@@ -1,0 +1,5 @@
+{
+  "title": "A train ticket",
+  "summary": "Text, attributes and one event. Changing the class writes the seat, the price and the button's state.",
+  "height": 190
+}

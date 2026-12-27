@@ -1,0 +1,7 @@
+{
+  "title": "A page that starts from the server’s data",
+  "summary": "The first page of a visit reads what the server put in the HTML. Every page after that asks for it.",
+  "kind": "static",
+  "frame": true,
+  "files": ["teas.api.ts", "tea.page.ts", "routes.ts", "main.ts"]
+}

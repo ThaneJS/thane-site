@@ -1,0 +1,7 @@
+{
+  "title": "Two places of an existing page",
+  "summary": "The page is there without Thane. The entry mounts a component in each element that asks for one.",
+  "files": ["main.ts", "reviews.component.ts", "server-page.ts"],
+  "frame": true,
+  "height": 400
+}

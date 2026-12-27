@@ -1,0 +1,6 @@
+{
+  "title": "A custom element in a template",
+  "summary": "The template writes an attribute of the element and listens to an event of its own.",
+  "files": ["kitchen.component.ts", "brew-timer.element.ts"],
+  "height": 160
+}

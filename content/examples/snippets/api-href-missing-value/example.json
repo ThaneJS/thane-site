@@ -1,0 +1,8 @@
+{
+  "title": "An address with a hole in it",
+  "summary": "The route has two parts to fill in, and the link gives one of them.",
+  "code": "TS2345",
+  "frame": true,
+  "height": 160,
+  "files": ["seasons.component.ts", "routes.ts", "main.ts"]
+}

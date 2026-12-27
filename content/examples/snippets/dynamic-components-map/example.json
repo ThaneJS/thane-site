@@ -1,0 +1,5 @@
+{
+  "title": "Components in a map",
+  "summary": "A component picked from an object at run time is a value, and the build has no template to compile there.",
+  "code": "THANE403"
+}

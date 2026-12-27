@@ -1,0 +1,5 @@
+{
+  "title": "A sign with styles of its own",
+  "summary": "`:host` is the component's element, and the rule for `p` is about the paragraphs of this component.",
+  "height": 160
+}

@@ -1,0 +1,7 @@
+{
+  "title": "A day and a list, parsed from the query",
+  "summary": "Two parsers of the app's own. One reads a date and falls back to a day that is sure, the other splits a list at its commas.",
+  "frame": true,
+  "height": 220,
+  "files": ["parsers.ts", "routes.ts", "pages/tours.page.ts", "main.ts"]
+}

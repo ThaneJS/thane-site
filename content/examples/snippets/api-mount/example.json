@@ -1,0 +1,7 @@
+{
+  "title": "A component, mounted with its props",
+  "summary": "The entry of an app: one call that puts a component into the page.",
+  "frame": true,
+  "height": 170,
+  "files": ["main.ts", "platform-notice.component.ts"]
+}

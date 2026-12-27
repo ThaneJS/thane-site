@@ -1,0 +1,6 @@
+{
+  "title": "Teas from a server",
+  "summary": "Choose a kind. Herbal teas fail the first time they are asked for, so that you see it.",
+  "files": ["tea-list.component.ts", "api.ts"],
+  "height": 170
+}

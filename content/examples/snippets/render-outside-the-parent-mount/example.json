@@ -1,0 +1,7 @@
+{
+  "title": "A page that puts its buttons in the top bar",
+  "summary": "The page mounts a component into an element that the shell keeps for it, and takes it out when it goes.",
+  "height": 210,
+  "files": ["invoice.component.ts", "top-bar.store.ts", "office.component.ts"],
+  "component": "Office"
+}

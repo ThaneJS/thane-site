@@ -1,0 +1,5 @@
+{
+  "title": "A cleanup that is returned",
+  "summary": "Nothing calls what onMount returns, so the listener would outlive the component.",
+  "code": "THANE428"
+}

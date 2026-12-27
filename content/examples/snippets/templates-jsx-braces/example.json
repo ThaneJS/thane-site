@@ -1,0 +1,5 @@
+{
+  "title": "Braces without the dollar sign",
+  "summary": "In JSX and Svelte this is a value. In a template literal it is text.",
+  "code": "THANE433"
+}

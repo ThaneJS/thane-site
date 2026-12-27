@@ -1,0 +1,37 @@
+:host {
+  --heading-size: clamp(2rem, 6vw, 3.25rem);
+}
+.state {
+  min-height: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--quiet);
+}
+.failed {
+  margin-bottom: 16px;
+  color: var(--bad);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 45%), 1fr));
+  gap: 32px 20px;
+  transition: opacity 200ms;
+}
+.stale {
+  opacity: 0.6;
+  transition-delay: 200ms;
+}
+/* As high as a card, so that nothing moves when the cards come */
+.blank::before {
+  content: '';
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 121px;
+  border-radius: 10px;
+  background: var(--tile);
+}
+.none {
+  grid-column: 1 / -1;
+  padding: 48px 0;
+  color: var(--quiet);
+  text-align: center;
+}

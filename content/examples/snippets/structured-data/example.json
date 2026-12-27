@@ -1,0 +1,7 @@
+{
+  "title": "A tasting that a search engine can read",
+  "summary": "The page of an event gives its name, its day and its place a second time, as JSON-LD.",
+  "frame": true,
+  "height": 420,
+  "files": ["tastings.pages.ts", "routes.ts", "main.ts"]
+}

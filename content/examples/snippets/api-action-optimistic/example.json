@@ -1,0 +1,6 @@
+{
+  "title": "Ticks that show before they are saved",
+  "summary": "A tick is there at once. The server refuses to close the crane, so that one goes back, with the reason.",
+  "height": 200,
+  "files": ["inspection.component.ts", "api.ts"]
+}

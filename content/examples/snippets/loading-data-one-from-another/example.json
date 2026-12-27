@@ -1,0 +1,6 @@
+{
+  "title": "A depot that depends on an order",
+  "summary": "The second load waits for the first with `await order.load()`, and runs again when the order does.",
+  "height": 100,
+  "files": ["pick-up.component.ts", "api.ts"]
+}

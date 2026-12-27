@@ -1,0 +1,5 @@
+{
+  "title": "Text, a fallback, a child and a fragment",
+  "summary": "Everything that goes between two tags: values, a ternary of text, a child component call and a template held by a const.",
+  "height": 200
+}

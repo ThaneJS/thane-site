@@ -1,0 +1,5 @@
+{
+  "title": "A draft over a prop",
+  "summary": "The child edits a draft that starts from its prop. The parent's title changes when the draft is saved.",
+  "height": 160
+}

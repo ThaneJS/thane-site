@@ -1,0 +1,5 @@
+{
+  "title": "A guest book",
+  "summary": "Enter submits the form without a page load, Escape empties the field, and the host signs once.",
+  "height": 190
+}

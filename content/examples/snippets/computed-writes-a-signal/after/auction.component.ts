@@ -1,0 +1,12 @@
+import { computed, defineComponent, html, signal } from 'thane';
+
+export const Auction = defineComponent(() => {
+  const bids = signal([120, 135]);
+  const highest = computed(() => Math.max(...bids()));
+  const summary = computed(() => `${bids().length} bids`);
+
+  return html`
+    <p>${summary()}, the highest £${highest()}</p>
+    <button @click=${bids([...bids(), highest() + 15])}>Bid £15 more</button>
+  `;
+});

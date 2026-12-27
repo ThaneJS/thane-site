@@ -1,0 +1,5 @@
+{
+  "title": "Markup bound to innerHTML",
+  "summary": "A template has no attribute that takes markup, and the build says what there is.",
+  "code": "THANE006"
+}

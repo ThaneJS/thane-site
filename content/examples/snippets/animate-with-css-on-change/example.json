@@ -1,0 +1,5 @@
+{
+  "title": "A count that jumps each time it changes",
+  "summary": "The element's own animate() plays from the start at every call, also while an earlier one runs.",
+  "height": 110
+}

@@ -1,0 +1,7 @@
+{
+  "title": "A list of links that cannot rot",
+  "summary": "Each target is typed as a path of the app, so a misspelt one is an error in the list and not a dead tile.",
+  "frame": true,
+  "height": 230,
+  "files": ["tiles.component.ts", "routes.ts", "main.ts"]
+}

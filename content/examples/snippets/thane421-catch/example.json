@@ -1,0 +1,7 @@
+{
+  "title": "A catch around the call of an action",
+  "summary": "The call never rejects, so a reply that failed would still read “Thank you”.",
+  "code": "THANE421",
+  "files": ["invitation.component.ts", "api.ts"],
+  "height": 110
+}

@@ -1,0 +1,7 @@
+{
+  "title": "A page that loads before it shows",
+  "summary": "The list stays until the concert is there. One concert does not exist, and one makes the server fail.",
+  "frame": true,
+  "height": 220,
+  "files": ["pages/concert.page.ts", "routes.ts", "shell.component.ts", "pages/api.ts", "main.ts"]
+}

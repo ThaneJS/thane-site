@@ -1,0 +1,6 @@
+{
+  "title": "A component in a let",
+  "summary": "A component is a `const`, so that nothing puts another value in its place.",
+  "code": "THANE408",
+  "height": 60
+}

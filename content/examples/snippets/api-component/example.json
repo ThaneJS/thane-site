@@ -1,0 +1,5 @@
+{
+  "title": "A component that mounts itself",
+  "summary": "A reply holds its replies. The type is written out, because TypeScript cannot work it out from a value that names itself.",
+  "height": 170
+}

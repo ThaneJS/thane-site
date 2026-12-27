@@ -1,0 +1,5 @@
+{
+  "title": "Rendered where it is read",
+  "summary": "The component asks the browser for its clock, its window and its languages as it is set up. No server is asked.",
+  "height": 80
+}

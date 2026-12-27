@@ -1,0 +1,6 @@
+{
+  "title": "The entry and the first component",
+  "summary": "The entry mounts one component into the page.",
+  "files": ["main.ts", "app/app.component.ts"],
+  "kind": "static"
+}

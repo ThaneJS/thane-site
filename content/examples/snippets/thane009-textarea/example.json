@@ -1,0 +1,6 @@
+{
+  "title": "A value in the content of a textarea",
+  "summary": "The content of a textarea is plain text, so its value is bound in the tag.",
+  "code": "THANE009",
+  "height": 190
+}

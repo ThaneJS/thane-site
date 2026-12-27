@@ -1,0 +1,7 @@
+{
+  "title": "The shop that the tests walk through",
+  "summary": "A list, a page for one tea, a basket, and the page for an address that no route has.",
+  "frame": true,
+  "height": 220,
+  "files": ["shop.page.ts", "shell.component.ts", "routes.ts", "basket.store.ts", "main.ts"]
+}

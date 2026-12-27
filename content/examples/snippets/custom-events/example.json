@@ -1,0 +1,5 @@
+{
+  "title": "Seats that announce themselves to the hall",
+  "summary": "A seat sends an event of its own. It bubbles past the row, which knows nothing of it, to the hall.",
+  "height": 160
+}

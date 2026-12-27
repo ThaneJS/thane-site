@@ -1,0 +1,5 @@
+{
+  "title": "A comment that is there before it is saved",
+  "summary": "The new row has an id of its own until the server gives one. A comment of over twenty letters is refused, and goes back to the field.",
+  "height": 180
+}

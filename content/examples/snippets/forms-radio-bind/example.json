@@ -1,0 +1,6 @@
+{
+  "title": "A signal for each radio button",
+  "summary": "A browser reports the button that was chosen, and not the one that no longer is.",
+  "code": "THANE017",
+  "height": 110
+}

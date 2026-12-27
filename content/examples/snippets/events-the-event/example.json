@@ -1,0 +1,5 @@
+{
+  "title": "Reading the event",
+  "summary": "An `input` event whose element is typed as an input, and a `keydown` event with the key that was pressed.",
+  "height": 150
+}

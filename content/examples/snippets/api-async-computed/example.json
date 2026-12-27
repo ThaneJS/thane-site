@@ -1,0 +1,6 @@
+{
+  "title": "A status line for any load",
+  "summary": "The child is given the async computed itself, and shows its state, whatever it loads.",
+  "height": 160,
+  "files": ["weather.component.ts", "api.ts"]
+}

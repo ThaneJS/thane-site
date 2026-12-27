@@ -1,0 +1,6 @@
+{
+  "title": "An action for each row",
+  "summary": "Each line is a component with an action of its own, so one line waits or fails without the other.",
+  "height": 150,
+  "files": ["invoices.component.ts", "api.ts"]
+}

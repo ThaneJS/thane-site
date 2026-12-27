@@ -1,0 +1,5 @@
+{
+  "title": "A field that says what is wrong",
+  "summary": "The label names the field, and the message is tied to it, marked as invalid and read out as it appears.",
+  "height": 150
+}

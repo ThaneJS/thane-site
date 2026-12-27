@@ -1,0 +1,5 @@
+{
+  "title": "A computed above what it reads",
+  "summary": "The first value is worked out at once, and `net` does not exist yet.",
+  "code": "THANE431"
+}

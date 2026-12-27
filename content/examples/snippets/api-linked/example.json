@@ -1,0 +1,5 @@
+{
+  "title": "A field that starts from a chosen customer",
+  "summary": "What is typed stays until another customer is chosen. Then the field starts from that one's name.",
+  "height": 160
+}

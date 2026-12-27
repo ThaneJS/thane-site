@@ -1,0 +1,7 @@
+{
+  "title": "A chart library in a component",
+  "summary": "The library draws into one element, is told when the numbers change, and is destroyed with the component.",
+  "files": ["visits-chart.component.ts", "museum.component.ts", "bar-chart.ts"],
+  "component": "Museum",
+  "height": 285
+}

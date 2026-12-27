@@ -1,0 +1,5 @@
+{
+  "title": "Put the cursor back in the field",
+  "summary": "After each check the field is empty and has the focus again, whether you clicked the button or pressed Enter.",
+  "height": 110
+}

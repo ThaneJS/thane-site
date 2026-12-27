@@ -1,0 +1,5 @@
+{
+  "title": "An event of the window",
+  "summary": "Resize the window: the listener is added when the component is on the page, and removed with it.",
+  "height": 50
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A hook called onMounted",
+  "summary": "Nothing calls a hook named `onMounted`, and the kettle would stay cold.",
+  "code": "THANE415",
+  "height": 60
+}

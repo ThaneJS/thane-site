@@ -1,0 +1,5 @@
+{
+  "title": "A basket panel that keeps the focus",
+  "summary": "While the panel is open the rest of the page is inert: Tab, the pointer and a screen reader stay in it.",
+  "height": 260
+}

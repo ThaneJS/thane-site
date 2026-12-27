@@ -1,0 +1,5 @@
+{
+  "title": "One custom property, many rules",
+  "summary": "The template writes one CSS variable, and the stylesheet uses it in three places.",
+  "height": 170
+}

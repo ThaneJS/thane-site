@@ -1,0 +1,6 @@
+{
+  "title": "A timer that goes with its component",
+  "summary": "The stopwatch starts a timer in its setup, and clears it in the function it gives to `onCleanup()`.",
+  "component": "Kitchen",
+  "height": 130
+}

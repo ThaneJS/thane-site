@@ -1,0 +1,7 @@
+{
+  "title": "A menu that shows where the reader is",
+  "summary": "One call marks the link to this page. The section's link stays marked on the pages below it.",
+  "frame": true,
+  "height": 220,
+  "files": ["shell.component.ts", "main.ts", "routes.ts", "pages/work.page.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A variable that is one of two templates",
+  "summary": "The variable would be settled once, and the template chooses each time.",
+  "code": "THANE405",
+  "height": 110
+}

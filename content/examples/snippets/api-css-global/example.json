@@ -1,0 +1,6 @@
+{
+  "title": "Styles for the whole document",
+  "summary": "The variables and the page's own look are registered once, before the app is mounted.",
+  "kind": "static",
+  "files": ["main.ts", "app/app.component.ts"]
+}

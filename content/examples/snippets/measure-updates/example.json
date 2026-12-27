@@ -1,0 +1,5 @@
+{
+  "title": "How long this device takes for an update",
+  "summary": "The time in the script, and the time until the browser has drawn, for 1,000 rows on your own device.",
+  "height": 330
+}

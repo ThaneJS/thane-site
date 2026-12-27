@@ -1,0 +1,5 @@
+{
+  "title": "When a flag is on",
+  "summary": "The name alone is enough. Missing, 0 and false are off, and every other value is on.",
+  "height": 270
+}

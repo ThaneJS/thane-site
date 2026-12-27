@@ -1,0 +1,5 @@
+{
+  "title": "One invoice, in the form of four places",
+  "summary": "The date, the weight and the total are stored once, and written the way the chosen place writes them.",
+  "height": 220
+}

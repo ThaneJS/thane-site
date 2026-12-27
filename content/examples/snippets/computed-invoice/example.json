@@ -1,0 +1,5 @@
+{
+  "title": "An invoice that adds itself up",
+  "summary": "Net, VAT and total are worked out from two fields. No handler updates them.",
+  "height": 230
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A shelf that is searched and sorted",
+  "summary": "One list as it was loaded, and one computed that gives the rows to show.",
+  "height": 260
+}

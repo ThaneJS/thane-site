@@ -1,0 +1,6 @@
+{
+  "title": "The opposite of a signal",
+  "summary": "A function is always true, so `!playing` is `false` and the radio never starts.",
+  "code": "THANE414",
+  "height": 100
+}

@@ -1,0 +1,5 @@
+{
+  "title": "An article made of blocks",
+  "summary": "Each block of the data names its kind, and one component picks the component for it.",
+  "height": 220
+}

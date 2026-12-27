@@ -1,0 +1,36 @@
+.flex {
+  display: flex;
+}
+.grow {
+  flex-grow: 1;
+}
+.items-center {
+  align-items: center;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.m-0 {
+  margin: 0;
+}
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.border {
+  border: 1px solid var(--line);
+}
+.text-xl {
+  font-size: 1.25rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.opacity-50 {
+  opacity: 0.5;
+}
+.line-through {
+  text-decoration: line-through;
+}

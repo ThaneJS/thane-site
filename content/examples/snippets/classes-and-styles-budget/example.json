@@ -1,0 +1,5 @@
+{
+  "title": "A budget bar",
+  "summary": "The width of the bar is a style that reads a signal, and its colour a class.",
+  "height": 150
+}

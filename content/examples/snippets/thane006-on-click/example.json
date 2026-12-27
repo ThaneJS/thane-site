@@ -1,0 +1,6 @@
+{
+  "title": "A handler written as onClick",
+  "summary": "A handler is bound with `@` and the event, and an `on…` attribute holds text.",
+  "code": "THANE006",
+  "height": 100
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Props taken apart",
+  "summary": "The setup reads the prop once, so the text would stay at the first platform.",
+  "code": "THANE417"
+}

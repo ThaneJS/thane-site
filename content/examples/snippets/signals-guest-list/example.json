@@ -1,0 +1,5 @@
+{
+  "title": "A guest list",
+  "summary": "Each change writes a new array: one guest more, one guest changed, one guest less.",
+  "height": 250
+}

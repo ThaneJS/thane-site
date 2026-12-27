@@ -1,0 +1,7 @@
+{
+  "title": "A long list that keeps its place",
+  "summary": "Scroll down, open a train, and go back: the list is where you left it.",
+  "frame": true,
+  "height": 280,
+  "files": ["trains.pages.ts", "routes.ts", "main.ts"]
+}

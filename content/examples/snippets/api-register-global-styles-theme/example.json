@@ -1,0 +1,7 @@
+{
+  "title": "Two themes from one stylesheet",
+  "summary": "The stylesheet has both sets of variables. A button changes an attribute of the document, and nothing else.",
+  "frame": true,
+  "height": 170,
+  "files": ["reading-lamp.component.ts", "main.ts"]
+}

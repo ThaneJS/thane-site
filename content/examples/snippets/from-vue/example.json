@@ -1,0 +1,7 @@
+{
+  "title": "A room booking in Thane and in Vue",
+  "summary": "Three fields and a price that follows them. The offer shows from the fourth night on.",
+  "height": 290,
+  "files": ["room-booking.component.ts", "RoomBooking.vue"],
+  "unchecked": "This site does not install Vue. The file was type-checked, built and run with Vue 3.5.48 on 26 December 2026."
+}

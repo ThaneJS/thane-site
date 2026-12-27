@@ -1,0 +1,8 @@
+{
+  "title": "A field the head does not have",
+  "summary": "A name that is spelt wrong would leave the old title in the tab, so it is an error.",
+  "code": "TS2561",
+  "frame": true,
+  "height": 150,
+  "files": ["song.page.ts", "routes.ts", "main.ts"]
+}

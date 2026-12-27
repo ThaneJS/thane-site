@@ -1,0 +1,5 @@
+{
+  "title": "A list in a slot",
+  "summary": "The frame knows nothing of trains. The parent writes the rows and hands them over.",
+  "height": 150
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A timetable made with map()",
+  "summary": "`repeat()` keeps the element of each train when the first one leaves.",
+  "code": "THANE404",
+  "height": 150
+}

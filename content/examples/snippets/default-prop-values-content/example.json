@@ -1,0 +1,5 @@
+{
+  "title": "Default content",
+  "summary": "A card shows its own footer until a parent gives it another.",
+  "height": 230
+}

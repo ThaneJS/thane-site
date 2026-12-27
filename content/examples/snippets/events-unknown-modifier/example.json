@@ -1,0 +1,5 @@
+{
+  "title": "A modifier that does not exist",
+  "summary": "The modifiers are a fixed set, and one that is not in it stops the build.",
+  "code": "THANE015"
+}

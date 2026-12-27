@@ -1,0 +1,7 @@
+{
+  "title": "A fetch that is never cancelled",
+  "summary": "With the `signal` of the run, the browser cancels the search before this one.",
+  "code": "THANE424",
+  "files": ["tea-search.component.ts", "addresses.ts"],
+  "height": 110
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A panel that takes markup, and a ref",
+  "summary": "The parent writes the content of the panel, and finds its own field through a ref.",
+  "height": 190
+}

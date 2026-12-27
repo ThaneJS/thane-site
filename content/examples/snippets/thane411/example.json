@@ -1,0 +1,8 @@
+{
+  "title": "Two apps in one body",
+  "summary": "Two apps in the `<body>` would collide, so the clock gets an element of its own.",
+  "code": "THANE411",
+  "frame": true,
+  "files": ["main.ts", "timetable.component.ts", "station-clock.component.ts"],
+  "height": 170
+}

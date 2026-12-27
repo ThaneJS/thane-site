@@ -1,0 +1,6 @@
+{
+  "title": "A prop taken out of the props",
+  "summary": "`guest` would keep the first name, and `props.guest` follows what is typed.",
+  "code": "THANE417",
+  "height": 110
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A component written as an element",
+  "summary": "To the browser `<StockBadge />` is an unknown element: a component is a call.",
+  "code": "THANE009",
+  "height": 100
+}

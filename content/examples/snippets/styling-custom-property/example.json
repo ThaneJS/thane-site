@@ -1,0 +1,5 @@
+{
+  "title": "A number that the stylesheet uses",
+  "summary": "The template writes one custom property, and the stylesheet decides what it means.",
+  "height": 210
+}

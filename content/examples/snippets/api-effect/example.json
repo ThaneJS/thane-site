@@ -1,0 +1,5 @@
+{
+  "title": "A line in the log for each booking",
+  "summary": "The effect reads both signals, so a change of either writes a new line to the console.",
+  "height": 90
+}

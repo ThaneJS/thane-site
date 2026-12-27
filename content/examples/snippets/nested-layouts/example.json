@@ -1,0 +1,7 @@
+{
+  "title": "An account section with a layout of its own",
+  "summary": "Three pages place what they show in one layout component, which has the section's menu.",
+  "frame": true,
+  "height": 260,
+  "files": ["account-layout.component.ts", "pages/account.page.ts", "routes.ts", "shell.component.ts", "main.ts"]
+}

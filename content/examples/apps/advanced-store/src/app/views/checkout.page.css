@@ -1,0 +1,45 @@
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 40px;
+  align-items: start;
+  margin-top: 24px;
+}
+.fields {
+  display: grid;
+  gap: 12px;
+}
+legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+}
+.choice span:last-child {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.card {
+  display: grid;
+  gap: 4px;
+}
+.card label {
+  font-weight: 600;
+}
+textarea[aria-invalid] {
+  border-color: var(--bad);
+}
+.error {
+  color: var(--bad);
+}
+section {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--tile);
+}

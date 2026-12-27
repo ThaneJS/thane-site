@@ -1,0 +1,7 @@
+{
+  "title": "A failure that looks like an empty list",
+  "summary": "A `catch` that returns `[]` would tell a reader that no books are on loan.",
+  "code": "THANE420",
+  "files": ["loans.component.ts", "api.ts"],
+  "height": 90
+}

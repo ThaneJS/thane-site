@@ -1,0 +1,30 @@
+:host {
+  display: grid;
+  gap: 4px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover h2 {
+  text-decoration: underline;
+}
+h2 {
+  margin-top: 12px;
+}
+p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+small {
+  color: var(--quiet);
+}
+.few {
+  color: var(--bad);
+}
+basket-button > div > button {
+  width: 100%;
+}

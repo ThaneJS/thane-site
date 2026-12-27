@@ -1,0 +1,5 @@
+{
+  "title": "A packing list with add and remove",
+  "summary": "An array in a signal, a new array for each change, and a keyed list that shows it.",
+  "height": 260
+}

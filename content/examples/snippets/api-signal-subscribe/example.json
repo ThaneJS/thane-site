@@ -1,0 +1,5 @@
+{
+  "title": "A subscriber that hears each change",
+  "summary": "The first value is skipped, each later one is logged, and the subscription ends with the component.",
+  "height": 90
+}

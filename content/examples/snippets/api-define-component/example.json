@@ -1,0 +1,5 @@
+{
+  "title": "One component, two plants",
+  "summary": "A component with props, a signal of its own and scoped styles, called twice by the component around it.",
+  "height": 330
+}

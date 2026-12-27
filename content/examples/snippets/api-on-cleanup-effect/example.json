@@ -1,0 +1,6 @@
+{
+  "title": "One open line at a time",
+  "summary": "Another train closes the line to the one before, and opens its own. The log has both.",
+  "height": 110,
+  "files": ["train-position.component.ts", "feed.ts"]
+}

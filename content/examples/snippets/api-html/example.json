@@ -1,0 +1,5 @@
+{
+  "title": "A lamp and its switch",
+  "summary": "One template with a text, a class, an attribute and an event, each bound to the same signal.",
+  "height": 120
+}

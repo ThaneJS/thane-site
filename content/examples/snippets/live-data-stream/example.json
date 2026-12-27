@@ -1,0 +1,6 @@
+{
+  "title": "An answer that arrives piece by piece",
+  "summary": "The visitor asks, so it is an action. Each piece is added to a signal, and a new question stops the old one.",
+  "height": 140,
+  "files": ["advice.component.ts", "api.ts"]
+}

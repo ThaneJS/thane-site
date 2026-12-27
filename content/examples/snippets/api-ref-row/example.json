@@ -1,0 +1,6 @@
+{
+  "title": "A ref in the row of a list",
+  "summary": "A ref is one element, and a list has many. A component of the row has its own ref.",
+  "code": "THANE016",
+  "height": 160
+}

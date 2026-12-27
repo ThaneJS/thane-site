@@ -1,0 +1,7 @@
+{
+  "title": "Each page starts at its own heading",
+  "summary": "After a change of page the focus is on the new heading, so a screen reader says where the reader is.",
+  "frame": true,
+  "height": 220,
+  "files": ["page-heading.component.ts", "library.pages.ts", "routes.ts", "main.ts"]
+}

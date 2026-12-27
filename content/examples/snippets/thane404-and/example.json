@@ -1,0 +1,6 @@
+{
+  "title": "A template after &&",
+  "summary": "`when()` shows the warning or nothing, where `&&` would leave the text `false`.",
+  "code": "THANE404",
+  "height": 110
+}

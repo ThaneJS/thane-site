@@ -1,0 +1,6 @@
+{
+  "title": "A stylesheet in a file",
+  "summary": "The file is imported as text and given to `styles`, where it is scoped as a `css` template is.",
+  "height": 130,
+  "files": ["recipe-step.component.ts", "recipe-step.component.css"]
+}

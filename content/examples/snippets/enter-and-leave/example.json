@@ -1,0 +1,5 @@
+{
+  "title": "Notes that slide in and fade out",
+  "summary": "A new note animates because it is new. One that goes is marked first, and leaves when its animation ends.",
+  "height": 250
+}

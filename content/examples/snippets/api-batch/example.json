@@ -1,0 +1,5 @@
+{
+  "title": "Three filters cleared as one change",
+  "summary": "The button writes three signals, and the log gets one line for them.",
+  "height": 190
+}

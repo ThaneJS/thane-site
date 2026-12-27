@@ -1,0 +1,5 @@
+{
+  "title": "A child that writes the parent's signal",
+  "summary": "The stepper takes the signal itself, so it needs no function to call.",
+  "height": 160
+}

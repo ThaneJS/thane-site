@@ -1,0 +1,6 @@
+{
+  "title": "A signal prop that was not passed",
+  "summary": "The button for the teas gets no count, so `when()` shows the number if there is one.",
+  "code": "THANE018",
+  "height": 60
+}

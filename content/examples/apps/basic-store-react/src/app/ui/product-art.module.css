@@ -1,0 +1,24 @@
+.art {
+  border-radius: 10px;
+  background: var(--tile);
+}
+.art svg {
+  display: block;
+  width: 100%;
+}
+.shadow {
+  fill: rgb(0 0 0 / 10%);
+}
+.rim {
+  filter: brightness(0.72);
+}
+.handle,
+.stem {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.stem {
+  stroke: #5f7d4b;
+  stroke-width: 4;
+}

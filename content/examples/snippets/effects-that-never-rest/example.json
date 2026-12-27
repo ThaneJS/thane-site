@@ -1,0 +1,5 @@
+{
+  "title": "An effect that runs itself again",
+  "summary": "It reads the counter to add to it, so its own write starts the next run.",
+  "code": "THANE435"
+}

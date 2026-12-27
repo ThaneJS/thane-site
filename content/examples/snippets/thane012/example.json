@@ -1,0 +1,6 @@
+{
+  "title": "A signal called _subs",
+  "summary": "The compiled component has a `_subs` of its own, which the template would read.",
+  "code": "THANE012",
+  "height": 100
+}

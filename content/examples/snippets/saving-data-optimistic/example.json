@@ -1,0 +1,6 @@
+{
+  "title": "Show it now, and take it back when it fails",
+  "summary": "A tick shows at once. The server refuses the third episode, and its tick is taken away again.",
+  "height": 170,
+  "files": ["episodes.component.ts", "api.ts"]
+}

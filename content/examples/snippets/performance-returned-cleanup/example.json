@@ -1,0 +1,6 @@
+{
+  "title": "A timer that is never stopped",
+  "summary": "Nothing calls it, so each change of train would leave a timer behind.",
+  "code": "THANE428",
+  "height": 90
+}

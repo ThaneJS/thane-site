@@ -1,0 +1,7 @@
+{
+  "title": "Tabs without a line of state",
+  "summary": "One call in the entry, one CSS rule, and plain links.",
+  "frame": true,
+  "height": 180,
+  "files": ["main.ts", "festival.component.ts", "routes.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "A quilt pattern with undo and redo",
+  "summary": "Each click makes a new pattern, and the history keeps the ones before and after it.",
+  "height": 270,
+  "files": ["quilt.component.ts", "history.ts"]
+}

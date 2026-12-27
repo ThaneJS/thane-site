@@ -1,0 +1,5 @@
+{
+  "title": "An effect that copies a signal",
+  "summary": "Two signals for one value, which agree only after the effect. One linked signal does it.",
+  "code": "THANE417"
+}

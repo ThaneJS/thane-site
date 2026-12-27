@@ -1,0 +1,6 @@
+{
+  "title": "A ref of another element's type",
+  "summary": "The check compares the type of a ref with the tag it is in.",
+  "code": "TS2345",
+  "height": 150
+}

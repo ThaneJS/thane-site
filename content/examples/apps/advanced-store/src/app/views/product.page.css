@@ -1,0 +1,21 @@
+article {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 40px;
+  align-items: center;
+  margin-top: 16px;
+}
+.facts {
+  --price-size: 1.5rem;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 24px;
+}
+dt {
+  color: var(--quiet);
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Sign in, and out again",
+  "summary": "The session is loaded from the server, and signing in or out loads it again. The password is \"assam\".",
+  "files": ["session.store.ts", "account.component.ts", "auth.api.ts"],
+  "component": "Account",
+  "height": 200
+}

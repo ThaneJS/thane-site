@@ -1,0 +1,6 @@
+{
+  "title": "A write from outside the store",
+  "summary": "The store hands out a ReadonlySignal, so the build refuses the write.",
+  "code": "THANE419",
+  "files": ["checkout.component.ts", "basket.store.ts"]
+}

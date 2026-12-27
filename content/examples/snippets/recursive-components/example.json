@@ -1,0 +1,5 @@
+{
+  "title": "A thread of comments",
+  "summary": "A comment shows its replies with the component it is itself, and each one opens and closes on its own.",
+  "height": 350
+}

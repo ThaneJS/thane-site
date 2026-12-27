@@ -1,0 +1,5 @@
+{
+  "title": "A week of rain, drawn from an array",
+  "summary": "Each day is a bar of the SVG, and a new week moves every bar.",
+  "height": 180
+}

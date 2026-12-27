@@ -1,0 +1,6 @@
+{
+  "title": "A div closed with a slash",
+  "summary": "HTML reads `<div />` as an opening tag, and the rest ends up inside the bar.",
+  "code": "THANE009",
+  "height": 110
+}

@@ -1,0 +1,5 @@
+{
+  "title": "The train that is chosen, if one is",
+  "summary": "The first branch is given the train, typed without null, and follows it to the next choice.",
+  "height": 160
+}

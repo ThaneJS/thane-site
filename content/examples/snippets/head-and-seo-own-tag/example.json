@@ -1,0 +1,8 @@
+{
+  "title": "A field that Thane does not know",
+  "summary": "A tag of your own is declared once, in `customMeta`, and is typed from then on.",
+  "code": "TS2322",
+  "frame": true,
+  "height": 70,
+  "files": ["routes.ts", "shell.component.ts", "main.ts"]
+}

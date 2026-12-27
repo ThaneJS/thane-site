@@ -1,0 +1,5 @@
+{
+  "title": "A component written as a tag",
+  "summary": "In a template a component is a call. The build prints the call to write.",
+  "code": "THANE009"
+}

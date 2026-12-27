@@ -1,0 +1,5 @@
+{
+  "title": "An array changed in place",
+  "summary": "The array is longer afterwards, but it is the same array, so nothing is told.",
+  "code": "THANE434"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A link that no route answers",
+  "summary": "The link is compared with the route table when the app is checked.",
+  "code": "THANE437",
+  "frame": true,
+  "height": 110,
+  "files": ["shell.component.ts", "routes.ts", "main.ts"]
+}

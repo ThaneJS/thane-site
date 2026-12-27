@@ -1,0 +1,7 @@
+{
+  "title": "Two pages for signed-in customers",
+  "summary": "Open Orders: the guard sends you to sign in, and signing in brings you back to where you were going.",
+  "files": ["routes.ts", "sign-in.page.ts", "session.store.ts", "shell.component.ts", "shop.page.ts", "main.ts"],
+  "frame": true,
+  "height": 260
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Two fields bound to two signals",
+  "summary": "The badge shows what is typed as it is typed: the fields are given the signals themselves.",
+  "height": 180
+}

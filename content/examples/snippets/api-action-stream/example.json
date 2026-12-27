@@ -1,0 +1,6 @@
+{
+  "title": "An answer that arrives in pieces",
+  "summary": "The action writes the signal once for each piece, and is pending until the last one is in.",
+  "height": 130,
+  "files": ["museum-guide.component.ts", "api.ts"]
+}

@@ -1,0 +1,7 @@
+import { defineRoutes, searchNumber } from 'thane/router';
+import { NotFound, TripsPage } from './trips.page.js';
+
+export default defineRoutes({
+  '/': { component: TripsPage, meta: { title: 'Trips' }, search: { page: searchNumber(1) } },
+  'notFound': { component: NotFound },
+});

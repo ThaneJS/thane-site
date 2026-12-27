@@ -1,0 +1,8 @@
+{
+  "title": "A page on another page's route",
+  "summary": "The page reads the parts of `/walks/:id`, and the table puts it at `/guides/:id`.",
+  "code": "TS2322",
+  "frame": true,
+  "height": 150,
+  "files": ["routes.ts", "walk.page.ts", "main.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Books that are asked for once a minute",
+  "summary": "Go to another book and back: the second visit is answered from the cache.",
+  "height": 200,
+  "files": ["book-shelf.component.ts", "books.cache.ts", "api.ts"]
+}

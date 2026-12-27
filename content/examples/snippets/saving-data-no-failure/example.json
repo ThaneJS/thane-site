@@ -1,0 +1,7 @@
+{
+  "title": "An action that fails in silence",
+  "summary": "Without a read of `cancel.error()`, a refused save looks like one that worked.",
+  "code": "THANE421",
+  "height": 90,
+  "files": ["cancel-booking.component.ts", "api.ts"]
+}

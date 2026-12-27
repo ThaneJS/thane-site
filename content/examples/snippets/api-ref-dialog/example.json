@@ -1,0 +1,5 @@
+{
+  "title": "A dialog of the browser's own",
+  "summary": "The element opens and closes itself, and says with an event what was answered.",
+  "height": 120
+}

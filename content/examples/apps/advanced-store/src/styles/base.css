@@ -1,0 +1,130 @@
+:root {
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+/* What a page is in: a page's `:host` is this element, so its own `display` wins over this one */
+router-outlet {
+  display: block;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+}
+legend {
+  padding: 0;
+}
+h1,
+h2 {
+  font: 500 2.5rem/1.15 var(--serif);
+}
+h2 {
+  font-size: 1.2rem;
+}
+h1:focus {
+  outline: none;
+}
+a {
+  color: var(--accent-text);
+}
+button,
+.button {
+  display: inline-block;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover:enabled,
+.button:hover {
+  filter: brightness(1.2);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.quiet {
+  border-color: var(--edge);
+  background: transparent;
+  color: inherit;
+}
+button.quiet:hover:enabled {
+  background: var(--tile);
+  filter: none;
+}
+input,
+select,
+textarea {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+input:is([type='checkbox'], [type='radio']) {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--accent-text);
+}
+input[type='range'] {
+  padding: 0;
+  accent-color: var(--accent-text);
+}
+/* covers: Accessibility: a focus that can be seen */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One page fades into the next, and a piece moves from its card to its page (ProductArt names it) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

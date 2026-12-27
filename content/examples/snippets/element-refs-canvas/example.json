@@ -1,0 +1,5 @@
+{
+  "title": "Drawing on a canvas",
+  "summary": "An effect made in `onMount` draws the curve, and draws it again when the slider writes its signal.",
+  "height": 180
+}

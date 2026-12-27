@@ -1,0 +1,7 @@
+{
+  "title": "Routes without a shell",
+  "summary": "The table itself is mounted, and each page is the whole of the body.",
+  "frame": true,
+  "height": 190,
+  "files": ["main.ts", "routes.ts", "pages/guestbook.page.ts"]
+}

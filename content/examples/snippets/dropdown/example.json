@@ -1,0 +1,7 @@
+{
+  "title": "A menu of actions for each book",
+  "summary": "A button and a popover: the browser closes it, the component places it and moves the focus.",
+  "height": 230,
+  "files": ["action-menu.component.ts", "reading-list.component.ts"],
+  "component": "ReadingList"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Departures of the station that is chosen",
+  "summary": "A change of station starts a new load. The old list stays until the new one is in, and Narvik fails.",
+  "height": 140,
+  "files": ["departures.component.ts", "api.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "A canvas that follows a slider",
+  "summary": "The effect draws the tank again each time the level changes. The canvas is there from onMount on.",
+  "height": 220
+}

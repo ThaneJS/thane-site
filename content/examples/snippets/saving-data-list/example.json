@@ -1,0 +1,6 @@
+{
+  "title": "Add, then load the list again",
+  "summary": "The draft is emptied and the list reloaded once the save is through. Add the same task twice to see it refused.",
+  "height": 170,
+  "files": ["tasks.component.ts", "api.ts"]
+}

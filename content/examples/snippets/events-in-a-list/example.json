@@ -1,0 +1,5 @@
+{
+  "title": "Buttons in the rows of a list",
+  "summary": "Each button calls a function with its row's own parcel. The six buttons share one listener on the list.",
+  "height": 190
+}

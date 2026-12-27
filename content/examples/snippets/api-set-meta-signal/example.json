@@ -1,0 +1,7 @@
+{
+  "title": "A title that counts",
+  "summary": "An effect that reads a signal sets the title each time the signal changes, as an inbox does.",
+  "frame": true,
+  "height": 170,
+  "files": ["pages/inbox.page.ts", "main.ts"]
+}

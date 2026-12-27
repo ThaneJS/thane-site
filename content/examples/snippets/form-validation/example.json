@@ -1,0 +1,6 @@
+{
+  "title": "A booking form that says what is missing",
+  "summary": "A field complains when it is left, and all of them when the form is sent. The focus goes to the first one that is wrong.",
+  "height": 320,
+  "files": ["booking.component.ts", "field.component.ts", "api.ts"]
+}

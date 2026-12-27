@@ -1,0 +1,5 @@
+{
+  "title": "Follow one signal and read another",
+  "summary": "A new station is logged with the volume of that moment. A new volume alone logs nothing.",
+  "height": 190
+}
