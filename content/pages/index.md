@@ -54,9 +54,9 @@ This total is worked out once. In most frameworks the button would count, and th
 
 <section class="band"><div class="band-inner"><div class="band-words">
 
-## As fast as hand-written JavaScript {#speed}
+## The fastest framework in the public benchmark {#speed}
 
-Thane scores {js-framework-benchmark/score.thane} in the public js-framework-benchmark, and its vanilla JavaScript reference {js-framework-benchmark/score.vanilla-javascript}. One framework scores ahead of both.
+Thane 0.2.0 is first of the {js-framework-benchmark/rank.entries-without-note} entries without a note in js-framework-benchmark, in the run with Chrome 158 and in the two before. A note marks, for example, an app that changes the DOM by hand, which is a framework's work. The three entries ahead of Thane have one, and two of those are plain JavaScript.
 
 [The whole table, and how it is measured](/benchmarks/js-framework-benchmark)
 

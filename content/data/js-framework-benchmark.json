@@ -60,15 +60,18 @@
   "ahead": [
     {
       "entry": "vanillajs-lite-keyed",
-      "score": 1.02
+      "score": 1.02,
+      "notes": [772]
     },
     {
       "entry": "re-v0.2.0-keyed",
-      "score": 1.03
+      "score": 1.03,
+      "notes": [772, 1261, 801]
     },
     {
       "entry": "vanillajs-keyed",
-      "score": 1.03
+      "score": 1.03,
+      "notes": [772]
     }
   ],
   "history": [
@@ -78,7 +81,9 @@
       "entry": "thane-v0.2.0-keyed",
       "score": 1.03,
       "place": 4,
-      "entries": 213
+      "entries": 213,
+      "placeWithoutNote": 1,
+      "entriesWithoutNote": 127
     },
     {
       "run": "Chrome 156",
@@ -86,7 +91,9 @@
       "entry": "thane-v0.2.0-keyed",
       "score": 1.02,
       "place": 2,
-      "entries": 201
+      "entries": 201,
+      "placeWithoutNote": 1,
+      "entriesWithoutNote": 120
     },
     {
       "run": "Chrome 154",
@@ -94,7 +101,59 @@
       "entry": "thane-v0.2.0-keyed",
       "score": 1.02,
       "place": 2,
-      "entries": 196
+      "entries": 196,
+      "placeWithoutNote": 1,
+      "entriesWithoutNote": 117
+    },
+    {
+      "run": "Chrome 152",
+      "source": "https://krausest.github.io/js-framework-benchmark/2026/chrome152.html",
+      "entry": "thane-v0.1.1-keyed",
+      "score": 1.08,
+      "place": 16,
+      "entries": 188,
+      "placeWithoutNote": 4,
+      "entriesWithoutNote": 116
+    },
+    {
+      "run": "Chrome 150",
+      "source": "https://krausest.github.io/js-framework-benchmark/2026/chrome150.html",
+      "entry": "thane-v0.1.1-keyed",
+      "score": 1.08,
+      "place": 22,
+      "entries": 171,
+      "placeWithoutNote": 7,
+      "entriesWithoutNote": 102
+    },
+    {
+      "run": "Chrome 148",
+      "source": "https://krausest.github.io/js-framework-benchmark/2026/chrome148.html",
+      "entry": "thane-v0.1.1-keyed",
+      "score": 1.07,
+      "place": 19,
+      "entries": 163,
+      "placeWithoutNote": 5,
+      "entriesWithoutNote": 98
+    },
+    {
+      "run": "Chrome 146",
+      "source": "https://krausest.github.io/js-framework-benchmark/2026/chrome146.html",
+      "entry": "thane-v0.1.1-keyed",
+      "score": 1.08,
+      "place": 18,
+      "entries": 163,
+      "placeWithoutNote": 4,
+      "entriesWithoutNote": 98
+    },
+    {
+      "run": "Chrome 145",
+      "source": "https://krausest.github.io/js-framework-benchmark/2026/chrome145.html",
+      "entry": "thane-v0.0.6-keyed",
+      "score": 1.18,
+      "place": 38,
+      "entries": 156,
+      "placeWithoutNote": 18,
+      "entriesWithoutNote": 91
     }
   ],
   "records": [
@@ -962,6 +1021,20 @@
       "measure": "rank",
       "subject": "Keyed entries",
       "value": 213,
+      "unit": "entries"
+    },
+    {
+      "id": "rank.thane-without-note",
+      "measure": "rank",
+      "subject": "Thane, of the entries without a note",
+      "value": 1,
+      "unit": "place"
+    },
+    {
+      "id": "rank.entries-without-note",
+      "measure": "rank",
+      "subject": "Keyed entries without a note",
+      "value": 127,
       "unit": "entries"
     }
   ]

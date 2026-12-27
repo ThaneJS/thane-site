@@ -1,6 +1,6 @@
 ---
 title: Thane in js-framework-benchmark
-description: "Nine operations on a table of rows, in 213 implementations. Thane's results in the official Chrome 158 run, with sizes and first paint."
+description: "Nine operations on a table of rows, in 213 implementations. Thane is first of those without a note in the official Chrome 158 run."
 layout: article
 kind: benchmark
 order: 10
@@ -14,7 +14,9 @@ Thane 0.2.0 scores {js-framework-benchmark/score.thane}, where 1.00 is the faste
 
 ::chart speed
 
-Thane is 4th of 213 keyed entries in this run. Ahead of it are two hand-written JavaScript references and one other framework. In the two runs before, it was 2nd. The places move from run to run, because the first entries are a few hundredths apart.
+**Thane is the fastest framework here without a note.** It is first of the {js-framework-benchmark/rank.entries-without-note} such entries. It was first in the two runs before too, the others that have Thane 0.2.0.
+
+An entry has [a note](#notes) when, for example, its app does by hand what a framework is for. The three entries that are ahead of Thane have one: two are plain JavaScript, and the third is `re`. With them, Thane is 4th of {js-framework-benchmark/rank.entries} in this run, and it was 2nd in the two before. Those places move from run to run, because the first entries are a few hundredths apart.
 
 ## Each operation {#operations}
 
@@ -47,7 +49,20 @@ This does run, and it runs Thane alone. A fair comparison needs a quiet machine 
 - **The run** is the official one of Chrome 158, read on 26 December 2026. Each operation has 25 samples after some that warm up, and each figure is their median. Some operations run with the processor slowed down, so that they last long enough to measure.
 - **The score** is worked out as the results page does it. For each operation, an entry's time is divided by the fastest keyed entry's. The nine quotients are averaged as a weighted geometric mean, with [the benchmark's own weights](https://github.com/krausest/js-framework-benchmark/blob/master/webdriver-ts-results/src/Common.ts).
 - **The entries** are the keyed ones, in which a row stays with its data. For React it is the one with hooks, and for Angular the one with signals and without Zone.js.
+- **The places** are counted among all keyed entries, and among those without a note, which the results page can show by themselves.
 - **The sizes** are compressed with Brotli, as the benchmark reports them.
+
+## What a note is {#notes}
+
+The benchmark puts notes on entries, about how they are written. These are the ones on the entries ahead of Thane:
+
+| Note | What the app does |
+| --- | --- |
+| [#772](https://github.com/krausest/js-framework-benchmark/issues/772) | It changes the DOM itself, with code written for these operations |
+| [#801](https://github.com/krausest/js-framework-benchmark/issues/801) | It handles the clicks of all rows itself, in one listener |
+| [#1261](https://github.com/krausest/js-framework-benchmark/issues/1261) | It keeps DOM nodes itself, to use them again |
+
+Such an entry shows how fast a page can be, and that is why the plain JavaScript is there. It does not show how fast a framework is when you write an app the usual way. The entry of Thane has no note, and neither do those of React, Vue, Svelte, Solid and Angular.
 
 ## Run it yourself {#reproduce}
 
@@ -75,6 +90,8 @@ Run nothing else meanwhile, and compare only figures from the same machine and s
 ## Earlier runs {#history}
 
 ::history js-framework-benchmark
+
+The runs up to Chrome 152 have Thane 0.1 and earlier.
 
 ## Raw data {#raw-data}
 

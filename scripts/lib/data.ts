@@ -30,7 +30,16 @@ export interface Dataset {
   method: string;
   records: DataRecord[];
   operations?: { id: string; label: string; description: string }[];
-  history?: { run: string; source: string; score: number; place: number; entries: number }[];
+  history?: {
+    run: string;
+    source: string;
+    score: number;
+    place: number;
+    entries: number;
+    /** Among the entries that the benchmark has no note on */
+    placeWithoutNote: number;
+    entriesWithoutNote: number;
+  }[];
   rounds?: {
     round: number;
     change: string;

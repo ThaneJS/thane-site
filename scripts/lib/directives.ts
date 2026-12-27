@@ -235,11 +235,16 @@ export const runDirective = async (
       if (!dataset?.history) throw new Error(`${where}: content/data/${argument}.json has no history`);
       const rows = dataset.history.map((one) => ({
         run: one.run,
-        cells: [`<a href="${one.source}">${one.run}</a>`, one.score.toFixed(2), `${one.place} of ${one.entries}`],
+        cells: [
+          `<a href="${one.source}">${one.run}</a>`,
+          one.score.toFixed(2),
+          `${one.placeWithoutNote} of ${one.entriesWithoutNote}`,
+          `${one.place} of ${one.entries}`,
+        ],
       }));
       return {
-        html: `<div class="table-scroll" tabindex="0" role="region" aria-label="Earlier runs"><table><thead><tr><th>Run</th><th class="number">Thane's score</th><th class="number">Place</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${row.cells[0]}</td><td class="number">${row.cells[1]}</td><td class="number">${row.cells[2]}</td></tr>`).join('')}</tbody></table></div>`,
-        markdown: `| Run | Thane's score | Place |\n| --- | --- | --- |\n${dataset.history.map((one) => `| [${one.run}](${one.source}) | ${one.score.toFixed(2)} | ${one.place} of ${one.entries} |`).join('\n')}`,
+        html: `<div class="table-scroll" tabindex="0" role="region" aria-label="Earlier runs"><table><thead><tr><th>Run</th><th class="number">Thane's score</th><th class="number">Place without a note</th><th class="number">Place of all</th></tr></thead><tbody>${rows.map((row) => `<tr><td>${row.cells[0]}</td><td class="number">${row.cells[1]}</td><td class="number">${row.cells[2]}</td><td class="number">${row.cells[3]}</td></tr>`).join('')}</tbody></table></div>`,
+        markdown: `| Run | Thane's score | Place without a note | Place of all |\n| --- | --- | --- | --- |\n${dataset.history.map((one) => `| [${one.run}](${one.source}) | ${one.score.toFixed(2)} | ${one.placeWithoutNote} of ${one.entriesWithoutNote} | ${one.place} of ${one.entries} |`).join('\n')}`,
       };
     }
     case 'image': {

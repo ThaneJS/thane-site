@@ -6,6 +6,8 @@
  * The results page of a run is a script that holds every sample. This takes the median of each, as the page does, and
  * works out the page's own overall score: for each of the nine operations how many times slower an entry is than the
  * fastest keyed entry, and the weighted geometric mean of those, with the benchmark's weights.
+ *
+ * The benchmark puts a note on an entry whose app does by hand what a framework is for, such as changing the DOM (#772). Thane's place is worked out among all entries, and among those without a note.
  */
 import { SITE, write } from '../lib/paths.js';
 
@@ -33,6 +35,8 @@ interface Entry {
   name: string;
   dir: string;
   keyed: boolean;
+  /** The notes that the benchmark has on it, by the number of their issue */
+  issues?: number[];
 }
 interface Samples {
   f: number;
@@ -41,7 +45,7 @@ interface Samples {
 
 const readRun = async (run: string) => {
   const page = await (await fetch(`${SITE_OF_RESULTS}/${run}.html`)).text();
-  const script = /src="\.\/(results-[^"]+\.js)"/.exec(page)?.[1];
+  const script = /src="\.\/((?:results|index)-[^"]+\.js)"/.exec(page)?.[1];
   // A page of an earlier year holds its script itself
   const text = script ? await (await fetch(`${SITE_OF_RESULTS}/${run.split('/')[0]}/${script}`)).text() : page;
 
@@ -85,8 +89,9 @@ const readRun = async (run: string) => {
   };
 
   const samples = literal<Samples[]>(/=\[\{f:0,b:\[/);
-  const entries = literal<Entry[]>(/=\[\{name:`[^`]+`,dir:/);
-  const operations = literal<{ id: string; label: string; description: string; type: number }[]>(/=\[\{id:`01_run1k`/);
+  const entries = literal<Entry[]>(/=\[\{name:[`"][^`"]+[`"],dir:/);
+  const operations =
+    literal<{ id: string; label: string; description: string; type: number }[]>(/=\[\{id:[`"]01_run1k[`"]/);
   const browser = /Chrome \d+(?:\.\d+)+/.exec(text)?.[0] ?? run;
 
   const median = (values: number[]): number => {
@@ -128,11 +133,13 @@ const readRun = async (run: string) => {
     .map(([name, values]) => ({ name, score: score(values) }))
     .filter((one) => !Number.isNaN(one.score))
     .sort((a, b) => a.score - b.score);
-  return { browser, entries, medians, cpu, sampleSize, score, ranking };
+  const notes = new Map(entries.map(({ name, issues }) => [name, issues ?? []]));
+  const plain = ranking.filter(({ name }) => notes.get(name)!.length === 0);
+  return { browser, entries, medians, cpu, sampleSize, score, ranking, notes, plain };
 };
 
 const run = process.argv[2] ?? '2026/chrome158';
-const { browser, entries, medians, cpu, sampleSize, score, ranking } = await readRun(run);
+const { browser, entries, medians, cpu, sampleSize, score, ranking, notes, plain } = await readRun(run);
 
 const round = (value: number, digits: number): number => Number(value.toFixed(digits));
 const records: object[] = [];
@@ -174,14 +181,29 @@ for (const [folder, name] of NAMED) {
     });
   }
 }
-const place = ranking.findIndex(({ name }) => name.startsWith('thane-')) + 1;
+const placeIn = (list: { name: string }[]): number => list.findIndex(({ name }) => name.startsWith('thane-')) + 1;
+const place = placeIn(ranking);
 records.push({ id: 'rank.thane', measure: 'rank', subject: 'Thane', value: place, unit: 'place' });
 records.push({ id: 'rank.entries', measure: 'rank', subject: 'Keyed entries', value: ranking.length, unit: 'entries' });
+records.push({
+  id: 'rank.thane-without-note',
+  measure: 'rank',
+  subject: 'Thane, of the entries without a note',
+  value: placeIn(plain),
+  unit: 'place',
+});
+records.push({
+  id: 'rank.entries-without-note',
+  measure: 'rank',
+  subject: 'Keyed entries without a note',
+  value: plain.length,
+  unit: 'entries',
+});
 
 /** The earlier runs of the year that have Thane, the good and the less good */
 const history: object[] = [];
 const [year, version] = run.split('/chrome');
-for (let earlier = Number(version); earlier > Number(version) - 12; earlier--) {
+for (let earlier = Number(version); earlier > Number(version) - 14; earlier--) {
   const address = `${SITE_OF_RESULTS}/${year}/chrome${earlier}.html`;
   if ((await fetch(address, { method: 'HEAD' })).status !== 200) continue;
   const past = await readRun(`${year}/chrome${earlier}`).catch((error: unknown) => {
@@ -189,7 +211,7 @@ for (let earlier = Number(version); earlier > Number(version) - 12; earlier--) {
     return undefined;
   });
   if (!past) continue;
-  const at = past.ranking.findIndex(({ name }) => name.startsWith('thane-'));
+  const at = placeIn(past.ranking) - 1;
   if (at === -1) continue;
   history.push({
     run: `Chrome ${earlier}`,
@@ -198,6 +220,8 @@ for (let earlier = Number(version); earlier > Number(version) - 12; earlier--) {
     score: round(past.ranking[at]!.score, 2),
     place: at + 1,
     entries: past.ranking.length,
+    placeWithoutNote: placeIn(past.plain),
+    entriesWithoutNote: past.plain.length,
   });
 }
 
@@ -215,12 +239,18 @@ const dataset = {
   sampleSize,
   method: '/benchmarks/js-framework-benchmark#method',
   operations: cpu.map(({ id, label, description }) => ({ id, label, description })),
-  ahead: ranking.slice(0, place - 1).map(({ name, score: value }) => ({ entry: name, score: round(value, 2) })),
+  ahead: ranking.slice(0, place - 1).map(({ name, score: value }) => ({
+    entry: name,
+    score: round(value, 2),
+    notes: notes.get(name),
+  })),
   history,
   records,
 };
 write(`${SITE}/content/data/js-framework-benchmark.json`, `${JSON.stringify(dataset, null, 2)}\n`);
-console.log(`${browser}: ${ranking.length} keyed entries, Thane is number ${place}`);
+console.log(
+  `${browser}: Thane is number ${place} of ${ranking.length} keyed entries, and ${placeIn(plain)} of the ${plain.length} without a note`,
+);
 console.table(
   records.filter((one) => /^(score|size|first-paint)\./.test((one as { id: string }).id)).map((one) => ({ ...one })),
 );

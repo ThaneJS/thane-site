@@ -182,8 +182,10 @@ it. Show the problem before the feature that solves it.
 
 ## What the site never says
 
-- That Thane is the fastest framework, or the cheapest for coding agents: the data does not say so. Against its own
+- That Thane is the fastest framework, without where. It is first of the entries without a note in
+  js-framework-benchmark, and a page that says so names the benchmark, the run and what a note is. Against its own
   earlier release it is level in speed.
+- That it is the cheapest for coding agents: the data does not say so.
 - A figure without a record, a quote or a user that was made up, or a feature that is planned as if it were there.
 - The name of an AI product or of its maker. A model is "a large model", and an assistant "a coding agent".
 - That Thane had a security problem, or how to misuse an old version of it.
