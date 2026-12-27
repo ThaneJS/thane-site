@@ -23,7 +23,6 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 | `src/playground/` | What runs beside the app in the playground: the compiler in a web worker, the editor, and the frame of the preview |
 | `src/styles/`, `src/static/` | The site's CSS, and the files that are copied as they are: the logo, the icons, the pictures |
 | `scripts/` | The build, the checks and the development server. [scripts/README.md](scripts/README.md) explains each |
-| `functions/` | The part that runs on the host: Markdown for whoever asks for it |
 | `tests/` | `unit`, `built` (over `dist/`), `e2e` (three browsers), `looks` (pictures) and `apps` (the stores) |
 | `project/` | How to write a page, the decisions, the dependencies and what is open |
 
@@ -37,7 +36,7 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 | `bun run check [path]` | Compiles the examples, and checks links, prose, figures and structure |
 | `bun run typecheck` | Checks the types of the app, the scripts, the tests and the playground |
 | `bun run test` | The unit tests |
-| `bun run build` | Builds the site into `dist/`. Needs `SITE_URL`. With `--draft` it does without |
+| `bun run build` | Builds the site into `dist/` |
 | `bun run gates` | Checks what was built: head tags, images, links, sizes, text without scripts |
 | `bun run test:built` | Tests over `dist/`: what the search finds, and that every example builds in the playground |
 | `bun run test:e2e` | The browser tests, against `dist/`. `--project=chrome` runs one browser |
@@ -62,21 +61,28 @@ bun run check          # names every page and example that the new version no lo
 
 ## Deploying
 
-The site is a folder of files. It is set up for Cloudflare Pages: the build command is `bun run build`, the folder is
-`dist`, and `functions/` is picked up from the root. Two variables:
+The site is a folder of files: nothing runs on the host. It goes to [Cloudflare Pages](https://developers.cloudflare.com/pages/),
+at `https://thanejs.dev`, which `site.config.ts` names. The free plan has room for it: 20,000 files where the site has
+under 5,000, and no charge or limit for requests to files.
 
-| Variable | What it is |
-| --- | --- |
-| `SITE_URL` | The address of the site, such as `https://example.com`. Canonical links, preview images and feeds need it |
-| `PREVIEW_ORIGIN` | Optional. A second origin for the playground's previews. Without one they run in a frame with an origin of its own |
+Nothing is deployed by a push. To deploy, open **Actions**, **CI** and **Run workflow** on GitHub, on `master`. All
+checks run, and the files that passed them go to Cloudflare. The build runs on GitHub, as it needs a browser.
 
-Cloudflare Pages does not apply `_headers` and `_redirects` to what a function answers. The function therefore applies
-them itself, from `dist/_host.json`, which the build writes from the same rules. `bun run serve` runs that function too.
+Once, before the first time:
 
-Another host works if it can set headers from `dist/_headers` and redirects from `dist/_redirects`. Without the function,
-`.md` addresses still work, and only the `Accept: text/markdown` header is not answered.
+1. Make a Cloudflare account, and add `thanejs.dev` to it as a site on the free plan. Cloudflare shows two nameservers.
+   Enter them where the domain was bought. A domain without a part before it needs that.
+2. Make the project: `bunx wrangler login`, then
+   `bunx wrangler pages project create thanejs --production-branch=master`.
+3. In Cloudflare, make an API token with the permission **Account, Cloudflare Pages, Edit**. In this repository's settings
+   on GitHub, under **Secrets and variables**, **Actions**, add it as `CLOUDFLARE_API_TOKEN`, and the account's id as
+   `CLOUDFLARE_ACCOUNT_ID`.
+4. Deploy. The site is at an address that ends in `.pages.dev` then.
+5. In the project on Cloudflare, under **Custom domains**, add `thanejs.dev`.
+
+Another host works if it applies `dist/_headers` and `dist/_redirects`. `PREVIEW_ORIGIN` at build time is optional: a
+second origin for the playground's previews. Without one they run in a frame with an origin of its own.
 
 ## Licence
 
-The code is [MIT](LICENSE). The fonts have the SIL Open Font License. What covers the text of the docs is
-[still open](project/OPEN-QUESTIONS.md).
+Everything here is [MIT](LICENSE), the text as well as the code. The fonts have the SIL Open Font License.

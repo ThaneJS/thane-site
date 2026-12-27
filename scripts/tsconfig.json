@@ -1,10 +1,10 @@
 {
-  // What runs in Bun, in the tests, in the playground's worker and frame, and on the host: the app has its own, at the root
+  // What runs in Bun, in the tests, in the playground's worker and frame: the app has its own, at the root
   "extends": "thane/tsconfig.json",
   "compilerOptions": {
     "types": ["bun"],
     "lib": ["ESNext", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
     "paths": { "thane-compiler/*": ["../node_modules/thane/dist/compiler/*"] }
   },
-  "include": ["../site.config.ts", "**/*.ts", "../tests/**/*.ts", "../src/playground/**/*.ts", "../functions/**/*.ts"]
+  "include": ["../site.config.ts", "**/*.ts", "../tests/**/*.ts", "../src/playground/**/*.ts"]
 }

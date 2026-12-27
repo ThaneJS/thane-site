@@ -7,11 +7,8 @@ export const site = {
   /** What titles and descriptions call it: a bare "Thane" is also a city in India */
   fullName: 'Thane, the TypeScript UI framework',
   tagline: 'If it builds, it updates.',
-  /**
-   * The address the site is served from, without a slash at its end. It is in every canonical link, preview image and
-   * feed. `.example` is reserved and leads nowhere: set SITE_URL before a build that is deployed.
-   */
-  url: (process.env['SITE_URL'] ?? 'https://thane.example').replace(/\/+$/, ''),
+  /** Where the site is, without a slash at its end. It is in every canonical link, preview image and feed */
+  url: 'https://thanejs.dev',
   /**
    * The origin that playground previews are served from. Empty: the site's own, in a frame without `allow-same-origin`,
    * which the browser gives an origin of its own.

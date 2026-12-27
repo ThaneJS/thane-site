@@ -63,8 +63,17 @@ text of an error message that is pasted in. Nothing that is typed leaves the pag
 
 ## The headline is about the guarantee
 
-"If it builds, it updates" comes first, as the spec says. Against 0.2.0 the text says that speed is level. The site never
-calls Thane the fastest framework, because the public results do not.
+"If it builds, it updates" comes first, as the spec says. Against 0.2.0 the text says that speed is level.
+
+The site calls Thane the fastest framework in the public benchmark, and says of which list: the entries without a note,
+where 0.2.0 is first in each of its three official runs. The entries ahead of it in the whole list have a note for
+doing by hand what a framework is for. The benchmark's page has both places.
+
+## Nothing runs on the host
+
+The site is files. The spec also asks for a page's Markdown at the page's own address, for a client that sends
+`Accept: text/markdown`. Only a function on the host can do that, for every page that is asked for, so it was left out:
+an agent gets what a reader gets. The Markdown of a page is a file of its own, at the page's address with `.md`.
 
 ## What was left out
 

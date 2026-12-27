@@ -132,8 +132,8 @@ test('an address that nothing has says what is near', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('a page as Markdown, at the address of the page', async ({ request }) => {
-  const markdown = await request.get('/docs/guide/signals', { headers: { accept: 'text/markdown' } });
+test('a page as Markdown, and the rules of the host', async ({ request }) => {
+  const markdown = await request.get('/docs/guide/signals.md');
   expect(markdown.headers()['content-type']).toContain('text/markdown');
   expect(await markdown.text()).toContain('# ');
   const page = await request.get('/docs/guide/signals');
@@ -144,7 +144,6 @@ test('a page as Markdown, at the address of the page', async ({ request }) => {
   const text = await guide.text();
   expect(text).toBe(await (await request.get('/llms-small.txt')).text());
   expect(text).not.toBe(await (await request.get('/agents.md')).text());
-  // The policy is there on what the function answers, and on what the host serves by itself
   for (const path of ['/', '/docs/guide/signals', '/preview', '/nothing-here', '/example.css'])
     expect((await request.get(path)).headers()['content-security-policy'], path).toBeTruthy();
   const moved = await request.get('/tutorial', { maxRedirects: 0 });

@@ -98,7 +98,7 @@ export const writeTexts = (loaded: Site, built: BuiltPage[]): void => {
 - [Guides, recipes and reference in one file](${site.url}/llms-medium.txt): for a task that needs more than the guide.
 - [Every page of the docs in one file](${site.url}/llms-full.txt): large.
 - [All exports as JSON](${site.url}/api.json), [all error codes](${site.url}/errors.json), [all examples with their files](${site.url}/examples.json).
-- Every page of the site is Markdown at its address with \`.md\`, or with the header \`Accept: text/markdown\`.
+- Every page of the site is Markdown at its address with \`.md\`.
 
 ${listed.map(({ title, lines }) => `## ${title}\n\n${lines.join('\n')}`).join('\n\n')}
 `,

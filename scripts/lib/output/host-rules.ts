@@ -1,6 +1,5 @@
 /**
- * `_headers` and `_redirects` as data. The host applies the two files to what it serves by itself, and not to what a
- * function answers, so the build writes them once more as `_host.json`, which `functions/_middleware.ts` goes by.
+ * `_headers` and `_redirects` as data. The host applies the two files itself, and `scripts/serve.ts` does it with this.
  */
 export interface HeaderRule {
   /** The addresses it is for, with `*` for any text */
@@ -40,7 +39,7 @@ export const readHostRules = (headers: string, redirects: string): HostRules => 
 };
 
 /** Whether an address is one of a pattern, where `*` stands for any text */
-export const isUnder = (pathname: string, pattern: string): boolean =>
+const isUnder = (pathname: string, pattern: string): boolean =>
   new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*')}$`).test(pathname);
 
 /** Puts the headers of an address into an answer. One that is there already is written again, and not doubled */

@@ -63,7 +63,7 @@ An agent that supports skills can use the one in the package instead. [Set up an
 | [`/AGENTS.md`](/AGENTS.md) | The guide, as in the package |
 | [`/llms-medium.txt`](/llms-medium.txt) | Guides, recipes and reference in one file |
 | [`/llms-full.txt`](/llms-full.txt) | Every page of the docs |
-| `<any page>.md` | That page as Markdown. The header `Accept: text/markdown` gives the same |
+| `<any page>.md` | That page as Markdown. |
 | [`/api.json`](/api.json) | Every export, with its signature |
 | [`/errors.json`](/errors.json) | Every build error, with its cause and fix |
 | [`/examples.json`](/examples.json) | Every example, with its files |

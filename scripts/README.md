@@ -17,7 +17,7 @@ Every example on them has to compile with the real compiler. That is what these 
 | `check.ts` | `bun run check` | Checks what was **written**, without a build. Does every example compile, or fail with the error its page promises? Does every link lead somewhere? Is every figure in `content/data/`? Does every export of Thane have a page? |
 | `build.ts` | `bun run build` | Makes `dist/`, in the steps below |
 | `gates.ts` | `bun run gates` | Checks what was **built**, the last thing before a deploy. See below |
-| `serve.ts` | `bun run serve` | Serves `dist/` on your machine as the host will, with its headers, redirects and function. The browser tests run against it |
+| `serve.ts` | `bun run serve` | Serves `dist/` on your machine as the host will, with its headers and redirects. The browser tests run against it |
 | `external-links.ts` | `bun run links` | Follows the links to other sites. It runs weekly on GitHub, as other sites change on their own |
 
 ### `check` and `gates`
@@ -60,8 +60,8 @@ It is a gate in the plain sense: nothing goes out while it is closed. GitHub run
 5. **Build the app and open every page.** `thane-build.ts` runs `thane build`. `open-pages.ts` opens each page in a
    browser and saves what it shows, so the text is in the HTML without a script. `heads.ts` writes its title, description
    and structured data, `social-images.ts` takes its preview picture, and `scripts.ts` finds which scripts it needs.
-6. **Write the rules for the host.** `host-files.ts` writes which headers, redirects and security rules it has to apply.
-   `host-rules.ts` and `negotiate.ts` are the parts of this that `functions/_middleware.ts` uses as well.
+6. **Write the rules for the host.** `host-files.ts` writes `_headers` and `_redirects`, which the host applies:
+   the security policy, how long a browser keeps a file, and old addresses. `host-rules.ts` reads the two for `serve.ts`.
 
 The rest of `lib/` is small help for these: `paths.ts` (folders, the cache, the installed Thane), `compiled.ts` (the
 compiled output that some pages show), `diff.ts`, `icons.ts`, and `repo-docs.ts` (text from Thane's own docs).
@@ -82,5 +82,5 @@ and the next ones make only what changed.
 
 ## `tsconfig.json`
 
-The scripts run in Bun and the app runs in a browser, so each has its own list of types. This one also covers `tests/`,
-`functions/` and `src/playground/`.
+The scripts run in Bun and the app runs in a browser, so each has its own list of types. This one also covers `tests/` and
+`src/playground/`.

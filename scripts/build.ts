@@ -9,14 +9,12 @@
  */
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { site as config } from '../site.config.js';
 import { moduleAddress } from './lib/directives.js';
 import { DIST, write } from './lib/paths.js';
 import { buildPages, changedDays, writePublic } from './lib/output/public.js';
 import { pageHead } from './lib/output/heads.js';
 import { openPages } from './lib/output/open-pages.js';
-import { headersFile, redirectsFile, routesFile } from './lib/output/host-files.js';
-import { readHostRules } from './lib/output/host-rules.js';
+import { headersFile, redirectsFile } from './lib/output/host-files.js';
 import { readScripts } from './lib/output/scripts.js';
 import { cardsOf, makeImages } from './lib/output/social-images.js';
 import { buildApp, plainPage } from './lib/output/thane-build.js';
@@ -166,15 +164,7 @@ for (const { data } of written)
       break;
     }
   }
-const [headers, redirects] = [headersFile(DIST), redirectsFile(loaded.pages.values())];
-write(`${DIST}/_headers`, headers);
-write(`${DIST}/_redirects`, redirects);
-write(`${DIST}/_host.json`, JSON.stringify(readHostRules(headers, redirects)));
-write(`${DIST}/_routes.json`, routesFile());
+write(`${DIST}/_headers`, headersFile(DIST));
+write(`${DIST}/_redirects`, redirectsFile(loaded.pages.values()));
 say('Finished pages');
 stopAtProblems();
-if (config.url.endsWith('.example')) {
-  console.log(
-    `\nThe canonical address is ${config.url}, which leads nowhere: set SITE_URL for a build that is deployed.`,
-  );
-}

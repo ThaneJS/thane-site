@@ -40,14 +40,9 @@ The last two are large. See whether they fit your model before you put them into
 
 ## One page as Markdown {#one-page}
 
-Add `.md` to the address of a page: `/docs/guide/signals` is `/docs/guide/signals.md`. The start page is `/index.md`. A client that prefers Markdown can ask for it at the normal address, with a header:
+Add `.md` to the address of a page: `/docs/guide/signals` is `/docs/guide/signals.md`. The start page is `/index.md`.
 
-```http
-GET /docs/guide/signals
-Accept: text/markdown
-```
-
-What comes back starts with a few lines about the page: title, description, address, and the version of Thane it was checked against, with the date. A running example is there as the full code of its files. An error example has the code that fails, what the build prints, and the corrected code. Links lead to the Markdown of other pages.
+The file starts with a few lines about the page: title, description, address, and the version of Thane it was checked against, with the date. A running example is there as the full code of its files. An error example has the code that fails, what the build prints, and the corrected code. Links lead to the Markdown of other pages.
 
 In the HTML of a page, a `<link rel="alternate" type="text/markdown">` in the head names the same file. The buttons under a page's title copy it or open it.
 

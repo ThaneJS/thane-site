@@ -122,30 +122,3 @@ export const redirectsFile = (pages: Iterable<Page>): string => {
   lines.push('/AGENTS.md /agents-guide.md 200');
   return `${lines.join('\n')}\n`;
 };
-
-/** Which requests ask `functions/_middleware.ts`: those for a page, and not the files a page loads */
-export const routesFile = (): string =>
-  `${JSON.stringify(
-    {
-      version: 1,
-      include: ['/*'],
-      exclude: [
-        '_content',
-        '_lessons',
-        '_search',
-        '_x',
-        'apps',
-        'data',
-        'fonts',
-        'icons',
-        'images',
-        'og',
-        'playground',
-        'x',
-      ]
-        .map((folder) => `/${folder}/*`)
-        .concat(['/brand/*', '/*.js', '/*.css', '/*.json', '/*.xml', '/*.txt', '/*.md', '/*.svg', '/*.ico']),
-    },
-    null,
-    2,
-  )}\n`;
