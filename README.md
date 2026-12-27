@@ -72,13 +72,11 @@ Once, before the first time:
 
 1. Make a Cloudflare account, and add `thanejs.dev` to it as a site on the free plan. Cloudflare shows two nameservers.
    Enter them where the domain was bought. A domain without a part before it needs that.
-2. Make the project: `bunx wrangler login`, then
-   `bunx wrangler pages project create thanejs --production-branch=master`.
-3. In Cloudflare, make an API token with the permission **Account, Cloudflare Pages, Edit**. In this repository's settings
+2. In Cloudflare, make an API token with the permission **Account, Cloudflare Pages, Edit**. In this repository's settings
    on GitHub, under **Secrets and variables**, **Actions**, add it as `CLOUDFLARE_API_TOKEN`, and the account's id as
    `CLOUDFLARE_ACCOUNT_ID`.
-4. Deploy. The site is at an address that ends in `.pages.dev` then.
-5. In the project on Cloudflare, under **Custom domains**, add `thanejs.dev`.
+3. Deploy. The first time makes the project `thanejs`, and the site is at an address that ends in `.pages.dev`.
+4. In the project on Cloudflare, under **Custom domains**, add `thanejs.dev`.
 
 Another host works if it applies `dist/_headers` and `dist/_redirects`. `PREVIEW_ORIGIN` at build time is optional: a
 second origin for the playground's previews. Without one they run in a frame with an origin of its own.
