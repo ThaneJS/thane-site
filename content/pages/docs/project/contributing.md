@@ -67,4 +67,4 @@ These pages have a [repository of their own](https://github.com/ThaneJS/thane-si
 
 ## Licence and conduct {#licence}
 
-Thane is under the MIT licence, and so is what you contribute. The project follows a [code of conduct](https://github.com/thanejs/thane/blob/master/CODE_OF_CONDUCT.md).
+Thane is under the MIT licence, and so are the text and the code of this site, and what you contribute. The project follows a [code of conduct](https://github.com/thanejs/thane/blob/master/CODE_OF_CONDUCT.md).

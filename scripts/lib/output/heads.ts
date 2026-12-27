@@ -105,7 +105,7 @@ const structured = ({ page, data, rendered }: BuiltPage, image: SocialImage | un
         'dateModified': dataset.date,
         'isBasedOn': dataset.source,
         'creator': { '@type': 'Person', 'name': site.author },
-        'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
+        'license': `${site.source}/blob/${site.branch}/LICENSE`,
         'distribution': [
           {
             '@type': 'DataDownload',
