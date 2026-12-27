@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "defining-a-component",
+    "group": "Components",
+    "name": "Defining a component",
+    "status": "built-in",
+    "page": "/docs/guide/components",
+    "api": ["defineComponent", "html", "css"]
+  },
+  {
+    "id": "inputs-and-their-types",
+    "group": "Components",
+    "name": "Inputs and their types",
+    "status": "built-in",
+    "page": "/docs/guide/props",
+    "api": ["defineComponent"]
+  },
+  {
+    "id": "default-values",
+    "group": "Components",
+    "name": "Default values",
+    "status": "pattern",
+    "page": "/docs/recipes/default-prop-values",
+    "api": []
+  },
+  {
+    "id": "passing-content-into-a-component",
+    "group": "Components",
+    "name": "Passing content into a component",
+    "status": "built-in",
+    "page": "/docs/recipes/pass-content-into-a-component",
+    "api": ["Fragment"]
+  },
+  {
+    "id": "events-from-child-to-parent",
+    "group": "Components",
+    "name": "Events from child to parent",
+    "status": "pattern",
+    "page": "/docs/recipes/events-from-child-to-parent",
+    "api": []
+  },
+  {
+    "id": "lifecycle-and-clean-up",
+    "group": "Components",
+    "name": "Lifecycle and clean-up",
+    "status": "built-in",
+    "page": "/docs/guide/lifecycle",
+    "api": ["onCleanup"]
+  },
+  {
+    "id": "dynamic-components",
+    "group": "Components",
+    "name": "Dynamic components",
+    "status": "pattern",
+    "page": "/docs/recipes/dynamic-components",
+    "api": ["when"]
+  },
+  {
+    "id": "recursive-components",
+    "group": "Components",
+    "name": "Recursive components",
+    "status": "built-in",
+    "page": "/docs/recipes/recursive-components",
+    "api": ["Component"]
+  },
+  {
+    "id": "local-state",
+    "group": "State",
+    "name": "Local state",
+    "status": "built-in",
+    "page": "/docs/guide/signals",
+    "api": ["signal"]
+  },
+  {
+    "id": "derived-values",
+    "group": "State",
+    "name": "Derived values",
+    "status": "built-in",
+    "page": "/docs/guide/computed",
+    "api": ["computed"]
+  },
+  {
+    "id": "effects",
+    "group": "State",
+    "name": "Effects",
+    "status": "built-in",
+    "page": "/docs/guide/effects",
+    "api": ["effect", "untrack"]
+  },
+  {
+    "id": "state-linked-to-other-state",
+    "group": "State",
+    "name": "State linked to other state",
+    "status": "built-in",
+    "page": "/docs/guide/linked-state",
+    "api": ["linked"]
+  },
+  {
+    "id": "shared-state-between-components",
+    "group": "State",
+    "name": "Shared state between components",
+    "status": "built-in",
+    "page": "/docs/guide/shared-state",
+    "api": ["signal"]
+  },
+  {
+    "id": "stores",
+    "group": "State",
+    "name": "Stores",
+    "status": "built-in",
+    "page": "/docs/guide/shared-state#stores",
+    "api": ["signal", "computed", "action"]
+  },
+  {
+    "id": "passing-state-deep",
+    "group": "State",
+    "name": "Passing state deep",
+    "status": "pattern",
+    "page": "/docs/recipes/pass-state-deep",
+    "api": ["signal"]
+  },
+  {
+    "id": "undo-and-redo",
+    "group": "State",
+    "name": "Undo and redo",
+    "status": "pattern",
+    "page": "/docs/recipes/undo-and-redo",
+    "api": ["signal"]
+  },
+  {
+    "id": "state-machines",
+    "group": "State",
+    "name": "State machines",
+    "status": "pattern",
+    "page": "/docs/recipes/state-machine",
+    "api": ["signal"]
+  },
+  {
+    "id": "text",
+    "group": "Templates",
+    "name": "Text",
+    "status": "built-in",
+    "page": "/docs/guide/templates#text",
+    "api": ["html"]
+  },
+  {
+    "id": "attributes",
+    "group": "Templates",
+    "name": "Attributes",
+    "status": "built-in",
+    "page": "/docs/guide/templates#attributes",
+    "api": ["html"]
+  },
+  {
+    "id": "classes-and-styles",
+    "group": "Templates",
+    "name": "Classes and styles",
+    "status": "built-in",
+    "page": "/docs/guide/classes-and-styles",
+    "api": ["html"]
+  },
+  {
+    "id": "conditionals",
+    "group": "Templates",
+    "name": "Conditionals",
+    "status": "built-in",
+    "page": "/docs/guide/conditionals",
+    "api": ["when"]
+  },
+  {
+    "id": "lists-and-keys",
+    "group": "Templates",
+    "name": "Lists and keys",
+    "status": "built-in",
+    "page": "/docs/guide/lists",
+    "api": ["repeat"]
+  },
+  {
+    "id": "fragments",
+    "group": "Templates",
+    "name": "Fragments",
+    "status": "built-in",
+    "page": "/docs/guide/templates#fragments",
+    "api": ["Fragment"]
+  },
+  {
+    "id": "two-way-binding",
+    "group": "Templates",
+    "name": "Two-way binding",
+    "status": "built-in",
+    "page": "/docs/guide/forms",
+    "api": ["signal"]
+  },
+  {
+    "id": "element-references",
+    "group": "Templates",
+    "name": "Element references",
+    "status": "built-in",
+    "page": "/docs/guide/element-refs",
+    "api": ["ref", "Ref"]
+  },
+  {
+    "id": "rendering-trusted-html-safely",
+    "group": "Templates",
+    "name": "Rendering trusted HTML safely",
+    "status": "pattern",
+    "page": "/docs/recipes/render-trusted-html",
+    "api": ["ref"]
+  },
+  {
+    "id": "handlers",
+    "group": "Events",
+    "name": "Handlers",
+    "status": "built-in",
+    "page": "/docs/guide/events",
+    "api": ["html"]
+  },
+  {
+    "id": "modifiers",
+    "group": "Events",
+    "name": "Modifiers",
+    "status": "built-in",
+    "page": "/docs/guide/events#modifiers",
+    "api": ["html"]
+  },
+  {
+    "id": "keyboard-and-pointer-events",
+    "group": "Events",
+    "name": "Keyboard and pointer events",
+    "status": "built-in",
+    "page": "/docs/recipes/keyboard-and-pointer-events",
+    "api": ["onCleanup"]
+  },
+  {
+    "id": "debounce-and-throttle",
+    "group": "Events",
+    "name": "Debounce and throttle",
+    "status": "pattern",
+    "page": "/docs/recipes/debounce-an-input",
+    "api": ["signal", "onCleanup"]
+  },
+  {
+    "id": "custom-events",
+    "group": "Events",
+    "name": "Custom events",
+    "status": "built-in",
+    "page": "/docs/recipes/custom-events",
+    "api": ["html"]
+  },
+  {
+    "id": "fetching",
+    "group": "Loaded data",
+    "name": "Fetching",
+    "status": "built-in",
+    "page": "/docs/guide/loading-data",
+    "api": ["computed", "AsyncComputed"]
+  },
+  {
+    "id": "loading-empty-and-failed-states",
+    "group": "Loaded data",
+    "name": "Loading, empty and failed states",
+    "status": "built-in",
+    "page": "/docs/guide/loading-data#states",
+    "api": ["when", "repeat"]
+  },
+  {
+    "id": "cancelling-and-racing-requests",
+    "group": "Loaded data",
+    "name": "Cancelling and racing requests",
+    "status": "built-in",
+    "page": "/docs/guide/loading-data#cancelling",
+    "api": ["computed"]
+  },
+  {
+    "id": "refetching",
+    "group": "Loaded data",
+    "name": "Refetching",
+    "status": "built-in",
+    "page": "/docs/recipes/refetch-data",
+    "api": ["computed"]
+  },
+  {
+    "id": "caching",
+    "group": "Loaded data",
+    "name": "Caching",
+    "status": "pattern",
+    "page": "/docs/recipes/cache-loaded-data",
+    "api": ["computed"]
+  },
+  {
+    "id": "pagination",
+    "group": "Loaded data",
+    "name": "Pagination",
+    "status": "pattern",
+    "page": "/docs/recipes/pagination",
+    "api": ["computed", "searchNumber"]
+  },
+  {
+    "id": "infinite-lists",
+    "group": "Loaded data",
+    "name": "Infinite lists",
+    "status": "pattern",
+    "page": "/docs/recipes/infinite-list",
+    "api": ["computed", "ref"]
+  },
+  {
+    "id": "live-data-over-sockets-or-streams",
+    "group": "Loaded data",
+    "name": "Live data over sockets or streams",
+    "status": "pattern",
+    "page": "/docs/recipes/live-data",
+    "api": ["signal", "onCleanup"]
+  },
+  {
+    "id": "submitting-changes",
+    "group": "Saving data",
+    "name": "Submitting changes",
+    "status": "built-in",
+    "page": "/docs/guide/saving-data",
+    "api": ["action", "Action"]
+  },
+  {
+    "id": "pending-and-failed-states",
+    "group": "Saving data",
+    "name": "Pending and failed states",
+    "status": "built-in",
+    "page": "/docs/guide/saving-data#states",
+    "api": ["action"]
+  },
+  {
+    "id": "optimistic-updates-and-rollback",
+    "group": "Saving data",
+    "name": "Optimistic updates and rollback",
+    "status": "built-in",
+    "page": "/docs/recipes/optimistic-updates",
+    "api": ["action", "computed"]
+  },
+  {
+    "id": "controlled-inputs",
+    "group": "Forms",
+    "name": "Controlled inputs",
+    "status": "built-in",
+    "page": "/docs/guide/forms",
+    "api": ["signal"]
+  },
+  {
+    "id": "validation-as-you-type-and-on-submit",
+    "group": "Forms",
+    "name": "Validation as you type and on submit",
+    "status": "pattern",
+    "page": "/docs/recipes/form-validation",
+    "api": ["computed"]
+  },
+  {
+    "id": "async-validation",
+    "group": "Forms",
+    "name": "Async validation",
+    "status": "pattern",
+    "page": "/docs/recipes/async-validation",
+    "api": ["computed"]
+  },
+  {
+    "id": "file-inputs",
+    "group": "Forms",
+    "name": "File inputs",
+    "status": "pattern",
+    "page": "/docs/recipes/file-input",
+    "api": ["signal"]
+  },
+  {
+    "id": "multi-step-forms",
+    "group": "Forms",
+    "name": "Multi-step forms",
+    "status": "pattern",
+    "page": "/docs/recipes/multi-step-form",
+    "api": ["signal"]
+  },
+  {
+    "id": "defining-routes",
+    "group": "Routing",
+    "name": "Defining routes",
+    "status": "built-in",
+    "page": "/docs/guide/routing",
+    "api": ["defineRoutes", "definePage", "mount"]
+  },
+  {
+    "id": "parameters-and-search-values",
+    "group": "Routing",
+    "name": "Parameters and search values",
+    "status": "built-in",
+    "page": "/docs/guide/routing#parameters",
+    "api": ["definePage", "searchString", "searchNumber", "searchFlag", "searchOneOf"]
+  },
+  {
+    "id": "nested-layouts",
+    "group": "Routing",
+    "name": "Nested layouts",
+    "status": "pattern",
+    "page": "/docs/recipes/nested-layouts",
+    "api": ["definePage"]
+  },
+  {
+    "id": "guards-and-redirects",
+    "group": "Routing",
+    "name": "Guards and redirects",
+    "status": "built-in",
+    "page": "/docs/recipes/guards-and-redirects",
+    "api": ["defineRoutes"]
+  },
+  {
+    "id": "lazy-pages",
+    "group": "Routing",
+    "name": "Lazy pages",
+    "status": "built-in",
+    "page": "/docs/recipes/lazy-pages",
+    "api": ["defineRoutes"]
+  },
+  {
+    "id": "not-found-and-error-pages",
+    "group": "Routing",
+    "name": "Not-found and error pages",
+    "status": "built-in",
+    "page": "/docs/recipes/not-found-and-error-pages",
+    "api": ["defineRoutes", "definePage"]
+  },
+  {
+    "id": "active-links",
+    "group": "Routing",
+    "name": "Active links",
+    "status": "built-in",
+    "page": "/docs/recipes/active-links",
+    "api": ["isActive", "markActiveLinks", "currentPath"]
+  },
+  {
+    "id": "scroll-restoration",
+    "group": "Routing",
+    "name": "Scroll restoration",
+    "status": "built-in",
+    "page": "/docs/recipes/scroll-restoration",
+    "api": ["mount"]
+  },
+  {
+    "id": "transitions",
+    "group": "Routing",
+    "name": "Transitions",
+    "status": "built-in",
+    "page": "/docs/recipes/page-transitions",
+    "api": ["viewTransition"]
+  },
+  {
+    "id": "typed-routes",
+    "group": "Routing",
+    "name": "Typed routes",
+    "status": "built-in",
+    "page": "/docs/recipes/typed-routes",
+    "api": ["RoutePaths", "href", "navigate"]
+  },
+  {
+    "id": "filters-in-the-url",
+    "group": "Routing",
+    "name": "Filters in the URL",
+    "status": "pattern",
+    "page": "/docs/recipes/filters-in-the-url",
+    "api": ["href", "searchOneOf", "effect"]
+  },
+  {
+    "id": "titles-and-descriptions",
+    "group": "Head and SEO",
+    "name": "Titles and descriptions",
+    "status": "built-in",
+    "page": "/docs/guide/head-and-seo",
+    "api": ["setMeta", "RouteMeta", "SiteMeta"]
+  },
+  {
+    "id": "link-preview-images",
+    "group": "Head and SEO",
+    "name": "Link-preview images",
+    "status": "built-in",
+    "page": "/docs/recipes/link-preview-images",
+    "api": ["RouteImage"]
+  },
+  {
+    "id": "canonical-links",
+    "group": "Head and SEO",
+    "name": "Canonical links",
+    "status": "built-in",
+    "page": "/docs/guide/head-and-seo#canonical",
+    "api": ["SiteMeta"]
+  },
+  {
+    "id": "structured-data",
+    "group": "Head and SEO",
+    "name": "Structured data",
+    "status": "built-in",
+    "page": "/docs/recipes/structured-data",
+    "api": ["setMeta", "metaName", "metaProperty", "linkTag"]
+  },
+  {
+    "id": "scoped-and-global-styles",
+    "group": "Styling",
+    "name": "Scoped and global styles",
+    "status": "built-in",
+    "page": "/docs/guide/styling",
+    "api": ["css", "registerGlobalStyles"]
+  },
+  {
+    "id": "css-variables-and-theming",
+    "group": "Styling",
+    "name": "CSS variables and theming",
+    "status": "pattern",
+    "page": "/docs/recipes/dark-theme",
+    "api": ["signal", "registerGlobalStyles"]
+  },
+  {
+    "id": "dynamic-styles",
+    "group": "Styling",
+    "name": "Dynamic styles",
+    "status": "built-in",
+    "page": "/docs/guide/classes-and-styles#styles",
+    "api": ["html"]
+  },
+  {
+    "id": "using-a-utility-css-framework",
+    "group": "Styling",
+    "name": "Using a utility CSS framework",
+    "status": "pattern",
+    "page": "/docs/recipes/utility-css",
+    "api": []
+  },
+  {
+    "id": "animation-and-transitions",
+    "group": "Styling",
+    "name": "Animation and transitions",
+    "status": "pattern",
+    "page": "/docs/recipes/animate-with-css",
+    "api": ["css"]
+  },
+  {
+    "id": "enter-and-leave-effects",
+    "group": "Styling",
+    "name": "Enter and leave effects",
+    "status": "pattern",
+    "page": "/docs/recipes/enter-and-leave",
+    "api": ["when"]
+  },
+  {
+    "id": "modals",
+    "group": "Overlays",
+    "name": "Modals",
+    "status": "pattern",
+    "page": "/docs/recipes/modal",
+    "api": ["ref", "Fragment"]
+  },
+  {
+    "id": "toasts",
+    "group": "Overlays",
+    "name": "Toasts",
+    "status": "pattern",
+    "page": "/docs/recipes/toast",
+    "api": ["signal", "repeat"]
+  },
+  {
+    "id": "dropdowns",
+    "group": "Overlays",
+    "name": "Dropdowns",
+    "status": "pattern",
+    "page": "/docs/recipes/dropdown",
+    "api": ["ref"]
+  },
+  {
+    "id": "tooltips",
+    "group": "Overlays",
+    "name": "Tooltips",
+    "status": "pattern",
+    "page": "/docs/recipes/tooltip",
+    "api": ["css"]
+  },
+  {
+    "id": "rendering-outside-the-parent-element",
+    "group": "Overlays",
+    "name": "Rendering outside the parent element",
+    "status": "pattern",
+    "page": "/docs/recipes/render-outside-the-parent",
+    "api": ["mount", "unmount"]
+  },
+  {
+    "id": "focus-trapping",
+    "group": "Overlays",
+    "name": "Focus trapping",
+    "status": "pattern",
+    "page": "/docs/recipes/trap-focus",
+    "api": ["ref", "onCleanup"]
+  },
+  {
+    "id": "client-rendering",
+    "group": "Rendering modes",
+    "name": "Client rendering",
+    "status": "built-in",
+    "page": "/docs/guide/rendering-modes",
+    "api": ["mount"]
+  },
+  {
+    "id": "prerendering",
+    "group": "Rendering modes",
+    "name": "Prerendering",
+    "status": "built-in",
+    "page": "/docs/guide/prerendering",
+    "api": []
+  },
+  {
+    "id": "server-rendering",
+    "group": "Rendering modes",
+    "name": "Server rendering",
+    "status": "not-supported",
+    "page": "/docs/recipes/server-rendering",
+    "api": []
+  },
+  {
+    "id": "hydration-or-its-equivalent",
+    "group": "Rendering modes",
+    "name": "Hydration or its equivalent",
+    "status": "built-in",
+    "page": "/docs/guide/prerendering#take-over",
+    "api": []
+  },
+  {
+    "id": "what-crawlers-see",
+    "group": "Rendering modes",
+    "name": "What crawlers see",
+    "status": "built-in",
+    "page": "/docs/guide/prerendering#crawlers",
+    "api": []
+  },
+  {
+    "id": "code-splitting",
+    "group": "Performance",
+    "name": "Code splitting",
+    "status": "built-in",
+    "page": "/docs/guide/performance#code-splitting",
+    "api": ["defineRoutes"]
+  },
+  {
+    "id": "lazy-loading",
+    "group": "Performance",
+    "name": "Lazy loading",
+    "status": "pattern",
+    "page": "/docs/recipes/load-code-on-demand",
+    "api": ["signal", "when"]
+  },
+  {
+    "id": "large-lists",
+    "group": "Performance",
+    "name": "Large lists",
+    "status": "pattern",
+    "page": "/docs/recipes/large-lists",
+    "api": ["repeat"]
+  },
+  {
+    "id": "measuring-updates",
+    "group": "Performance",
+    "name": "Measuring updates",
+    "status": "pattern",
+    "page": "/docs/recipes/measure-updates",
+    "api": []
+  },
+  {
+    "id": "memory",
+    "group": "Performance",
+    "name": "Memory",
+    "status": "built-in",
+    "page": "/docs/guide/performance#memory",
+    "api": ["onCleanup"]
+  },
+  {
+    "id": "bundle-analysis",
+    "group": "Performance",
+    "name": "Bundle analysis",
+    "status": "built-in",
+    "page": "/docs/recipes/analyse-the-bundle",
+    "api": []
+  },
+  {
+    "id": "accessible-components",
+    "group": "Accessibility",
+    "name": "Accessible components",
+    "status": "pattern",
+    "page": "/docs/guide/accessibility",
+    "api": []
+  },
+  {
+    "id": "focus-management",
+    "group": "Accessibility",
+    "name": "Focus management",
+    "status": "pattern",
+    "page": "/docs/recipes/manage-focus",
+    "api": ["ref"]
+  },
+  {
+    "id": "announcements",
+    "group": "Accessibility",
+    "name": "Announcements",
+    "status": "pattern",
+    "page": "/docs/recipes/announce-changes",
+    "api": ["signal"]
+  },
+  {
+    "id": "keyboard-patterns",
+    "group": "Accessibility",
+    "name": "Keyboard patterns",
+    "status": "pattern",
+    "page": "/docs/recipes/keyboard-patterns",
+    "api": ["ref"]
+  },
+  {
+    "id": "reduced-motion",
+    "group": "Accessibility",
+    "name": "Reduced motion",
+    "status": "pattern",
+    "page": "/docs/recipes/reduced-motion",
+    "api": ["css"]
+  },
+  {
+    "id": "typing-inputs",
+    "group": "TypeScript",
+    "name": "Typing inputs",
+    "status": "built-in",
+    "page": "/docs/guide/typescript#props",
+    "api": ["defineComponent"]
+  },
+  {
+    "id": "typing-events",
+    "group": "TypeScript",
+    "name": "Typing events",
+    "status": "built-in",
+    "page": "/docs/guide/typescript#events",
+    "api": ["html"]
+  },
+  {
+    "id": "typing-references",
+    "group": "TypeScript",
+    "name": "Typing references",
+    "status": "built-in",
+    "page": "/docs/guide/typescript#references",
+    "api": ["Ref"]
+  },
+  {
+    "id": "generics",
+    "group": "TypeScript",
+    "name": "Generics",
+    "status": "pattern",
+    "page": "/docs/recipes/generic-components",
+    "api": ["defineComponent"]
+  },
+  {
+    "id": "strictness-settings",
+    "group": "TypeScript",
+    "name": "Strictness settings",
+    "status": "built-in",
+    "page": "/docs/guide/typescript#strictness",
+    "api": []
+  },
+  {
+    "id": "how-to-test-an-app",
+    "group": "Testing",
+    "name": "How to test an app",
+    "status": "pattern",
+    "page": "/docs/guide/testing",
+    "api": []
+  },
+  {
+    "id": "unit-tests-for-state",
+    "group": "Testing",
+    "name": "Unit tests for state",
+    "status": "pattern",
+    "page": "/docs/recipes/test-state",
+    "api": ["signal"]
+  },
+  {
+    "id": "component-tests",
+    "group": "Testing",
+    "name": "Component tests",
+    "status": "pattern",
+    "page": "/docs/recipes/test-a-component",
+    "api": ["mount", "unmount"]
+  },
+  {
+    "id": "end-to-end-tests",
+    "group": "Testing",
+    "name": "End-to-end tests",
+    "status": "pattern",
+    "page": "/docs/recipes/end-to-end-tests",
+    "api": []
+  },
+  {
+    "id": "testing-loaded-data",
+    "group": "Testing",
+    "name": "Testing loaded data",
+    "status": "pattern",
+    "page": "/docs/recipes/test-loaded-data",
+    "api": ["computed"]
+  },
+  {
+    "id": "ci-setup",
+    "group": "Testing",
+    "name": "CI setup",
+    "status": "built-in",
+    "page": "/docs/recipes/run-checks-in-ci",
+    "api": []
+  },
+  {
+    "id": "the-command-line",
+    "group": "Tooling",
+    "name": "The command line",
+    "status": "built-in",
+    "page": "/docs/reference/cli",
+    "api": []
+  },
+  {
+    "id": "configuration",
+    "group": "Tooling",
+    "name": "Configuration",
+    "status": "built-in",
+    "page": "/docs/reference/configuration",
+    "api": []
+  },
+  {
+    "id": "environment-variables",
+    "group": "Tooling",
+    "name": "Environment variables",
+    "status": "built-in",
+    "page": "/docs/recipes/environment-variables",
+    "api": []
+  },
+  {
+    "id": "static-assets",
+    "group": "Tooling",
+    "name": "Static assets",
+    "status": "built-in",
+    "page": "/docs/recipes/static-assets",
+    "api": []
+  },
+  {
+    "id": "images-and-fonts",
+    "group": "Tooling",
+    "name": "Images and fonts",
+    "status": "pattern",
+    "page": "/docs/recipes/images-and-fonts",
+    "api": []
+  },
+  {
+    "id": "path-aliases",
+    "group": "Tooling",
+    "name": "Path aliases",
+    "status": "built-in",
+    "page": "/docs/recipes/path-aliases",
+    "api": []
+  },
+  {
+    "id": "hot-updates",
+    "group": "Tooling",
+    "name": "Hot updates",
+    "status": "built-in",
+    "page": "/docs/recipes/hot-updates",
+    "api": []
+  },
+  {
+    "id": "debugging-and-source-maps",
+    "group": "Tooling",
+    "name": "Debugging and source maps",
+    "status": "built-in",
+    "page": "/docs/recipes/debugging",
+    "api": []
+  },
+  {
+    "id": "linting-and-formatting",
+    "group": "Tooling",
+    "name": "Linting and formatting",
+    "status": "built-in",
+    "page": "/docs/recipes/linting-and-formatting",
+    "api": []
+  },
+  {
+    "id": "building",
+    "group": "Shipping",
+    "name": "Building",
+    "status": "built-in",
+    "page": "/docs/guide/building",
+    "api": []
+  },
+  {
+    "id": "deploying-to-a-static-host",
+    "group": "Shipping",
+    "name": "Deploying to a static host",
+    "status": "built-in",
+    "page": "/docs/recipes/deploy-to-a-static-host",
+    "api": []
+  },
+  {
+    "id": "base-paths",
+    "group": "Shipping",
+    "name": "Base paths",
+    "status": "pattern",
+    "page": "/docs/recipes/base-path",
+    "api": []
+  },
+  {
+    "id": "fallback-pages",
+    "group": "Shipping",
+    "name": "Fallback pages",
+    "status": "built-in",
+    "page": "/docs/recipes/fallback-pages",
+    "api": []
+  },
+  {
+    "id": "caching-headers",
+    "group": "Shipping",
+    "name": "Caching headers",
+    "status": "built-in",
+    "page": "/docs/recipes/caching-headers",
+    "api": []
+  },
+  {
+    "id": "content-security-policy",
+    "group": "Shipping",
+    "name": "Content security policy",
+    "status": "built-in",
+    "page": "/docs/recipes/content-security-policy",
+    "api": []
+  },
+  {
+    "id": "using-any-dom-library",
+    "group": "Working with other code",
+    "name": "Using any DOM library",
+    "status": "pattern",
+    "page": "/docs/recipes/use-a-dom-library",
+    "api": ["ref", "onCleanup", "effect"]
+  },
+  {
+    "id": "custom-elements",
+    "group": "Working with other code",
+    "name": "Custom elements",
+    "status": "pattern",
+    "page": "/docs/recipes/custom-elements",
+    "api": ["html"]
+  },
+  {
+    "id": "embedding-thane-in-an-existing-page",
+    "group": "Working with other code",
+    "name": "Embedding Thane in an existing page",
+    "status": "built-in",
+    "page": "/docs/recipes/embed-in-a-page",
+    "api": ["mount", "unmount"]
+  },
+  {
+    "id": "micro-frontends",
+    "group": "Working with other code",
+    "name": "Micro-frontends",
+    "status": "pattern",
+    "page": "/docs/recipes/micro-frontends",
+    "api": ["mount", "unmount"]
+  },
+  {
+    "id": "publishing-a-component-library",
+    "group": "Working with other code",
+    "name": "Publishing a component library",
+    "status": "not-supported",
+    "page": "/docs/recipes/publish-a-component-library",
+    "api": ["defineComponent"]
+  },
+  {
+    "id": "authentication-flows",
+    "group": "App concerns",
+    "name": "Authentication flows",
+    "status": "pattern",
+    "page": "/docs/recipes/authentication",
+    "api": ["signal", "action"]
+  },
+  {
+    "id": "protected-routes",
+    "group": "App concerns",
+    "name": "Protected routes",
+    "status": "built-in",
+    "page": "/docs/recipes/protected-routes",
+    "api": ["defineRoutes"]
+  },
+  {
+    "id": "internationalisation",
+    "group": "App concerns",
+    "name": "Internationalisation",
+    "status": "pattern",
+    "page": "/docs/recipes/internationalisation",
+    "api": ["signal", "computed"]
+  },
+  {
+    "id": "dates-and-numbers",
+    "group": "App concerns",
+    "name": "Dates and numbers",
+    "status": "pattern",
+    "page": "/docs/recipes/dates-and-numbers",
+    "api": ["computed"]
+  },
+  {
+    "id": "storage-on-the-device",
+    "group": "App concerns",
+    "name": "Storage on the device",
+    "status": "pattern",
+    "page": "/docs/recipes/save-on-the-device",
+    "api": ["signal", "effect"]
+  },
+  {
+    "id": "offline-use",
+    "group": "App concerns",
+    "name": "Offline use",
+    "status": "pattern",
+    "page": "/docs/recipes/offline-use",
+    "api": []
+  },
+  {
+    "id": "web-workers",
+    "group": "App concerns",
+    "name": "Web workers",
+    "status": "pattern",
+    "page": "/docs/recipes/web-workers",
+    "api": ["signal", "onCleanup"]
+  },
+  {
+    "id": "error-reporting",
+    "group": "App concerns",
+    "name": "Error reporting",
+    "status": "pattern",
+    "page": "/docs/recipes/error-reporting",
+    "api": []
+  },
+  {
+    "id": "analytics",
+    "group": "App concerns",
+    "name": "Analytics",
+    "status": "pattern",
+    "page": "/docs/recipes/analytics",
+    "api": ["currentPath", "effect"]
+  },
+  {
+    "id": "feature-flags",
+    "group": "App concerns",
+    "name": "Feature flags",
+    "status": "pattern",
+    "page": "/docs/recipes/feature-flags",
+    "api": ["signal", "when"]
+  },
+  {
+    "id": "mobile-and-desktop-wrappers",
+    "group": "Beyond the browser",
+    "name": "Mobile and desktop wrappers",
+    "status": "not-supported",
+    "page": "/docs/recipes/mobile-and-desktop",
+    "api": []
+  }
+]
