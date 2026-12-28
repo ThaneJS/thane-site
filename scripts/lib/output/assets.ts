@@ -9,11 +9,6 @@ import { iconStyles } from '../icons.js';
 import { zip } from '../../../src/app/services/zip.service.js';
 import { PUBLIC, SITE, WORK, hash, read, write } from '../paths.js';
 
-const FONTS = {
-  'archivo.woff2': '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2',
-  'geist-mono.woff2': '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2',
-};
-
 const minifyCss = async (name: string, css: string): Promise<string> => {
   const file = `${WORK}/styles/${name}.css`;
   write(file, css);
@@ -50,9 +45,6 @@ export const inlineScript = async (): Promise<string> => {
 export const writeAssets = async (): Promise<void> => {
   write(`${PUBLIC}/site.css`, await siteStyles());
   write(`${PUBLIC}/example.css`, await exampleStyles());
-  for (const [name, from] of Object.entries(FONTS)) {
-    write(`${PUBLIC}/fonts/${name}`, readFileSync(`${SITE}/node_modules/${from}`));
-  }
   for (const name of new Bun.Glob('**/*').scanSync(`${SITE}/src/static`))
     write(`${PUBLIC}/${name}`, readFileSync(`${SITE}/src/static/${name}`));
   write(
