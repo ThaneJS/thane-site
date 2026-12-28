@@ -244,6 +244,8 @@ test('nothing goes wrong on a page of each kind', async ({ page }) => {
     await page.goto(path);
     await page.mouse.wheel(0, 4000);
     await page.waitForTimeout(150);
+    // WebKit calls it an error when a page is left while it still loads something
+    await page.waitForLoadState('networkidle');
   }
   expect(wrong).toEqual([]);
 });
