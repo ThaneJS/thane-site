@@ -6,7 +6,7 @@ const page = window as unknown as {
   early?: { island: string; inExample: boolean; buttons: number[] } | undefined;
 };
 
-/** The part that has just started: an island, or the running example within one */
+/** The part that has just started: an island, the running example within one, or the playground's choice of what shows */
 export const pressAgain = (started: HTMLElement, buttonsIn: ParentNode, inExample = false): void => {
   (started as HTMLElement & { live?: boolean }).live = true;
   const { early } = page;

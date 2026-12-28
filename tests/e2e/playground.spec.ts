@@ -181,6 +181,18 @@ test('on a phone, the code and the app take turns', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test('on a phone, the preview is chosen before the script is there', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.route(/\.js$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await route.continue();
+  });
+  await page.goto('/playground', { waitUntil: 'commit' });
+  await page.getByRole('button', { name: 'Preview' }).click();
+  await expect(page.getByRole('button', { name: 'Preview' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.cm-content')).toBeHidden();
+});
+
 test('an example in a frame of another page', async ({ page }) => {
   await page.goto('/embed?example=counter');
   await page.getByRole('button', { name: /^Clicked/ }).click();

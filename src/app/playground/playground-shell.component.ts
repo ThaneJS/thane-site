@@ -1,5 +1,6 @@
-import { action, computed, defineComponent, html, onCleanup, repeat, signal, untrack, when } from 'thane';
+import { action, computed, defineComponent, html, onCleanup, ref, repeat, signal, untrack, when } from 'thane';
 import { announce } from '../services/announcement.store.js';
+import { pressAgain } from '../services/early-press.service.js';
 import { CopyButton } from '../ui/copy-button.component.js';
 import { AppPreview } from './app-preview.component.js';
 import { CodeEditor } from './code-editor.component.js';
@@ -30,6 +31,8 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
 
   const side = signal<Side | null>(window.innerWidth > 900 ? 'files' : null);
   const bottom = signal<Bottom | null>(window.innerWidth > 900 ? 'problems' : null);
+  /** The two buttons can be pressed before the script is there, as the page comes with them */
+  const choice = ref<HTMLElement>();
   /** On a narrow screen one of the two shows */
   const shows = signal<'code' | 'app'>('code');
   const palette = signal<'commands' | 'files' | null>(null);
@@ -138,7 +141,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
               <i class="icon i-reset"></i> <span>Reset to original</span>
             </button>`,
           )}
-          <div class="switch" role="group" aria-label="What shows">
+          <div class="switch" id="what-shows" data-island="playground" role="group" aria-label="What shows" ${choice}>
             <button aria-pressed=${shows() === 'code' ? 'true' : 'false'} @click=${shows('code')}>Code</button>
             <button aria-pressed=${shows() === 'app' ? 'true' : 'false'} @click=${shows('app')}>Preview</button>
           </div>
@@ -278,6 +281,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
     `,
     styles,
     onMount: () => {
+      pressAgain(choice.el, choice.el);
       window.addEventListener('keydown', pressed);
       onCleanup(() => window.removeEventListener('keydown', pressed));
     },
