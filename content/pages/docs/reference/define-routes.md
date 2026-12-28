@@ -109,6 +109,8 @@ It lies over the page on the screen, in a box that its styles can shape. The rou
 
 ::live api-define-routes-loading-page
 
+Whatever `z-index` the app uses, this page is above it. `component` is the page itself here, as an `import()` would have to be waited for, and the page has no `load` of its own.
+
 ### The query of a route {#query}
 
 ::live api-search-schema

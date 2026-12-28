@@ -53,6 +53,8 @@ It takes the [flags of every build](#build-flags) too. `--prod` is an error here
 
 A changed component is swapped in place, with its props and its signals. A change that reaches the entry file, `index.html`, a JSON file or an asset reloads the page. What survives an update and what does not is in [hot updates](/docs/recipes/hot-updates).
 
+Packages are looked at once a second, so `bun add`, `bun update` or an edit to a package's file starts a build too. A page that stays open through many updates can still open its lazy pages: the files of the build it came from are kept in `.thane/dev` for it. A page that missed an update, because the computer slept or `thane dev` was started again, reloads when it is back.
+
 Errors in the browser are printed in the terminal as well: `console.error`, uncaught errors and unhandled rejections, each with its location.
 
 When the port is taken, the command asks for another one. Without a terminal to ask in, it prints `Port 4200 is already in use.` and exits with status 1.
@@ -117,9 +119,11 @@ thane serve --prod --prerender
 thane serve --prod --port 8080 --host 0.0.0.0
 ```
 
-The flags are those of [`thane build`](#build) and [`thane dev`](#dev) together, with the same defaults.
+The flags are those of [`thane build`](#build) and [`thane dev`](#dev) together, with the same defaults. Where something else picks the port, as a tool that runs `npm start` may do, the script passes it on: `thane serve --prod --port $PORT`.
 
-An address without a file is answered with `index.html`, as a host with a [fallback page](/docs/recipes/fallback-pages) does. A script, an image or a `fetch()` that asks for a missing file gets a `404`. From a production build, files whose name holds a hash are sent with `Cache-Control: public, max-age=31536000, immutable`, and every other one with `no-cache`. When a build fails, the last one that succeeded stays up.
+An address without a file is answered with `index.html`, as a host with a [fallback page](/docs/recipes/fallback-pages) does. That goes for one with a dot in it too, such as `/users/jane.doe`, when a browser opens it as a page. A script, an image or a `fetch()` that asks for a missing file gets a `404`.
+
+From a production build, files whose name holds a hash are sent with `Cache-Control: public, max-age=31536000, immutable`, and every other one with `no-cache`. When a build fails, the last one that succeeded stays up.
 
 ## thane check {#check}
 

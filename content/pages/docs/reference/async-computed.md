@@ -63,6 +63,8 @@ After an `action()` has saved something, call `reload()` in it. To show the chan
 
 - **The newest load wins.** If a source changes in the middle of a load, its `signal` is aborted and its answer is dropped, however late it comes.
 - **Pass on the `signal`.** Without it the old request runs to its end for nobody. A `fetch()` that lacks it is a warning (`THANE424`).
+- **An `await` in an inner function is that function's own.** In `ids().map(async (id) => …)`, what the arrow function reads after its `await` is not followed. Read those signals before the `map()`.
+- **The type has to say that it is a promise.** A function without `async` that returns one makes an `AsyncComputed` too. Where the type is `any` the build cannot tell, and a development build throws at the first read.
 - **It does not cache between components.** One made in a setup loads for each instance. Put it in a module, and all of them share one value and one request.
 - **As a prop, it is yours to watch.** The build checks that a component shows the failure of a computed it makes or imports. It does not look into one that was passed in.
 

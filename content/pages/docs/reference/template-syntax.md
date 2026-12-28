@@ -43,7 +43,7 @@ import { css, html, ref, repeat, when } from 'thane';
 | `${props.body}`, where the prop is a `Fragment` | A slot: markup that the parent passed |
 | `${when(…)}` and `${repeat(…)}` | [Conditionals](#conditionals) and [lists](#lists) |
 
-`null` and `undefined` show nothing. `true` and `false` show as those words, so `${done() && 'Done'}` is a build error: write `${done() ? 'Done' : ''}`. An object, a promise and a signal without its call are type errors where they are written.
+`null` and `undefined` show nothing. `true` and `false` show as those words, so `${done() && 'Done'}` is a build error: write `${done() ? 'Done' : ''}`. An object, a promise and a signal without its call are type errors where they are written. A name typed `any` that is called without arguments is read as a signal, and a development build throws when it turns out to be none.
 
 Text is written as text. A value that holds `<b>` shows those three characters, whoever it came from. More: [templates](/docs/guide/templates#text), [fragments](/docs/guide/templates#fragments), [passing content in](/docs/recipes/pass-content-into-a-component).
 
@@ -60,7 +60,7 @@ Text is written as text. A value that holds `<b>` shows those three characters, 
 | `disabled=${busy()}` | A true-or-false attribute, written as a DOM property. It takes a boolean and no text |
 | `value=${name()}` | The field's live value, one way. For both ways, see [fields](#fields) |
 
-The true-or-false attributes are `checked`, `selected`, `disabled`, `open`, `hidden`, `readonly`, `required`, `multiple`, `indeterminate` and `muted`. An attribute's name is fixed: it cannot be a `${…}`.
+The true-or-false attributes are `checked`, `selected`, `disabled`, `open`, `hidden`, `readonly`, `required`, `multiple`, `indeterminate` and `muted`. `hidden` also takes `'until-found'`. An attribute's name is fixed: it cannot be a `${…}`.
 
 A prefix means nothing here. `:src`, `.value` and `?disabled` are build errors, and so are the names of other frameworks, such as `className` (`THANE006`). More: [attributes](/docs/guide/templates#attributes).
 
@@ -117,7 +117,9 @@ The guards (`.self` and the keys) are checked first, then `.prevent` and `.stop`
 | `<input type="checkbox" bind:checked=${gift}>` | A `Signal<boolean>` |
 | `<input type="radio" checked=${size() === 's'} @change=${size('s')}>` | One signal for the group, compared and written by each radio |
 
-There is no other `bind:`. A `computed()` cannot be bound, because it cannot be written. A field that starts from loaded data and is then edited is bound to a `linked()` signal. For a number, use `value=${seats()}` with an `@input` that reads `valueAsNumber`. More: [forms](/docs/guide/forms), [linked state](/docs/guide/linked-state).
+There is no other `bind:`. A `computed()` cannot be bound, because it cannot be written. A field that starts from loaded data and is then edited is bound to a `linked()` signal. For a number, use `value=${seats()}` with an `@input` that reads `valueAsNumber`.
+
+A `<select>` shows the option that its value names, also when the options are loaded after the value. While no option has that value, it shows none. More: [forms](/docs/guide/forms), [linked state](/docs/guide/linked-state).
 
 ## Conditionals {#conditionals}
 

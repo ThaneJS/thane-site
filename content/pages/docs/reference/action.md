@@ -52,7 +52,9 @@ The function empties the field after the `await`, once the item is saved. If the
 
 ::live api-action-optimistic
 
-The function maps the list by id, because it is applied again to any list that loads meanwhile. The `key` says which item the value is for. Tick one item twice, and the later tick is the one that shows, whichever save is answered first.
+The function maps the list by id, because it is applied again to any list that loads meanwhile. The `key` says which item the value is for. Tick one item twice, and the later tick is the one that shows, whichever save is answered first. If the later save throws while the earlier one is on its way, the earlier tick shows again. Values without a key are applied one after the other, in the order they were given.
+
+When the load after a save fails, the value stays until a later load has worked, and the computed's `error()` says what went wrong. `await list.load()` gives what was loaded, without any optimistic value.
 
 ### An answer that arrives in pieces {#pieces}
 
@@ -80,6 +82,8 @@ An async computed gives one value for a run. An action may use `for await` and w
 - **An error outlives a success beside it.** Of two calls in flight, one that ends well does not clear what the other threw.
 - **`error()` is always an `Error`.** A text that was thrown becomes the `message` of one, and its `cause`.
 - **A failure undoes no writes.** What the function wrote to signals before it threw stays written. Only optimistic values are taken away.
+- **`optimistic()` is for as long as the action runs.** Called later, from a timer that the function did not wait for, it shows nothing, and a development build throws.
+- **A function given to `optimistic()` may meet other data.** It is applied again to each list that loads. If it throws then, because its item is gone, that is reported and its value is left out.
 - **It is not followed.** An effect that calls an action does not run again for the signals the action read.
 
 ## Common mistakes {#common-mistakes}

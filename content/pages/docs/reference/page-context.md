@@ -28,10 +28,10 @@ What `route` holds:
 
 | Field | Type | What it is |
 | --- | --- | --- |
-| `params` | one `string` for each `:name` | The parts of the address, decoded |
+| `params` | one `string` for each `:name` | The parts of the address, decoded. One that cannot be decoded, such as `100%`, is given as it stands |
 | `search` | what the route's `search` schema gives | The query, with its types. Empty without a schema |
 | `searchParams` | `URLSearchParams` | The query, unread |
-| `path` | `string` | The path as it stands in the address |
+| `path` | `string` | The path as it stands in the address: `/%C3%BCber` on the route `/über` |
 | `pattern` | the pattern | Which route it is |
 | `hash` | `string` | From the `#` on, or empty |
 | `title` | `string` | The document title that the route's `meta` has set |

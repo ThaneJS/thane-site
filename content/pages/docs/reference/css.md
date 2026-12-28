@@ -20,13 +20,15 @@ Styles stand beside the markup they are for, as the `styles` of what a component
 
 ## Parameters {#parameters}
 
-The text between the backticks is CSS: nesting, `@media`, `@container`, `@keyframes` and custom properties are all allowed. Three selectors speak of the component from outside its markup:
+The text between the backticks is CSS: nesting, `@media`, `@supports`, `@container`, `@layer`, `@font-face`, `@keyframes` and custom properties are all allowed. Three selectors speak of the component from outside its markup:
 
 | Selector | Matches |
 | --- | --- |
 | `:host` | The component's own element |
 | `:host(.wide)` | That element when it has the class |
 | `:host-context(.dark)` | That element when something around it has the class |
+
+`:host-context()` takes one selector, without a comma or a space in it. It looks at what is around the element and never at the element itself, which is what `:host(.dark)` is for.
 
 ## Returns {#returns}
 
@@ -62,7 +64,8 @@ Fonts, colours and resets belong to nobody. `registerGlobalStyles()` takes them 
 
 - **The scope is a class, not a wall.** There is no shadow DOM. A global rule for `button` reaches the buttons of a component, and a parent's rule for `h3` reaches the `h3` of its children. A theme is short that way. In turn, a shared component needs class names that nobody else would pick.
 - **A `${…}` in styles is read once,** with the first instance. A signal in it is not followed, and the app has to carry the code that scopes the text. Use a custom property.
-- **`@import` is taken out,** with a warning, as browsers ignore it in a stylesheet that a script adds. Put a `<link>` in `index.html`.
+- **`@keyframes` belong to the component.** The build puts the component's name before `spin`, there and in each `animation` of the same styles. Two components can each have a `spin` of their own.
+- **`@import` is taken out,** with a warning, as browsers ignore it in a stylesheet that a script adds. Put a `<link>` in `index.html`. `@charset` means nothing there, and goes without one.
 - **A page has no element of its own.** In the styles of a `definePage()`, `:host` is the `<router-outlet>` it stands in.
 - **A longer sheet can be a file.** Write `import styles from './card.component.css'` and return `styles`. The text is scoped in the same way.
 

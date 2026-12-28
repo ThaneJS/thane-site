@@ -66,7 +66,7 @@ The inner row can use the item of the outer one. A list of plain texts has itsel
 - **A key belongs to one item.** Two items with the same one are an error in a development build, and in production one of their rows is lost track of. The index as a key is the same as no key.
 - **A component in a row may be made again.** `TodoRow({ todo })` takes the item, so a new object under the same key destroys the old instance and its state. Pass a signal that the item holds, and the instance stays.
 - **The row is one element.** To leave items out, filter the array and not the row.
-- **A component as the row has its own element.** `TodoRow({ todo })` makes `<todo-row>`, which is a block until its `:host` says otherwise. Before 0.4.0 it stood in a `<div>`.
+- **A component as the row has its own element.** `TodoRow({ todo })` makes `<todo-row>`, which is a block until its `:host` says otherwise. Before 0.4.0 it stood in a `<div>`, and a component that is held in a value, as in `const Row = props.row`, still does.
 - **Every row is on the page.** For very long lists see [large lists](/docs/recipes/large-lists).
 - **In a handler, use `e.target`.** One listener on the list serves all rows, so `e.currentTarget` is the element around them.
 
