@@ -48,8 +48,7 @@ test('TypeScript answers at each letter that is typed', async () => {
   const typed = '\nconst text = count().toFixed(doub';
   const offered = (letters: number): string[] => {
     const text = source.slice(0, end) + typed.slice(0, letters) + source.slice(end);
-    const trigger = typed[letters - 1] === '.' ? '.' : undefined;
-    return complete(name, text, end + letters, trigger).map((one) => one.name);
+    return complete(name, text, end + letters).items.map((one) => one.name);
   };
   for (let letters = 1; letters <= typed.length; letters++) offered(letters);
   expect(offered(typed.indexOf('.') + 1)).toContain('toFixed');

@@ -3,7 +3,7 @@ import { announce } from '../services/announcement.store.js';
 import { pressAgain } from '../services/early-press.service.js';
 import { CopyButton } from '../ui/copy-button.component.js';
 import { AppPreview } from './app-preview.component.js';
-import { CodeEditor } from './code-editor.component.js';
+import { BenchEditor } from './bench-editor.component.js';
 import { CommandPalette, type Command } from './command-palette.component.js';
 import { ConsoleView } from './console-view.component.js';
 import { ExamplePicker } from './example-picker.component.js';
@@ -220,7 +220,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
               )}
             </div>
             <p class="crumbs">${crumbs()}</p>
-            ${CodeEditor({ bench, wrap: wrapLines() })}
+            ${BenchEditor({ bench, wrap: wrapLines() })}
           </section>
           <div class="handle-view">
             ${SplitHandle({ label: 'Width of the preview', direction: 'x', size: viewWidth, min: 20, max: 75, scale: () => -100 / Math.max(300, window.innerWidth - sideWidth()) })}

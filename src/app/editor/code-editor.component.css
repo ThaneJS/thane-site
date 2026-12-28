@@ -1,0 +1,226 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+.frame {
+  /* Where the code begins: after the number, the fold and the mark of a problem */
+  --start: calc(45px + var(--digits) * 1ch);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  color: var(--code-text);
+  font-family: var(--mono);
+  font-size: var(--editor-size, 14px);
+  font-variant-ligatures: none;
+  line-height: round(1.6em, 1px);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 12px 0;
+}
+.wrap .page {
+  width: 100%;
+}
+.rows {
+  counter-reset: line;
+}
+.rows > div {
+  display: flex;
+  counter-increment: line var(--step);
+}
+.active {
+  background: color-mix(in srgb, var(--raised) 45%, transparent);
+}
+.rows code {
+  flex: 1;
+  min-width: 0;
+  min-height: round(1.6em, 1px);
+  padding: 0 18px 0 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+}
+.wrap .rows code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* The numbers stay at the left, over what is scrolled under them */
+.gutter {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--start) - 8px);
+  padding-right: 34px;
+  background: var(--bg);
+  color: var(--code-comment);
+  text-align: right;
+  user-select: none;
+}
+.gutter::before {
+  content: counter(line);
+}
+.active .gutter {
+  background: color-mix(in srgb, var(--raised) 45%, var(--bg));
+  color: var(--text);
+}
+.gutter > button {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  width: 16px;
+  height: round(1.6em, 1px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.gutter > button::before {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 5px;
+  width: 5px;
+  height: 5px;
+  border: solid currentcolor;
+  border-width: 0 1px 1px 0;
+  content: '';
+  rotate: 45deg;
+}
+.gutter > .closed::before {
+  top: calc(50% - 3px);
+  left: 3px;
+  rotate: -45deg;
+}
+.error.gutter::after,
+.warning.gutter::after {
+  position: absolute;
+  top: calc(round(1.6em, 1px) / 2 - 5px);
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  content: '';
+}
+.warning.gutter::after {
+  border-radius: 0;
+  background: var(--warning);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* The field lies over the code, letter on letter */
+textarea {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 18px 12px var(--start);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  caret-color: var(--brand-text);
+  color: transparent;
+  font: inherit;
+  font-variant-ligatures: none;
+  letter-spacing: inherit;
+  resize: none;
+  tab-size: inherit;
+  white-space: pre;
+  forced-color-adjust: none;
+}
+.wrap textarea {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+textarea::selection {
+  background: color-mix(in srgb, var(--brand-text) 30%, transparent);
+  color: transparent;
+}
+.others {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.others i {
+  position: absolute;
+  background: color-mix(in srgb, var(--brand-text) 30%, transparent);
+}
+.others .cursor {
+  margin-left: -1px;
+  border-left: 2px solid var(--brand-text);
+  background: none;
+}
+
+.rows .c {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.rows .s {
+  color: var(--code-string);
+}
+.rows .n {
+  color: var(--code-number);
+}
+.rows .k {
+  color: var(--code-keyword);
+}
+.rows .f {
+  color: var(--code-function);
+}
+.rows .t {
+  color: var(--code-type);
+}
+.rows .g {
+  color: var(--code-tag);
+}
+.rows .a {
+  color: var(--code-attribute);
+}
+.rows .p {
+  color: var(--code-punctuation);
+}
+.rows code .error {
+  text-decoration: underline wavy var(--danger);
+  text-underline-offset: 3px;
+}
+.rows code .warning {
+  text-decoration: underline wavy var(--warning);
+  text-underline-offset: 3px;
+}
+.rows .same {
+  background: var(--brand-soft);
+}
+.rows .found {
+  background: color-mix(in srgb, var(--warning) 35%, transparent);
+}
+.rows .found-now {
+  background: color-mix(in srgb, var(--warning) 65%, transparent);
+}
+.rows .pair {
+  outline: 1px solid var(--border-strong);
+}
+.rows .fold {
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text-muted);
+}
+.rows .hidden-character {
+  outline: 1px solid var(--danger);
+}

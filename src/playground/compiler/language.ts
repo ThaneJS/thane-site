@@ -133,7 +133,8 @@ export const complete = (file: string, text: string, position: number): Completi
   const rest = /^[\w$]*/.exec(text.slice(position))![0].length;
   const asked = open(file, text.slice(0, start) + PLACEHOLDER + text.slice(position + rest));
   const literal = nodeAt(asked.source, start, ts.isStringLiteralLike);
-  if (!literal || literal.getStart(asked.source) >= start || literal.end <= start) return { from: start, items: itemsAt(asked, start) };
+  if (!literal || literal.getStart(asked.source) >= start || literal.end <= start)
+    return { from: start, items: itemsAt(asked, start) };
 
   const { checker, source } = asked;
   const from = literal.getStart(source) + 1;
@@ -203,9 +204,7 @@ const itemsAt = ({ source, checker }: ReturnType<typeof open>, start: number): C
 
   const inType = ts.isTypeReferenceNode(parent) || ts.isExpressionWithTypeArguments(parent);
   const meaning = inType ? SymbolFlags.Type | SymbolFlags.Namespace : SymbolFlags.Value | SymbolFlags.Namespace;
-  const words = (inType ? TYPE_KEYWORDS : KEYWORDS).map(
-    (name): Completion => ({ name, kind: 'keyword', near: false }),
-  );
+  const words = (inType ? TYPE_KEYWORDS : KEYWORDS).map((name): Completion => ({ name, kind: 'keyword', near: false }));
   return [...listed(checker.getSymbolsInScope(node, meaning | SymbolFlags.Alias)), ...words];
 };
 

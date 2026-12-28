@@ -30,7 +30,11 @@ const METHODS = {
   getFullText(this: ts.Node, file: ts.SourceFile = sourceOf(this)) {
     return file.text.slice(this.pos, this.end);
   },
-  forEachChild<T>(this: ts.Node, visit: (node: ts.Node) => T | undefined, visitAll?: (nodes: unknown) => T | undefined) {
+  forEachChild<T>(
+    this: ts.Node,
+    visit: (node: ts.Node) => T | undefined,
+    visitAll?: (nodes: unknown) => T | undefined,
+  ) {
     return ts.forEachChild(this, visit, visitAll as never);
   },
   getModifiers(this: ts.HasModifiers) {
@@ -379,7 +383,9 @@ const atItsName = (one: ts.Diagnostic): ts.Diagnostic => {
   const { code, file, start = 0, length = 0, messageText } = one;
   if (code !== 6133 || !file || typeof messageText !== 'string') return one;
   const name = messageText.slice(1, messageText.indexOf("'", 1));
-  const at = file.text.slice(start, start + length).search(new RegExp(`(?<![\\w$])${name.replaceAll('$', '\\$')}(?![\\w$])`));
+  const at = file.text
+    .slice(start, start + length)
+    .search(new RegExp(`(?<![\\w$])${name.replaceAll('$', '\\$')}(?![\\w$])`));
   return at === -1 ? one : { ...one, start: start + at, length: name.length };
 };
 
@@ -388,7 +394,9 @@ export const errorsOf = ({ own }: { own: ts.Program }): Diagnostic[] => {
   const unread = own.getSyntacticDiagnostics();
   const broken = new Set(unread.map(({ file }) => file));
   // In a file that does not parse, the names that are used after the mistake look unused
-  const semantic = own.getSemanticDiagnostics().filter(({ code, file }) => !UNUSED.has(code) || !broken.has(file as never));
+  const semantic = own
+    .getSemanticDiagnostics()
+    .filter(({ code, file }) => !UNUSED.has(code) || !broken.has(file as never));
   return [
     ...ts.sortAndDeduplicateDiagnostics([
       ...own.getOptionsDiagnostics(),

@@ -2,7 +2,7 @@ import { computed, defineComponent, html, onCleanup, ref, repeat, signal, untrac
 import { navigate } from 'thane/router';
 import type { PageData } from '../models/page.model.js';
 import { AppPreview } from '../playground/app-preview.component.js';
-import { CodeEditor } from '../playground/code-editor.component.js';
+import { BenchEditor } from '../playground/bench-editor.component.js';
 import { ConsoleView } from '../playground/console-view.component.js';
 import { ProblemList } from '../playground/problem-list.component.js';
 import { wrapLines } from '../playground/settings.store.js';
@@ -141,7 +141,7 @@ export const LessonView = defineComponent<LessonViewProps>(({ props }) => {
               { key: (name) => name },
             )}
           </div>
-          ${CodeEditor({ bench, wrap: wrapLines() })}
+          ${BenchEditor({ bench, wrap: wrapLines() })}
         </section>
         <section class="result" aria-label="Result">
           ${AppPreview({ bench, title: page.title })}

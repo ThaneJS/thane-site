@@ -227,7 +227,7 @@ export const AppPreview = defineComponent<AppPreviewProps>(({ props }) => {
                     ${when(
                       problem.line,
                       (line) =>
-                        html`<button class="where" @click=${bench.target({ file, line, column: 1 })}
+                        html`<button class="where" @click=${bench.go({ file, line, column: 1 })}
                           >${file}, line ${line}</button
                         >`,
                       html`<span>In ${file}</span>`,

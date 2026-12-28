@@ -60,9 +60,12 @@ export const cutTypeScript = (): string => {
     // The system it would find under Node
     .replace(/^var sys = \(\(\) => \{\n[\s\S]*?^\}\)\(\);\n[\s\S]*?(?=^\/\/ src\/)/m, 'var sys = undefined;\n')
     .replace(/\brequire\((?=")/g, 'unreachable(');
-  if (!code.includes('var sys = undefined;')) throw new Error('typescript-6 finds its system in another way: look at cut.ts');
+  if (!code.includes('var sys = undefined;'))
+    throw new Error('typescript-6 finds its system in another way: look at cut.ts');
   // A function and a constant can be exported by its name, and an enum as well
-  const names = new Set([...code.matchAll(/^(?:function\*?|var|class|const) ([A-Za-z]\w*)/gm)].map(([, name]) => name!));
+  const names = new Set(
+    [...code.matchAll(/^(?:function\*?|var|class|const) ([A-Za-z]\w*)/gm)].map(([, name]) => name!),
+  );
   return `/*! TypeScript ${VERSION}, in part. Copyright (c) Microsoft Corporation. Apache License 2.0 */
 ${head.replace('"use strict";', '').replace(/__export\(typescript_exports[\s\S]*$/, '')}
 ${STANDS_IN}

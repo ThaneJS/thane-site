@@ -40,7 +40,7 @@ for (const scheme of ['dark', 'light'] as const)
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      if (path === '/playground' || path.startsWith('/learn/')) await page.locator('.cm-content').waitFor();
+      if (path === '/playground' || path.startsWith('/learn/')) await page.locator('code-editor textarea').waitFor();
       const violations = await faultsOf(page);
       expect(
         violations.map(

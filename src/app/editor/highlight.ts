@@ -29,7 +29,11 @@ export type Kind =
   /** Punctuation */
   | 'p';
 export type Piece = [text: string, kind: Kind];
-type Emit = (text: string, kind: Kind) => void;
+interface Emit {
+  (text: string, kind: Kind): void;
+  /** Told of each part that is in another language than what is around it */
+  part?: (language: string, from: number, to: number) => void;
+}
 
 const words = (text: string): Set<string> => new Set(text.split(' '));
 /** Words that are names too: `type` is a keyword in `type Tea = …`, and a name in `tea.type` and `{ type: 1 }` */
@@ -267,7 +271,9 @@ const template = (code: string, from: number, emit: Emit, tag: string, jsx: bool
       } else if (code.startsWith('${', i)) {
         flush();
         emit('${', 'p');
-        i = script(code, i + 2, emit, true, jsx);
+        const start = i + 2;
+        i = script(code, start, emit, true, jsx);
+        emit.part?.('ts', start, i);
         if (code[i] === '}') {
           emit('}', 'p');
           i++;
@@ -281,6 +287,7 @@ const template = (code: string, from: number, emit: Emit, tag: string, jsx: bool
   const embedded: Embedded = { read, stop: (index) => code[index] === '`' };
   const reader = tag === 'html' ? markup : tag === 'css' ? styles : undefined;
   const end = reader ? reader(code, from, emit, embedded) : read(from, embedded.stop, 's');
+  if (reader) emit.part?.(tag, from, end);
   if (code[end] !== '`') return end;
   emit('`', 's');
   return end + 1;
@@ -363,6 +370,7 @@ const markup = (code: string, from: number, emit: Emit, options: MarkupOptions =
     if (raw) {
       const closing = code.indexOf(`</${raw}`, i);
       const inner = code.slice(i, closing === -1 ? undefined : closing);
+      emit.part?.(raw === 'style' ? 'css' : 'ts', i, i + inner.length);
       if (raw === 'style') styles(inner, 0, emit);
       else script(inner, 0, emit);
       i += inner.length;
@@ -475,4 +483,16 @@ export const pieces = (code: string, language: string): Piece[] => {
     else if (text) result.push([text, kind]);
   });
   return result;
+};
+
+/** The language at a place: CSS in css`…`, HTML in html`…`, and TypeScript again in the ${…} of either */
+export const languageAt = (code: string, language: string, position: number): string => {
+  let found = { language, size: Infinity };
+  const read: Emit = Object.assign(() => undefined, {
+    part: (name: string, from: number, to: number) => {
+      if (from <= position && position <= to && to - from < found.size) found = { language: name, size: to - from };
+    },
+  });
+  LANGUAGES[language]?.(code, read);
+  return found.language;
 };

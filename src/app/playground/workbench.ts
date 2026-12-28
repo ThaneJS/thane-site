@@ -21,6 +21,7 @@ export interface LogLine {
   text: string;
 }
 
+export type Target = Place | { file: string; line: number; column: number };
 export type Storage = Record<'localStorage' | 'sessionStorage', Record<string, string>>;
 
 /** A build that worked, and how the open page gets it: `null` starts the page again */
@@ -39,9 +40,7 @@ export interface Workbench {
   /** Whether the files are other than the project came with */
   edited: ReadonlySignal<boolean>;
   /** A place to show in the editor. A new object each time, so that the same place can be asked for again */
-  target: Signal<Place | { file: string; line: number; column: number } | null>;
-  /** Goes up when files changed from outside the editor */
-  replaced: ReadonlySignal<number>;
+  target: ReadonlySignal<Target | null>;
 
   build: ReadonlySignal<Build | undefined>;
   /** The newest result, also of a build that failed */
@@ -65,6 +64,8 @@ export interface Workbench {
   storage: { current: Storage };
 
   open: (file: string) => void;
+  /** Opens the file of a place and shows it there */
+  go: (place: Target) => void;
   close: (file: string) => void;
   write: (file: string, text: string) => void;
   /** Puts in other files in the place of all */
@@ -105,8 +106,7 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
   const files = signal<Files>(start);
   const active = signal(first(start));
   const tabs = signal<string[]>([first(start)]);
-  const target = signal<Place | { file: string; line: number; column: number } | null>(null);
-  const replaced = signal(0);
+  const target = signal<Target | null>(null);
   const edited = computed(() => !same(files(), project.files));
 
   // ---- Building
@@ -211,7 +211,6 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
       const open = tabs().filter((name) => name in next);
       tabs(open.length > 0 ? open : [first(next)]);
       if (!(active() in next)) active(tabs()[0]!);
-      replaced(replaced() + 1);
     });
 
   return {
@@ -221,7 +220,6 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
     active,
     edited,
     target,
-    replaced,
     build,
     result: () => latest()?.result,
     isBuilding: () => latest.loading(),
@@ -236,6 +234,11 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
     log,
     storage,
     open,
+    go: (place) =>
+      batch(() => {
+        open(place.file);
+        target(place);
+      }),
     close: (file) => {
       const all = tabs();
       const at = all.indexOf(file);

@@ -102,7 +102,7 @@ h1 {
   min-width: 0;
   min-height: 0;
 }
-.code > code-editor {
+.code > bench-editor {
   flex: 1;
 }
 .tabs {

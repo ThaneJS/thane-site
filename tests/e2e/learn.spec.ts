@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { editorOf } from './editor.js';
 
 test('a step: its code, its answer and the way on', async ({ page }) => {
   await page.goto('/learn');
@@ -6,13 +7,13 @@ test('a step: its code, its answer and the way on', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Let a value change' })).toBeVisible();
   const app = page.frameLocator('.stage iframe');
   await expect(app.locator('body')).not.toBeEmpty({ timeout: 25_000 });
-  const code = page.locator('.cm-content');
-  const start = await code.innerText();
+  const code = editorOf(page);
+  const start = await code.inputValue();
   await page.getByRole('button', { name: 'Show the answer' }).click();
-  await expect.poll(() => code.innerText()).not.toBe(start);
+  await expect.poll(() => code.inputValue()).not.toBe(start);
   await expect(app.getByRole('button').first()).toBeVisible();
   await page.getByRole('button', { name: 'Back to my code' }).click();
-  await expect.poll(() => code.innerText()).toBe(start);
+  await expect.poll(() => code.inputValue()).toBe(start);
 
   const next = page.getByRole('link', { name: 'Next', exact: true });
   const title = await next.getAttribute('title');

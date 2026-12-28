@@ -1,0 +1,49 @@
+:host {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  display: block;
+  width: max-content;
+  max-width: min(620px, 90vw);
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  scrollbar-width: thin;
+}
+.problem {
+  padding: 8px 12px;
+  border-left: 3px solid var(--danger);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.warning {
+  border-left-color: var(--warning);
+}
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fix {
+  color: var(--text-muted);
+}
+p.fix {
+  margin: 6px 0;
+}
+a {
+  color: var(--brand-text);
+}
+pre {
+  margin: 0;
+  padding: 8px 12px;
+  font: 13px / 1.5 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.problem + pre {
+  border-top: 1px solid var(--border);
+}

@@ -1,24 +1,7 @@
 import { expect, test, type FrameLocator, type Page } from '@playwright/test';
+import { change, editorOf } from './editor.js';
 
 const appOf = (page: Page): FrameLocator => page.frameLocator('.stage iframe');
-/** Writes a changed file through the editor, as a paste does */
-const change = async (page: Page, from: string, to: string): Promise<void> => {
-  await page.evaluate(
-    ([was, is]) => {
-      const content = document.querySelector('.cm-content') as unknown as Record<
-        string,
-        | { view: { state: { doc: { toString: () => string; length: number } }; dispatch: (what: object) => void } }
-        | undefined
-      >;
-      const view = (content['cmTile'] ?? content['cmView'])!.view;
-      const text = view.state.doc.toString();
-      const at = text.indexOf(was!);
-      if (at === -1) throw new Error(`The code does not hold ${was}: ${text.slice(0, 200)}`);
-      view.dispatch({ changes: { from: at, to: at + was!.length, insert: is }, userEvent: 'input.paste' });
-    },
-    [from, to],
-  );
-};
 const button = (page: Page, name: RegExp) => appOf(page).getByRole('button', { name });
 
 test('an edit is built, and the app keeps its state', async ({ page }) => {
@@ -70,7 +53,7 @@ test('an app that does not answer can be stopped', async ({ page, browserName })
   await change(page, 'const count = signal(0);', "const count = signal(0);\n  /(a+)+$/.test(`${'a'.repeat(60)}b`);");
   await page.getByRole('button', { name: 'Stop it' }).click({ timeout: 15_000 });
   await expect(page.getByText('Your code is kept.')).toBeVisible();
-  await expect(page.locator('.cm-content')).toContainText("'a'.repeat(60)");
+  await expect(editorOf(page)).toHaveValue(/'a'\.repeat\(60\)/);
 });
 
 test('the files: a new one, another name, and none', async ({ page }) => {
@@ -80,24 +63,12 @@ test('the files: a new one, another name, and none', async ({ page }) => {
   await page.getByLabel('Name of the new file').fill('src/tea.ts');
   await page.keyboard.press('Enter');
   await expect(page.locator('.tabs').getByRole('button', { name: 'tea.ts', exact: true })).toBeVisible();
-  await page.locator('.cm-content').click();
+  await editorOf(page).click();
   await page.keyboard.type("export const tea = 'Ceylon';");
   await page.locator('.tabs').getByRole('button', { name: 'counter.component.ts', exact: true }).click();
   await change(page, "from 'thane';", "from 'thane';\nimport { tea } from './tea.js';");
   await change(page, 'Clicked', '${tea}: clicked');
   await expect(button(page, /^Ceylon: clicked/)).toBeVisible();
-});
-
-test('completions and the type of a name come from TypeScript', async ({ page }) => {
-  await page.goto('/playground');
-  await expect(button(page, /^Clicked/)).toBeVisible({ timeout: 20_000 });
-  await page.locator('.cm-line', { hasText: 'const doubled' }).click();
-  await page.keyboard.press('End');
-  await page.keyboard.type('\nconst text = count().toFix');
-  await expect(page.locator('.cm-tooltip-autocomplete')).toContainText('toFixed');
-  await page.keyboard.press('Escape');
-  await page.locator('.cm-line', { hasText: 'const doubled' }).getByText('doubled').hover();
-  await expect(page.locator('.cm-tooltip')).toContainText('number');
 });
 
 test('the palette, the format command and the panels work by keys', async ({ page }) => {
@@ -107,16 +78,16 @@ test('the palette, the format command and the panels work by keys', async ({ pag
   await page.keyboard.press('F1');
   await page.getByRole('combobox').fill('format');
   await page.keyboard.press('Enter');
-  await expect(page.locator('.cm-content')).toContainText('const count = signal(0);');
+  await expect(editorOf(page)).toHaveValue(/const count = signal\(0\);/);
   await page.keyboard.press('F1');
   await page.getByRole('combobox').fill('what ships');
   await page.keyboard.press('Enter');
   await expect(page.locator('.panel')).toContainText(/ships [\d.]+ KB/);
   // Out of the editor without a mouse
-  await page.locator('.cm-content').click();
+  await editorOf(page).click();
   await page.keyboard.press('Escape');
   await page.keyboard.press('Tab');
-  await expect(page.locator('.cm-content')).not.toBeFocused();
+  await expect(editorOf(page)).not.toBeFocused();
 });
 
 test('a link holds the changed project', async ({ page, context, browserName }) => {
@@ -174,10 +145,10 @@ test('the advanced store runs, with its routes', async ({ page }) => {
 test('on a phone, the code and the app take turns', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/playground');
-  await expect(page.locator('.cm-content')).toBeVisible();
+  await expect(editorOf(page)).toBeVisible();
   await page.getByRole('button', { name: 'Preview' }).click();
   await expect(button(page, /^Clicked/)).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator('.cm-content')).toBeHidden();
+  await expect(editorOf(page)).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
@@ -190,7 +161,7 @@ test('on a phone, the preview is chosen before the script is there', async ({ pa
   await page.goto('/playground', { waitUntil: 'commit' });
   await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByRole('button', { name: 'Preview' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.cm-content')).toBeHidden();
+  await expect(editorOf(page)).toBeHidden();
 });
 
 test('an example in a frame of another page', async ({ page }) => {

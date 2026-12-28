@@ -21,7 +21,7 @@ export const ProblemList = defineComponent<ProblemListProps>(({ props }) => {
     })),
   );
   const show = ({ file, line, column }: Problem) => {
-    if (file) props.bench.target({ file, line: line ?? 1, column: column ?? 1 });
+    if (file) props.bench.go({ file, line: line ?? 1, column: column ?? 1 });
   };
 
   return {

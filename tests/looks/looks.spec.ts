@@ -32,7 +32,7 @@ for (const scheme of ['dark', 'light'] as const)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         const tool = name === 'playground' || name === 'lesson';
         if (tool) {
-          await page.locator('.cm-content').waitFor({ state: 'attached' });
+          await page.locator('code-editor textarea').waitFor({ state: 'attached' });
           await page.locator('.stage .note').first().waitFor({ state: 'hidden', timeout: 20_000 });
         }
         // Its first example loads a list, which is in view from a tablet's width on
