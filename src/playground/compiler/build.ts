@@ -1,10 +1,11 @@
 /**
  * Bundles the playground's compiler: Thane's own, from `node_modules/thane/dist/compiler`, with Node's modules and
- * its TypeScript module replaced by what a worker has. The compiler's source is not copied or changed on disk.
+ * its TypeScript replaced by what a worker has (`typescript/standin.ts`). The compiler's source is not copied or changed.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { BunPlugin } from 'bun';
+import { cutTypeScript, libraries } from './typescript/cut.js';
 
 const here = import.meta.dir;
 const site = resolve(here, '..', '..', '..');
@@ -19,15 +20,25 @@ const SHIMS: Record<string, string> = {
   'node:module': 'node',
 };
 
-/** Replaces `from` once, and says so when the compiler's text has moved on */
-const replaceOnce = (text: string, from: string | RegExp, to: string, what: string): string => {
-  const next = text.replace(from, () => to);
-  if (next === text)
-    throw new Error(
-      `Thane's typescript.js has changed: ${what} was not found. Look at src/playground/compiler/build.ts.`,
-    );
-  return next;
+/** The guards that TypeScript 7 has under another name, with what TypeScript 6 has for each */
+const RENAMED: Record<string, string> = {
+  isClassLikeDeclaration: 'isClassLike',
+  isParameterDeclaration: 'isParameter',
+  isPropertySignatureDeclaration: 'isPropertySignature',
+  isSignatureDeclaration: 'isFunctionLike',
+  isStringLiteralLikeNode: 'isStringLiteralLike',
+  isTypeAssertion: 'isTypeAssertionExpression',
 };
+/** `typescript/ast` for all of the compiler: a name that TypeScript 6 has not got fails the bundling */
+const syntaxTree = `
+import { SyntaxKind } from 'typescript-6';
+export * from 'typescript-6';
+export { ${Object.entries(RENAMED)
+  .map(([name, known]) => `${known} as ${name}`)
+  .join(', ')} } from 'typescript-6';
+export const isTemplateLiteralLikeNode = ({ kind }) =>
+  kind === SyntaxKind.TemplateHead || kind === SyntaxKind.TemplateMiddle || kind === SyntaxKind.TemplateTail;
+`;
 
 export const compilerPlugin: BunPlugin = {
   name: 'thane-in-a-worker',
@@ -38,34 +49,18 @@ export const compilerPlugin: BunPlugin = {
       return { path: join(here, 'shims', `${shim}.ts`) };
     });
     build.onResolve({ filter: /^thane-compiler\// }, ({ path }) => ({ path: join(compiler, path.slice(15)) }));
-    build.onResolve({ filter: /^typescript(\/|$)/ }, ({ path }) => ({
-      path: Bun.resolveSync(path, site),
+    const standin = join(here, 'typescript', 'standin.ts');
+    build.onResolve({ filter: /^typescript\/sync$/ }, () => ({ path: standin }));
+    build.onResolve({ filter: /^typescript\/ast$/ }, () => ({ path: 'ast', namespace: 'typescript' }));
+    build.onResolve({ filter: /^typescript-6$/ }, () => ({ path: 'cut', namespace: 'typescript' }));
+    build.onLoad({ filter: /./, namespace: 'typescript' }, ({ path }) => ({
+      contents: path === 'cut' ? cutTypeScript() : syntaxTree,
+      loader: 'js',
     }));
-    build.onLoad({ filter: /[\\/]dist[\\/]compiler[\\/]typescript\.js$/ }, ({ path }) => {
-      let text = readFileSync(path, 'utf8');
-      text = replaceOnce(
-        text,
-        /import \{ openTransport \} from '[^']*';/,
-        `import { startTypeScript, changedFiles } from ${JSON.stringify(join(here, 'typescript-host.ts'))};`,
-        'the transport',
-      );
-      text = replaceOnce(text, /const start = \(\) =>[\s\S]*?;\n/, 'const start = startTypeScript;\n', '`start`');
-      text = replaceOnce(
-        text,
-        'fileNotifications: { invalidateAll: true }',
-        'fileNotifications: changedFiles()',
-        'the snapshot',
-      );
-      // The program before is let go when the next one has been made from it
-      text = replaceOnce(
-        text,
-        'end: () => snapshot.dispose()',
-        'end: () => { held?.dispose(); held = snapshot; }',
-        '`end`',
-      );
-      text += `\nlet held;\nexport const transpile = (fileName, text) => ask((api) => api.transpileModule(text, { fileName, compilerOptions: { target: 99, module: 99, verbatimModuleSyntax: true } }).outputText);\nexport const askTypeScript = ask;\n`;
-      return { contents: text, loader: 'js' };
-    });
+    build.onLoad({ filter: /[\\/]dist[\\/]compiler[\\/]typescript\.js$/ }, () => ({
+      contents: `export * from ${JSON.stringify(standin)};`,
+      loader: 'js',
+    }));
   },
 };
 
@@ -84,6 +79,7 @@ export const packageFiles = (): Record<string, string> => {
   }
   const { name, version, exports } = JSON.parse(readFileSync(join(thane, 'package.json'), 'utf8'));
   files['/app/node_modules/thane/package.json'] = JSON.stringify({ name, version, type: 'module', exports });
+  for (const [name, text] of Object.entries(libraries())) files[`/typescript/${name}`] = text;
   return files;
 };
 

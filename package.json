@@ -39,7 +39,6 @@
     "@codemirror/view": "6.44.5",
     "@lezer/common": "1.5.7",
     "@lezer/highlight": "1.2.5",
-    "@typescript/typescript-wasip1-wasm": "7.1.2",
     "thane": "0.4.0",
     "typescript": "7.1.2"
   },
@@ -51,6 +50,7 @@
     "@types/bun": "1.5.0",
     "marked": "18.4.4",
     "prettier": "3.9.6",
-    "shiki": "4.8.2"
+    "shiki": "4.8.2",
+    "typescript-6": "npm:typescript@6.0.3"
   }
 }

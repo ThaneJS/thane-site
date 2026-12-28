@@ -5,9 +5,9 @@ import type { Example, Side } from './examples.js';
 import { SITE, WORK, cached, compilerHash, hash, write } from './paths.js';
 
 interface Compiler {
-  load: (wasm: ArrayBuffer, files: Record<string, string>) => Promise<void>;
+  load: (files: Record<string, string>) => void;
   compile: Compile;
-  complete: (file: string, text: string, position: number, trigger?: string) => Completion[];
+  complete: (file: string, text: string, position: number) => Completion[];
   describe: (file: string, text: string, position: number) => Description | null;
 }
 let loading: Promise<Compiler> | undefined;
@@ -19,8 +19,7 @@ export const playgroundCompiler = (): Promise<Compiler> =>
     const file = `${WORK}/compiler/in-bun.js`;
     write(file, await bundleModule('in-bun.ts', false));
     const made = (await import(file)) as Compiler;
-    const wasm = await Bun.file(`${SITE}/node_modules/@typescript/typescript-wasip1-wasm/lib/tsc.wasm`).arrayBuffer();
-    await made.load(wasm, packageFiles());
+    made.load(packageFiles());
     return made;
   })());
 

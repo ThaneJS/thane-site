@@ -28,8 +28,6 @@ export interface CompileOptions {
 export interface CompileStats {
   /** Milliseconds the build took */
   ms: number;
-  /** The memory that TypeScript holds, in bytes: it only grows */
-  memory?: number;
   /** Bytes of the project's compiled modules, and the same after gzip */
   bytes?: number;
   gzip?: number;
@@ -57,11 +55,22 @@ export type Compile = (files: Record<string, string>, options?: CompileOptions) 
 
 export interface Completion {
   name: string;
-  /** TypeScript's number for the kind of thing it is */
-  kind: number | undefined;
-  detail: string | undefined;
-  insert: string | undefined;
-  sort: string | undefined;
+  /** What sort of thing it is: the editor shows a sign for each */
+  kind:
+    | 'variable'
+    | 'constant'
+    | 'function'
+    | 'method'
+    | 'property'
+    | 'class'
+    | 'interface'
+    | 'type'
+    | 'enum'
+    | 'namespace'
+    | 'keyword'
+    | 'text';
+  /** Of the project or of the value that is asked: listed before what the browser has */
+  near: boolean;
 }
 
 export interface Description {
@@ -84,10 +93,10 @@ export interface Shipped {
 
 /** The questions of the interface, and what each is answered with */
 export interface Questions {
-  load: { put: { typescript: string; files: Record<string, string> }; get: true };
+  load: { put: { files: Record<string, string> }; get: true };
   compile: { put: { files: Record<string, string>; options?: CompileOptions }; get: CompileResult };
   ship: { put: { files: Record<string, string> }; get: Shipped | null };
-  complete: { put: { file: string; text: string; position: number; trigger?: string | undefined }; get: Completion[] };
+  complete: { put: { file: string; text: string; position: number }; get: Completion[] };
   describe: { put: { file: string; text: string; position: number }; get: Description | null };
   definition: { put: { file: string; text: string; position: number }; get: Place | null };
 }

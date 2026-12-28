@@ -1,7 +1,4 @@
-/**
- * `node:fs` for a worker: files in memory. What is written here is written into TypeScript's own file system as
- * well (`onWrite`), so both read one project.
- */
+/** `node:fs` for a worker: files in memory, for Thane's compiler and for TypeScript */
 import { dirname, resolve } from './path.js';
 
 interface Entry {
@@ -11,12 +8,6 @@ interface Entry {
 
 const files = new Map<string, Entry>();
 let clock = 1;
-let onWrite: (path: string, text: string | null) => void = () => undefined;
-
-/** Tell `listener` of each file that is written or, with null, removed */
-export const listen = (listener: typeof onWrite): void => {
-  onWrite = listener;
-};
 
 const missing = (path: string): Error =>
   Object.assign(new Error(`ENOENT: no such file, open '${path}'`), { code: 'ENOENT' });
@@ -38,15 +29,12 @@ export const writeFileSync = (path: string, text: string): void => {
   const name = resolve(path);
   if (files.get(name)?.text === text) return;
   files.set(name, { text, mtimeMs: clock++ });
-  onWrite(name, text);
 };
 
 export const rmSync = (path: string): void => {
   const name = resolve(path);
   for (const file of [...files.keys()]) {
-    if (file !== name && !file.startsWith(`${name}/`)) continue;
-    files.delete(file);
-    onWrite(file, null);
+    if (file === name || file.startsWith(`${name}/`)) files.delete(file);
   }
 };
 
@@ -91,6 +79,18 @@ export const readdirSync = (path: string, options?: { withFileTypes?: boolean })
 };
 
 export const watch = () => ({ close: () => undefined });
+
+/** The text of a file, and undefined where there is none */
+export const textOf = (path: string): string | undefined => files.get(resolve(path))?.text;
+
+/** What a folder holds, and undefined where there is none */
+export const entriesOf = (path: string): { files: string[]; directories: string[] } | undefined => {
+  if (!isFolder(resolve(path))) return undefined;
+  const entries = readdirSync(path, { withFileTypes: true }) as { name: string; isFile: () => boolean }[];
+  const names = (isFile: boolean): string[] =>
+    entries.filter((entry) => entry.isFile() === isFile).map(({ name }) => name);
+  return { files: names(true), directories: names(false) };
+};
 
 /** Every file below a folder, by its path */
 export const filesBelow = (folder: string): string[] =>
