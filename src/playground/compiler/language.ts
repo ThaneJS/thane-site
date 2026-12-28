@@ -86,7 +86,7 @@ const keysAt = (checker: ts.TypeChecker, node: ts.ObjectLiteralExpression): ts.S
   const keys = expectedTypes(checker, node)
     .map((type) => checker.getNonNullableType(type))
     .flatMap((type) => (type.flags & ts.TypeFlags.Union ? (type as ts.UnionType).types : [type]))
-    .filter((type) => (type.flags & VALUES) === 0)
+    .filter((type) => (type.flags & VALUES) === 0 && !checker.isArrayLikeType(type))
     .flatMap((type) => checker.getPropertiesOfType(checker.getApparentType(type)));
   return [...new Map(keys.map((key) => [key.escapedName, key])).values()];
 };

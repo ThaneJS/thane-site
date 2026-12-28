@@ -5,6 +5,7 @@
     "playground": { "script": 60, "css": 25, "html": 15 }
   },
   "island": 15,
+  "compiler": 900,
   "fonts": 60,
   "image": 300,
   "playgroundParts": {}

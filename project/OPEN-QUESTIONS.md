@@ -14,9 +14,9 @@ says what the default is and where to change it.
 
 | Question | Default | Why |
 | --- | --- | --- |
-| **Compiler in the browser** | It runs there. The compiler's own source is built for a web worker, with the WebAssembly build of TypeScript for the type check. No service is needed | See [DECISIONS.md](DECISIONS.md) |
-| **Dependencies** | The list in [DEPENDENCIES.md](DEPENDENCIES.md) | Nothing third-party is loaded outside the editor and the playground |
-| **Editor** | CodeMirror 6 | See [DECISIONS.md](DECISIONS.md) |
+| **Compiler in the browser** | It runs there. The compiler's own source is built for a web worker, with TypeScript 6 in JavaScript for the type check. No service is needed | See [DECISIONS.md](DECISIONS.md) |
+| **Dependencies** | The list in [DEPENDENCIES.md](DEPENDENCIES.md) | Nothing third-party is loaded outside the playground, and there only TypeScript and Prettier |
+| **Editor** | A component of the site, `src/app/editor/` | See [DECISIONS.md](DECISIONS.md) |
 | **Frameworks to compare** | React, Vue, Svelte, Solid, Angular and Ripple, one page each | The six that the spec reviewed |
 | **Usage numbers** | None. No script and no counter | The site says that it loads nothing from elsewhere |
 | **AI crawlers** | All allowed, in `robots.txt` | The spec proposed it |

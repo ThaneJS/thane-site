@@ -46,7 +46,7 @@ It is a gate in the plain sense: nothing goes out while it is closed. GitHub run
 2. **Add the pages that nobody writes by hand.** They are in `lib/generators/`: a page for each error code, each group of
    rules, each example and each chart, the release notes, and the lists that other pages show.
 3. **Turn Markdown into pages.** `markdown.ts` does the text, and `directives.ts` the lines that start with `::`, such as
-   `::live counter`. `highlight.ts` colours the code, `windows.ts` makes the code windows, and `prose.ts` checks the
+   `::live counter`. `highlight.ts` colours the code with the editor's own reader, `windows.ts` makes the code windows, and `prose.ts` checks the
    writing.
 4. **Write the files beside the pages.** They are in `lib/output/`:
 

@@ -19,8 +19,8 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 | `content/tutorial/` | The steps of Learn: a task, the files to start from, and the answer |
 | `content/data/` | Every figure on the site, with its source, its date and how it was measured |
 | `content/thane/` | Thane's own changelog, error codes and rules, which some pages are made from. A script fetches them |
-| `src/app/` | The app: layout, search, code windows, charts, the tutorial and the pages of the playground |
-| `src/playground/` | What runs beside the app in the playground: the compiler in a web worker, the editor, and the frame of the preview |
+| `src/app/` | The app: layout, search, code windows, charts, the code editor, the tutorial and the pages of the playground |
+| `src/playground/` | What runs beside the app in the playground: the compiler in a web worker, and the frame of the preview |
 | `src/styles/`, `src/static/` | The site's CSS, and the files that are copied as they are: the logo, the icons, the pictures |
 | `scripts/` | The build, the checks and the development server. [scripts/README.md](scripts/README.md) explains each |
 | `tests/` | `unit`, `built` (over `dist/`), `e2e` (three browsers), `looks` (pictures) and `apps` (the stores) |

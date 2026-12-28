@@ -7,16 +7,35 @@ What was chosen where the spec left a choice, and why.
 The spec names this as the largest risk and asks for a spike. It worked, and there is no compile service.
 
 - Thane's own compiler, from the package, is bundled for a web worker (`src/playground/compiler/build.ts`). What it takes from
-  the machine is replaced: the file system by a map of files, and the native TypeScript by the WebAssembly build of the same
-  version, 7.1.2. Bun's bundler is left out: each file stays a module, and an import map joins them.
+  the machine is replaced: the file system by a map of files, and the native TypeScript by TypeScript 6 in JavaScript.
+  Bun's bundler is left out: each file stays a module, and an import map joins them.
 - It satisfies one function, `compile(files, options)`, in `src/playground/compiler/contract.ts`. The page does not know where
   that runs, so a service could take its place.
 - `src/playground/compiler/in-bun.ts` runs the same build in Bun. `tests/built/playground.test.ts` builds every live example
   with it, so each one that a page shows opens in the playground.
-- The cost is the first visit: TypeScript is 13 MB and does not get smaller by compression. It is loaded once, on the
-  playground and when a visitor presses "Edit", and kept by the browser. The page can be read and the code seen meanwhile.
-  Without the type check it would be 0.2 MB, and half of what Thane promises would be missing.
-- The memory of the worker was followed over sixty builds and stays level, at about 118 MB.
+- The cost is the first visit: 0.7 MB, of which TypeScript is 0.4. It is loaded once, on the playground and when a visitor
+  presses "Edit", and kept by the browser. The page can be read and the code seen meanwhile.
+
+### TypeScript 6 in JavaScript, and not 7 in WebAssembly
+
+Thane builds with TypeScript 7, a native program. Its WebAssembly build is a download of 13 MB, and a compiler in a worker
+starts after it. The three ways that were measured, each compressed:
+
+| | Download of TypeScript | What is lost |
+| --- | --- | --- |
+| TypeScript 7 in WebAssembly | 13.4 MB | Nothing |
+| TypeScript 6 in JavaScript, cut down | 0.42 MB | Nothing in a project that builds: see below |
+| Only its parser, which Thane reads code with | 0.16 MB | Every type error, the rules of Thane that ask for a type, and the completions |
+
+Other playgrounds are small because they leave the type check out (Solid, Svelte and Preact) or load it from another site
+(Vue, with TypeScript 6 in JavaScript as well). Here the check is what the page is there to show.
+
+- `typescript/cut.ts` takes TypeScript's source apart and keeps the parser, the checker and the printer.
+  `typescript/standin.ts` answers what Thane's compiler asks TypeScript 7, in the same shapes.
+- Both versions said the same of 855 projects: every example, every lesson and each with mistakes put in. Of 600 broken at
+  random places, 58 had fewer follow-on errors, and one had another wording.
+- Version 6 is the last in JavaScript. When Thane uses something that only a later TypeScript has, the choice is to be made
+  again.
 
 ## Thane comes from npm
 
@@ -25,11 +44,27 @@ not in its package: the changelog, the error codes and the reactivity rules. `co
 tag of that release, with the lines the "Source" links lead to. They are files of this repository, so that a build needs no
 network, and a change in them is seen in the diff. `bun run check` fails when they are of another version than the package.
 
-## CodeMirror 6, and not Monaco
+## An editor of our own
 
-Monaco looks more like VS Code, is larger, and has weak support for phones. Its main gift is a TypeScript service, and the
-playground has TypeScript in memory already, in the version Thane uses: completions, the types of names and "go to
-definition" come from there. CodeMirror is smaller, works on phones and with screen readers, and takes the site's colours.
+`src/app/editor/` is one component, `CodeEditor`, written with Thane. The page's own text field has the text, the cursor and
+the keyboard, with its letters transparent, and the same code lies under it in its colours. So typing, touch, input methods
+and screen readers work as in any field, and the component adds what a code needs: indenting, brackets, several cursors,
+folds, search, problems, and completions from the TypeScript that the playground has in memory.
+
+CodeMirror 6 was here before, and it was good. It was 21 packages and a download of 183 KB, where the editor, with the rest
+of the playground's page, is now 31. It looks and works the same, down to the keys.
+
+- A field has one selection. The others are drawn, and a key that writes at several places is handled by the editor.
+- Each change makes a new history step, or joins the last, as the browser's own undo does not know the brackets that the
+  editor adds.
+- In a long file only the rows near the view are on the page. When lines wrap, all are, as their heights are not known.
+- A letter in a file of 280 lines takes 6 ms of work, and took 5 with CodeMirror. In one of 2,300 it is 24 to 5: the whole text is read again for its colours each time. No file here is near that.
+
+## One reader for colours
+
+`src/app/editor/highlight.ts` colours the code of the pages when the site is built, and the code in the editor as someone types.
+It knows the languages that the site shows. Shiki, which it replaced, brought 45 packages. A language that a page needs and it
+does not know is a list of patterns there.
 
 ## Previews run in a frame with an origin of its own
 

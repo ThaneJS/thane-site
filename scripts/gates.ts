@@ -18,6 +18,8 @@ interface Budget {
 interface Budgets {
   pages: { docs: Budget; home: Budget; playground: Budget };
   island: number;
+  /** What the playground loads to build and to check types */
+  compiler: number;
   fonts: number;
   image: number;
   playgroundParts: Record<string, number>;
@@ -190,6 +192,13 @@ for (const name of files.filter((one) => /^[\w-]+\.component-\w+\.js$/.test(one)
     scripts.weigh([...first, name]) - shared,
     budgets.playgroundParts[name.split('.')[0]!] ?? budgets.island,
   );
+over(
+  "The playground's compiler",
+  files
+    .filter((name) => /^playground\/[^/]+$/.test(name))
+    .reduce((sum, name) => sum + gzip(readFileSync(`${DIST}/${name}`)), 0),
+  budgets.compiler,
+);
 over(
   'The fonts together',
   files.filter((name) => name.startsWith('fonts/')).reduce((sum, name) => sum + statSync(`${DIST}/${name}`).size, 0),
