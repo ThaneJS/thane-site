@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 /** The site's folder, with forward slashes */
@@ -23,21 +23,24 @@ export const thanePackage: { name: string; version: string; description: string 
 export const read = (file: string): string => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 export const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
 
+const written = new Set<string>();
+
+/** Writes a file, unless it holds this already: a watcher sees no change where there is none */
 export const write = (file: string, content: string | Uint8Array): void => {
+  written.add(resolve(file));
+  const bytes = Buffer.from(content);
+  if (statSync(file, { throwIfNoEntry: false })?.size === bytes.length && readFileSync(file).equals(bytes)) return;
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, content);
+  writeFileSync(file, bytes);
 };
 
-/** Writes a file when its content is another, so that a watcher sees no change where there is none */
-export const writeIfChanged = (file: string, content: string): boolean => {
-  if (existsSync(file) && readFileSync(file, 'utf8') === content) return false;
-  write(file, content);
-  return true;
-};
-
-export const emptyFolder = (folder: string): void => {
-  rmSync(folder, { recursive: true, force: true });
-  mkdirSync(folder, { recursive: true });
+/**
+ * Takes the files out of a folder that this run did not write: those of a page that is gone. It is done last, and the
+ * folder is not emptied first, as `bun run dev` serves it meanwhile.
+ */
+export const removeOthers = (folder: string): void => {
+  for (const file of new Bun.Glob('**/*').scanSync({ cwd: folder, absolute: true, dot: true }))
+    if (!written.has(resolve(file))) rmSync(file);
 };
 
 export const hash = (...parts: (string | Uint8Array)[]): string => {

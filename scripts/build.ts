@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { moduleAddress } from './lib/directives.js';
-import { DIST, write } from './lib/paths.js';
+import { DIST, PUBLIC, removeOthers, write } from './lib/paths.js';
 import { buildPages, changedDays, writePublic } from './lib/output/public.js';
 import { pageHead } from './lib/output/heads.js';
 import { openPages } from './lib/output/open-pages.js';
@@ -53,6 +53,7 @@ problems.length = 0;
 
 const changed = changedDays();
 problems.push(...(await writePublic(loaded, built)).problems);
+removeOthers(PUBLIC);
 say('Files beside the pages');
 
 await buildApp();

@@ -1,7 +1,7 @@
 /** Runs Thane's own build over the app */
 import { readFileSync, rmSync } from 'node:fs';
 import { site } from '../../../site.config.js';
-import { DIST, PUBLIC, SITE, THANE_CLI, WORK, cached, read, thanePackage, write, writeIfChanged } from '../paths.js';
+import { DIST, PUBLIC, SITE, THANE_CLI, WORK, cached, read, thanePackage, write } from '../paths.js';
 import { inlineScript } from './assets.js';
 import { COMMON_HEAD } from './heads.js';
 
@@ -34,7 +34,7 @@ export const appEnvironment = async (): Promise<Record<string, string>> => ({
 export const HTML = `${WORK}/index.html`;
 export const writeEntryPage = async (): Promise<void> => {
   const script = await inlineScript();
-  writeIfChanged(
+  write(
     HTML,
     read(`${SITE}/src/index.html`)
       .replace('<!--common-->', COMMON_HEAD)

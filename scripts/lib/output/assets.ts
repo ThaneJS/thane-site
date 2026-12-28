@@ -1,5 +1,5 @@
 /** The files of the site that are no pages: styles, fonts, icons, the examples' modules */
-import { cpSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { site } from '../../../site.config.js';
 import { moduleAddress } from '../directives.js';
 import type { Example } from '../examples.js';
@@ -7,7 +7,7 @@ import { appIds } from '../apps.js';
 import { appOf } from '../generators/apps.js';
 import { iconStyles } from '../icons.js';
 import { zip } from '../../../src/app/services/zip.service.js';
-import { PUBLIC, SITE, WORK, hash, read, write, writeIfChanged } from '../paths.js';
+import { PUBLIC, SITE, WORK, hash, read, write } from '../paths.js';
 
 const FONTS = {
   'archivo.woff2': '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2',
@@ -48,12 +48,13 @@ export const inlineScript = async (): Promise<string> => {
 };
 
 export const writeAssets = async (): Promise<void> => {
-  writeIfChanged(`${PUBLIC}/site.css`, await siteStyles());
-  writeIfChanged(`${PUBLIC}/example.css`, await exampleStyles());
+  write(`${PUBLIC}/site.css`, await siteStyles());
+  write(`${PUBLIC}/example.css`, await exampleStyles());
   for (const [name, from] of Object.entries(FONTS)) {
     write(`${PUBLIC}/fonts/${name}`, readFileSync(`${SITE}/node_modules/${from}`));
   }
-  if (existsSync(`${SITE}/src/static`)) cpSync(`${SITE}/src/static`, PUBLIC, { recursive: true });
+  for (const name of new Bun.Glob('**/*').scanSync(`${SITE}/src/static`))
+    write(`${PUBLIC}/${name}`, readFileSync(`${SITE}/src/static/${name}`));
   write(
     `${PUBLIC}/manifest.webmanifest`,
     JSON.stringify({

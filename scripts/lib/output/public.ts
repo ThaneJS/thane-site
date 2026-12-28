@@ -1,5 +1,5 @@
 /** Everything beside the pages: `.build/public/` is copied to the root of the built site, and served by `bun run dev` */
-import { SITE, PUBLIC, emptyFolder, inTurns, write } from '../paths.js';
+import { SITE, PUBLIC, inTurns, write } from '../paths.js';
 import type { BuiltPage, Site } from '../site.js';
 import { writeApps, writeAssets, writeExamples } from './assets.js';
 import { writeData, writeFeeds, writeTexts } from './endpoints.js';
@@ -37,7 +37,6 @@ export const buildPages = async (loaded: Site): Promise<{ built: BuiltPage[]; pr
 
 export const writePublic = async (loaded: Site, built: BuiltPage[]): Promise<{ problems: string[] }> => {
   const problems: string[] = [];
-  emptyFolder(PUBLIC);
   await writeAssets();
   writeExamples(loaded.examples.values());
   await writeApps(problems);
