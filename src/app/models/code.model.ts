@@ -38,6 +38,8 @@ export interface CodeWindowData {
   sides: CodeSide[];
   run?: 'click';
   height?: number;
+  /** Long lines are wrapped from the start, where the window has little room */
+  wrapped?: boolean;
   /** It opens in the playground, and has a page of its own */
   shared?: boolean;
   /** What to call the way from the first side to the second */

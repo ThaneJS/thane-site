@@ -79,7 +79,7 @@ Each is a line of its own, with a blank line before and after.
 
 | Line | What it puts there |
 | --- | --- |
-| `::live <id>` | An example that runs, with its code |
+| `::live <id>` | An example that runs, with its code. `lines=wrapped` wraps its long lines from the start, for a narrow place |
 | `::error <id>` | Code the build refuses, what the build prints, and the fix |
 | `::change <id>` | Before and after, with the lines that differ marked, both running |
 | `::compare <id>` | The same thing in Thane and in other frameworks |

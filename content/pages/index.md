@@ -22,7 +22,7 @@ dlx thane init my-app
 
 </div><div class="hero-code">
 
-::live counter
+::live counter lines=wrapped
 
 </div></div></section>
 

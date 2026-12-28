@@ -27,7 +27,7 @@ export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
   const side = signal(0);
   const file = signal(0);
   const output = signal<Output>('result');
-  const wrapped = signal(false);
+  const wrapped = signal(data.wrapped ?? false);
   const folded = signal(true);
   const wanted = signal(data.run !== 'click');
 
@@ -271,6 +271,12 @@ export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
     `,
     onMount: () => {
       panes.el.replaceChildren(...code);
+      // The rest of a wrapped line starts further in than the line itself does
+      effect(() => {
+        if (!wrapped()) return;
+        for (const line of panes.el.querySelectorAll<HTMLElement>('.line'))
+          line.style.setProperty('--indent', String(Math.max(0, line.textContent.search(/\S/))));
+      });
       // The pane of the chosen file shows; the others stay in the page, for a reader without a script and a search
       effect(() => {
         const current = pane();

@@ -67,8 +67,9 @@
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: 40px clamp(32px, 4vw, 64px);
+  /* The code's longest line fits from the page's full width on */
+  grid-template-columns: minmax(0, 14fr) minmax(0, 19fr);
+  gap: 40px;
   align-items: center;
   padding-top: clamp(40px, 6vw, 84px);
 }
@@ -89,10 +90,13 @@
   margin-left: -4px;
 }
 .hero h1 {
-  font-size: clamp(3rem, 7.2vw, 5.9rem);
+  font-size: clamp(3rem, 6.9vw, 5.75rem);
   font-weight: 880;
   letter-spacing: -0.05em;
   line-height: 0.94;
+}
+.hero-code .window pre {
+  font-size: 0.8rem;
 }
 .eyebrow {
   display: block;
@@ -283,6 +287,10 @@
   .beside,
   .beside.even {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* Narrower than a window that puts the result beside the code */
+  .hero-code {
+    max-width: 760px;
   }
   .stat-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));

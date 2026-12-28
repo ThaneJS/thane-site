@@ -185,6 +185,31 @@ test('a wide page is not wider than a phone', async ({ page }) => {
   }
 });
 
+test('the home page is not wider than a phone when a link leads to it', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/docs');
+  await page.getByRole('banner').getByRole('link', { name: /home/i }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('If it builds, it updates.');
+  await expect(page.locator('.hero-code .window')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('the code on the home page is read without scrolling', async ({ page }) => {
+  await page.goto('/');
+  const code = page.locator('.hero-code .window pre:not([hidden])').first();
+  await expect(code).toBeVisible();
+  for (const width of [1440, 1280, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await code.evaluate((one) => one.scrollWidth - one.clientWidth), `at ${width}`).toBeLessThanOrEqual(0);
+  }
+  // No line is broken where there is room for it
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const heights = await code
+    .locator('.line')
+    .evaluateAll((all) => all.map((one) => one.getBoundingClientRect().height));
+  expect(new Set(heights.map(Math.round)).size).toBe(1);
+});
+
 test('the hosted store comes back after a reload', async ({ page }) => {
   await page.goto('/apps/basic-store/');
   await page.getByRole('link', { name: 'Espresso cup' }).first().click();

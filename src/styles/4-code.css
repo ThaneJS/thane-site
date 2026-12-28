@@ -122,6 +122,10 @@ span.file-tab {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
+/* A window whose script has not started yet: its long lines do not make the page wider */
+.code-window > pre {
+  overflow-x: auto;
+}
 .window pre:focus-visible {
   outline-offset: -2px;
 }
@@ -161,8 +165,9 @@ span.file-tab {
   width: 100%;
 }
 .window.wrapped .line {
-  padding-left: 48px;
-  text-indent: -48px;
+  --rest: calc(48px + (var(--indent, 0) + 2) * 1ch);
+  padding-left: var(--rest);
+  text-indent: calc(-1 * var(--rest));
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -403,7 +408,8 @@ pre.diagnostic-line {
   font-weight: 620;
   cursor: pointer;
 }
-.prompt pre {
+/* Also before its script has started: the text is as wide as the page then */
+.prompt-place pre {
   margin: 0;
   padding: 0 16px 16px;
   white-space: pre-wrap;

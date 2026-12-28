@@ -74,7 +74,7 @@ const windowSide = (example: Example, side: Side, marks: Record<string, Partial<
 /** An example as a window of the page */
 export const exampleWindow = async (
   example: Example,
-  options: { anchor?: string; kind?: CodeWindowData['kind'] } = {},
+  options: { anchor?: string; kind?: CodeWindowData['kind']; wrapped?: boolean } = {},
 ): Promise<string> => {
   const { meta, sides } = example;
   const kind = options.kind ?? meta.kind;
@@ -101,6 +101,7 @@ export const exampleWindow = async (
         : sides.map((side, index) => windowSide(example, side, marks[index]!)),
     ...(meta.run ? { run: meta.run } : {}),
     ...(meta.height ? { height: meta.height } : {}),
+    ...(options.wrapped ? { wrapped: true } : {}),
     shared: kind !== 'static',
   });
 };
@@ -148,7 +149,10 @@ export const runDirective = async (
         throw new Error(`${where}: \`::${name} ${argument}\`, and the example is one of kind "${kind}"`);
       }
       return {
-        html: await exampleWindow(example, { ...(name === 'static' ? { kind: 'static' } : {}) }),
+        html: await exampleWindow(example, {
+          ...(name === 'static' ? { kind: 'static' } : {}),
+          wrapped: options['lines'] === 'wrapped',
+        }),
         markdown: exampleMarkdown(example, name),
         text: `${example.meta.title}. ${example.meta.summary}`,
         anchors: [`example-${example.id}`],
