@@ -63,4 +63,4 @@ An effect that reads and writes one signal runs until it has nothing new to writ
 
 ::error thane435
 
-The other code that ends here is `THANE417`, for a setup variable that a template shows. Its fix names both ways out: a `computed()` if the value should follow, `untrack()` if once is meant.
+The other code that ends here is `THANE417`, for a setup variable that a template shows. Make it a `computed()` if the value should follow, and wrap the read in `untrack()` if once is meant.

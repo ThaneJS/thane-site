@@ -162,8 +162,10 @@
   },
   "THANE417": {
     "title": "a value read once in the setup",
-    "description": "A setup runs once, so const total = hours() * 45 keeps its first value. Make it a computed(), and read a prop where it is shown.",
+    "description": "A setup runs once, so const total = hours() * 45 keeps its first value. Make it a computed(), or wrap the read in untrack() if once is meant.",
     "keywords": [
+      "untrack",
+      "read a signal once",
       "component does not update",
       "value is stale",
       "destructured props",
