@@ -14,7 +14,7 @@ Every example on them has to compile with the real compiler. That is what these 
 | File | Command | What it does |
 | --- | --- | --- |
 | `dev.ts` | `bun run dev` | The site while you write. It runs Thane's dev server, and makes a page again when you save its text or its example |
-| `check.ts` | `bun run check` | Checks what was **written**, without a build. Does every example compile, or fail with the error its page promises? Does every link lead somewhere? Is every figure in `content/data/`? Does every export of Thane have a page? |
+| `check.ts` | `bun run check` | Checks what was **written**, without a build. Does every example compile, or fail with the error its page promises? Does every link lead somewhere? Is every figure in `content/data/`? Does every export of Thane have a page? Are the version and the hash for a security policy, which pages print, those of the installed Thane? |
 | `build.ts` | `bun run build` | Makes `dist/`, in the steps below |
 | `gates.ts` | `bun run gates` | Checks what was **built**, the last thing before a deploy. See below |
 | `serve.ts` | `bun run serve` | Serves `dist/` on your machine as the host will, with its headers and redirects. The browser tests run against it |

@@ -7,9 +7,10 @@
  *   bun run check --errors-only …          without the pages that are generated
  */
 import { existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { APP_PAGES, loadSite, proseOf } from './lib/site.js';
 import { sourceLines } from './lib/api.js';
-import { SITE, inTurns, readJson, thanePackage } from './lib/paths.js';
+import { SITE, THANE, inTurns, readJson, thanePackage } from './lib/paths.js';
 import { checkProse } from './lib/prose.js';
 import { exampleIds } from './lib/examples.js';
 
@@ -144,6 +145,18 @@ if (everything) {
     for (const [text, ...versions] of body.matchAll(printed))
       if (!versions.includes(thanePackage.version))
         problems.push(`${file}: "${text}", and Thane ${thanePackage.version} is installed`);
+  }
+  // The hash that a security policy allows the script of a prerendered page by is that of the installed Thane's script
+  const { PAGE_SCRIPT } = (await import(pathToFileURL(`${THANE}/dist/compiler/cli/prerender/page.js`).href)) as {
+    PAGE_SCRIPT: string;
+  };
+  const hash = `sha256-${new Bun.CryptoHasher('sha256').update(PAGE_SCRIPT).digest('base64')}`;
+  for (const path of ['/docs/guide/prerendering', '/docs/recipes/content-security-policy']) {
+    const { file = path, body = '' } = site.pages.get(path) ?? {};
+    const hashes = body.match(/sha256-[\w+/=]+/g) ?? [];
+    if (hashes.length === 0) problems.push(`${file}: the hash of the script of a prerendered page is missing: ${hash}`);
+    for (const one of hashes)
+      if (one !== hash) problems.push(`${file}: "${one}" is not the hash of a prerendered page's script: ${hash}`);
   }
   const running = [...site.examples.values()]
     .filter(({ meta }) => meta.kind !== 'static')
