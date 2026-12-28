@@ -32,6 +32,8 @@ The route has a function instead of a component:
 
 The build sees the `import()` and puts that module in a file of its own, with whatever only it uses. What several pages share goes into a common file. The name of the file has a hash of its content, so it can be cached for a year.
 
+A production build also names the files of a route in that route's own HTML, as `<link rel="modulepreload">`. A visitor who opens `/fares` first gets the page's file together with the main one, and not after it.
+
 `.then((m) => m.FaresPage)` picks the page from the module. It is the one form Thane takes, and there are no default exports to choose between.
 
 While the file is on its way the old page stays on screen. There is no empty outlet and no placeholder to write. If another link is clicked meanwhile, only the last one opens. In an app where a page [loads data](/docs/guide/loading-data) a thin bar shows after 200 ms, and `loading: {}` in the route table asks for it in any other.

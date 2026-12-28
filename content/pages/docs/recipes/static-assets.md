@@ -67,4 +67,5 @@ An icon can be a component with the `<svg>` in its template. It then takes the c
 - **`import logo from './logo.svg'` does not work.** There is no loader for pictures: the check reports `TS2307`, and the build adds `No loader is configured for ".svg" files`. Move the file to `src/assets` and write its address.
 - **A misspelt address is not an error.** Nothing checks that `/assets/teas/asam.webp` is there. The browser reports a `404` in the console.
 - **A changed picture keeps its name.** Scripts get the hash of their content in their name, and these files do not. Let the browser ask each time whether a file is still current, or put a version in the name yourself. [Caching headers](/docs/recipes/caching-headers) has both.
-- **`public/index.html` is not copied.** The build writes that page itself, from the `index.html` of the project, and warns you.
+- **`public/index.html` is not copied.** The build writes that page itself, from the `index.html` of the project, and warns you. In a production build the page of a route wins too, without a word: `/about` replaces `public/about/index.html`.
+- **A link in these folders is copied as the file it points to,** if that file is in the project. One to a folder, to nothing or out of the project is left out with a warning, and `thane build --prod` then fails.
