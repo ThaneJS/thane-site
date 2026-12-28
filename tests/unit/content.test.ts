@@ -4,7 +4,7 @@ import { changedLines } from '../../scripts/lib/diff.js';
 import { highlight, languageOfFile, lineSet } from '../../scripts/lib/highlight.js';
 import { parseArguments, renderMarkdown, type RenderContext } from '../../scripts/lib/markdown.js';
 import { checkProse } from '../../scripts/lib/prose.js';
-import { fromDocs, withoutDashes } from '../../scripts/lib/repo-docs.js';
+import { fromDocs, linkFromDocs, withoutDashes } from '../../scripts/lib/repo-docs.js';
 import { forPackageManager } from '../../scripts/lib/windows.js';
 
 const context: RenderContext = {
@@ -112,4 +112,23 @@ test('code with a backtick in it stays one piece', async () => {
 
 test('dashes of the old documents become the punctuation of the site', () => {
   expect(withoutDashes('It is small — and quick.')).not.toContain('—');
+});
+
+test("a link of Thane's texts to the site is a link inside it", () => {
+  const link = (href: string) => linkFromDocs(href, 'lint-rules.md');
+  expect(link('https://thanejs.dev/docs/reference/when#a-load')).toBe('/docs/reference/when#a-load');
+  expect(link('https://thanejs.dev/errors/thane414')).toBe('/errors/thane414');
+  expect(link('https://thanejs.dev')).toBe('/');
+  expect(link('https://thanejs.dev/')).toBe('/');
+  expect(fromDocs('See [CSS](https://thanejs.dev/docs/reference/css).', { from: 'lint-rules.md' })).toBe(
+    'See [CSS](/docs/reference/css).',
+  );
+});
+
+test("a link of Thane's texts to anywhere else stays, and one to its old docs finds the page", () => {
+  const link = (href: string) => linkFromDocs(href, 'lint-rules.md');
+  expect(link('https://share.thanejs.dev/docs')).toBe('https://share.thanejs.dev/docs');
+  expect(link('https://thanejs.development/docs')).toBe('https://thanejs.development/docs');
+  expect(link('https://developer.mozilla.org/')).toBe('https://developer.mozilla.org/');
+  expect(link('routing.md#guards')).toBe('/docs/guide/routing');
 });

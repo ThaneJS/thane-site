@@ -48,6 +48,8 @@ export const RULE_GROUPS: { prefix: string; slug: string; title: string; heading
 ];
 
 export const linkFromDocs = (href: string, from: string): string => {
+  // Thane's texts link to the site by its whole address: here that is a link inside it, which `check` follows
+  if (href === site.url || href.startsWith(`${site.url}/`)) return href.slice(site.url.length) || '/';
   if (/^(https?:|mailto:)/.test(href)) {
     const code = /lint-rules\.md#(thane\d+)$/.exec(href)?.[1];
     return code ? `/errors/${code}` : href;
