@@ -12,12 +12,11 @@ import { listOf } from './generators/lists.js';
 import { projectPages } from './generators/project.js';
 import { rulePages } from './generators/rules.js';
 import { runDirective } from './directives.js';
-import { renderMarkdown, type Rendered } from './markdown.js';
+import { inlineMarkdown, renderMarkdown, type Rendered } from './markdown.js';
 import { loadTutorial, tutorialPages, type TutorialChapter } from './tutorial.js';
 import { SITE, escapeHtml, inTurns, readJson, thanePackage } from './paths.js';
 import { checkProse } from './prose.js';
 import { withDocs } from './repo-docs.js';
-import { marked } from 'marked';
 
 export interface SectionInfo {
   id: string;
@@ -81,8 +80,6 @@ const AREAS: Record<string, PageLink> = {
 export const APP_PAGES = ['/playground', '/search'];
 
 const EXAMPLE_DIRECTIVES = /^::(live|error|change|compare|static|compiled) (\S+)/gm;
-
-const inlineMarkdown = (text: string): string => marked.parseInline(text, { async: false }) as string;
 
 const loadGlossary = (): GlossaryTerm[] =>
   existsSync(`${SITE}/content/glossary.json`)

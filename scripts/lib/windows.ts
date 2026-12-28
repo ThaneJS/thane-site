@@ -24,7 +24,7 @@ export interface WindowInput extends Omit<CodeWindowData, 'sides'> {
 
 export const attribute = (value: unknown): string => escapeHtml(JSON.stringify(value));
 
-export const codeWindow = async ({ sides, anchor, ...data }: WindowInput): Promise<string> => {
+export const codeWindow = ({ sides, anchor, ...data }: WindowInput): string => {
   const panes: string[] = [];
   for (const [index, side] of sides.entries()) {
     for (const file of side.files) {
@@ -35,7 +35,7 @@ export const codeWindow = async ({ sides, anchor, ...data }: WindowInput): Promi
       };
       const name = sides.length > 1 ? `${side.label}, ${file.name}` : file.name;
       panes.push(
-        `<pre tabindex="0" data-side="${index}" data-file="${escapeHtml(file.name)}" aria-label="${escapeHtml(name)}"${panes.length > 0 ? ' hidden' : ''}><code class="language-${file.language}">${await highlight(file.code, file.language, options)}</code></pre>`,
+        `<pre tabindex="0" data-side="${index}" data-file="${escapeHtml(file.name)}" aria-label="${escapeHtml(name)}"${panes.length > 0 ? ' hidden' : ''}><code class="language-${file.language}">${highlight(file.code, file.language, options)}</code></pre>`,
       );
     }
   }
@@ -86,12 +86,7 @@ export const forPackageManager = (line: string, manager: 'bun' | 'npm' | 'pnpm' 
   }
 };
 
-export const shellBlock = async ({
-  id,
-  language,
-  code,
-  options,
-}: CodeFence): Promise<{ html: string; markdown: string }> => {
+export const shellBlock = ({ id, language, code, options }: CodeFence): { html: string; markdown: string } => {
   const title = options['title'] ?? (language === 'powershell' ? 'PowerShell' : 'Terminal');
   const managers = ['bun', 'npm', 'pnpm', 'yarn'] as const;
   const several = language === 'pm';
@@ -103,11 +98,9 @@ export const shellBlock = async ({
           .join('\n'),
       )
     : [code];
-  const panes = await Promise.all(
-    variants.map(
-      async (text, index) =>
-        `<pre tabindex="0" aria-label="${escapeHtml(several ? `${title}, ${managers[index]}` : title)}"${several ? ` data-pm="${managers[index]}"` : ''}><code class="language-sh">${await highlight(text, 'sh')}</code></pre>`,
-    ),
+  const panes = variants.map(
+    (text, index) =>
+      `<pre tabindex="0" aria-label="${escapeHtml(several ? `${title}, ${managers[index]}` : title)}"${several ? ` data-pm="${managers[index]}"` : ''}><code class="language-sh">${highlight(text, 'sh')}</code></pre>`,
   );
   const props: ShellData = { id, title, variants: several ? [...managers] : [title] };
   return {

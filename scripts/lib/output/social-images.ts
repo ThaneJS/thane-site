@@ -136,7 +136,7 @@ const comparisonCard = (heading: string, other: string): string => {
 const exampleCard = async (heading: string, label: string, file: string, code: string): Promise<string> =>
   frame(
     label,
-    `${title(heading)}<div class="beside"><div class="pane"><pre>${await highlight(
+    `${title(heading)}<div class="beside"><div class="pane"><pre>${highlight(
       code
         .split('\n')
         .filter((line) => !line.startsWith('import '))
@@ -171,7 +171,7 @@ const cardOf = async ({ data, page }: BuiltPage, loaded: Site): Promise<string> 
   if (entry)
     return frame(
       'API reference',
-      `${title(entry.name, ' class="mono"')}<p>${escapeHtml(data.description)}</p><div class="signature"><pre>${await highlight(entry.signature.split('\n').slice(0, 4).join('\n'), 'ts')}</pre></div>`,
+      `${title(entry.name, ' class="mono"')}<p>${escapeHtml(data.description)}</p><div class="signature"><pre>${highlight(entry.signature.split('\n').slice(0, 4).join('\n'), 'ts')}</pre></div>`,
     );
   const other = FRAMEWORK_RECORDS[data.path];
   if (other) return comparisonCard(heading, other);

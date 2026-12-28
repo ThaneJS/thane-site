@@ -164,7 +164,7 @@ export const runDirective = async (
       const output = await compiledOutput(example, side);
       const [source = ''] = Object.keys(side.files);
       return {
-        html: await codeWindow({
+        html: codeWindow({
           id: `compiled-${example.id}`,
           kind: 'compiled',
           title: example.meta.title,

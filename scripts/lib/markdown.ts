@@ -5,7 +5,6 @@
  * two forms, the HTML of the article and the plain Markdown of the twin, and both come from here, so no page has a
  * second copy that someone has to keep.
  */
-import { Marked, type Tokens } from 'marked';
 import type { TocEntry } from '../../src/app/models/page.model.js';
 import { highlight, languageLabel } from './highlight.js';
 import { codeWindow, shellBlock, type CodeFence } from './windows.js';
@@ -102,6 +101,26 @@ const plain = (html: string): string =>
     .replaceAll('&#39;', "'")
     .replaceAll('&amp;', '&');
 
+const API_LINK = /<a class="api"[^>]*>(.*?)<\/a>/g;
+
+/** Stand for `<kbd>` and `</kbd>` while the text is read: markup inside a line is a text to Bun's Markdown */
+const KEY = ['\uE000', '\uE001'] as const;
+const keepKeys = (text: string): string =>
+  text.replace(/(`+)[^`][\s\S]*?\1|<\/?kbd>/g, (found) =>
+    found === '<kbd>' ? KEY[0] : found === '</kbd>' ? KEY[1] : found,
+  );
+
+/** A text of one line, without a paragraph around it */
+export const inlineMarkdown = (text: string): string =>
+  Bun.markdown.render(text, {
+    text: escapeHtml,
+    paragraph: (inside) => inside,
+    strong: (inside) => `<strong>${inside}</strong>`,
+    emphasis: (inside) => `<em>${inside}</em>`,
+    codespan: (inside) => `<code>${inside}</code>`,
+    link: (inside, { href }) => `<a href="${escapeHtml(href)}">${inside}</a>`,
+  });
+
 export const renderMarkdown = async (source: string, context: RenderContext): Promise<Rendered> => {
   const anchors = new Set<string>();
   const links: string[] = [];
@@ -125,7 +144,7 @@ export const renderMarkdown = async (source: string, context: RenderContext): Pr
     const mark = /^(\s*)(`{3,}|~{3,})(.*)$/.exec(line);
     if (fence) {
       if (mark && mark[2]!.startsWith(fence.mark) && mark[3]!.trim() === '') {
-        const made = await renderFence(fence.info, fence.lines.join('\n'), context, ++blocks);
+        const made = renderFence(fence.info, fence.lines.join('\n'), context, ++blocks);
         article.push('', place(made.html), '');
         twin.push(made.markdown);
         fence = undefined;
@@ -167,64 +186,81 @@ export const renderMarkdown = async (source: string, context: RenderContext): Pr
   if (fence) throw new Error(`${context.file}: a code fence has no end`);
   if (open.length > 0) throw new Error(`${context.file}: \`::${open.at(-1)}\` has no \`::end\``);
 
-  const markdown = new Marked({ gfm: true, async: false });
   const usedTerms = new Set<string>();
-  let depth = 0;
   // A table is named by the heading it is under
   let under = '';
   let tables = 0;
-  markdown.use({
-    renderer: {
-      heading({ tokens, depth: level }: Tokens.Heading) {
-        let html = this.parser.parseInline(tokens);
-        const written = /\s*\{#([\w.-]+)\}\s*$/.exec(html);
-        if (written) html = html.slice(0, written.index);
-        else if (context.strictIds) throw new Error(`${context.file}: the heading "${plain(html)}" has no {#id}`);
-        const text = plain(html);
-        const id = written?.[1] ?? kebab(text);
-        if (anchors.has(id)) throw new Error(`${context.file}: two parts of the page have the id "${id}"`);
-        anchors.add(id);
-        under = text;
-        tables = 0;
-        if (level === 1) throw new Error(`${context.file}: the page's title is its <h1>: start with ##`);
-        if (level === 2 || level === 3) toc.push({ id, text, level });
-        // A heading that is a link already keeps it: a link holds no link
-        return `<h${level} id="${id}">${html} <a class="anchor" href="#${id}" aria-label="Link to: ${escapeHtml(text)}">#</a></h${level}>\n`;
-      },
-      link({ href, title, tokens }: Tokens.Link) {
-        links.push(href);
-        depth++;
-        const inside = this.parser.parseInline(tokens);
-        depth--;
-        const outside = /^https?:/.test(href);
-        return `<a href="${escapeHtml(href)}"${title ? ` title="${escapeHtml(title)}"` : ''}${outside ? ' class="outside"' : ''}>${inside}</a>`;
-      },
-      codespan({ text }: Tokens.Codespan) {
-        const code = `<code>${escapeHtml(text)}</code>`;
-        const to = depth === 0 ? context.linkFor(text) : undefined;
-        if (!to || to === context.page) return code;
-        links.push(to);
-        return `<a class="api" href="${to}">${code}</a>`;
-      },
-      code() {
-        throw new Error(`${context.file}: code that is indented is not a block here: use a fence`);
-      },
-      table(token: Tokens.Table) {
-        const cell = (one: Tokens.TableCell, tag: string): string =>
-          `<${tag}${one.align ? ` class="${one.align === 'right' ? 'number' : one.align}"` : ''}>${this.parser.parseInline(one.tokens)}</${tag}>`;
-        const head = token.header.map((one) => cell(one, 'th')).join('');
-        const rows = token.rows.map((row) => `<tr>${row.map((one) => cell(one, 'td')).join('')}</tr>`).join('\n');
-        tables++;
-        const name = `Table${tables > 1 ? ` ${tables}` : ''}${under ? `: ${under}` : ''}`;
-        return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escapeHtml(name)}"><table><thead><tr>${head}</tr></thead><tbody>\n${rows}\n</tbody></table></div>\n`;
-      },
-      image() {
-        throw new Error(`${context.file}: an image goes in by \`::image\`, with its size and its text`);
-      },
-    },
-  });
+  const element =
+    (tag: string, after = '') =>
+    (inside: string): string =>
+      `<${tag}>${inside}</${tag}>${after}`;
+  const cell =
+    (tag: 'th' | 'td') =>
+    (inside: string, meta?: { align?: string | undefined }): string =>
+      `<${tag}${meta?.align ? ` class="${meta.align === 'right' ? 'number' : meta.align}"` : ''}>${inside}</${tag}>`;
+  const refuse = (what: string) => (): never => {
+    throw new Error(`${context.file}: ${what}`);
+  };
 
-  let html = markdown.parse(article.join('\n')) as string;
+  // Every text goes through `text` before what is around it is made, so each of these gets HTML
+  let html = Bun.markdown
+    .render(
+      keepKeys(article.join('\n')),
+      {
+        text: escapeHtml,
+        html: (raw) => plain(raw),
+        heading: (inside, { level }) => {
+          const written = /\s*\{#([\w.-]+)\}\s*$/.exec(inside);
+          const title = written ? inside.slice(0, written.index) : inside;
+          const text = plain(title);
+          if (!written && context.strictIds) throw new Error(`${context.file}: the heading "${text}" has no {#id}`);
+          const id = written?.[1] ?? kebab(text);
+          if (anchors.has(id)) throw new Error(`${context.file}: two parts of the page have the id "${id}"`);
+          anchors.add(id);
+          under = text;
+          tables = 0;
+          if (level === 1) throw new Error(`${context.file}: the page's title is its <h1>: start with ##`);
+          if (level === 2 || level === 3) toc.push({ id, text, level });
+          return `<h${level} id="${id}">${title} <a class="anchor" href="#${id}" aria-label="Link to: ${escapeHtml(text)}">#</a></h${level}>\n`;
+        },
+        // What is in a link is made before it. A link holds no link, so its code loses the one to the API
+        link: (inside, { href, title }) => {
+          links.push(href);
+          const outside = /^https?:/.test(href);
+          return `<a href="${escapeHtml(href)}"${title ? ` title="${escapeHtml(title)}"` : ''}${outside ? ' class="outside"' : ''}>${inside.replace(API_LINK, '$1')}</a>`;
+        },
+        codespan: (text) => {
+          const to = context.linkFor(plain(text));
+          return !to || to === context.page
+            ? `<code>${text}</code>`
+            : `<a class="api" href="${to}"><code>${text}</code></a>`;
+        },
+        table: (inside) => {
+          tables++;
+          const name = `Table${tables > 1 ? ` ${tables}` : ''}${under ? `: ${under}` : ''}`;
+          return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escapeHtml(name)}"><table>${inside}</table></div>\n`;
+        },
+        thead: element('thead'),
+        tbody: element('tbody'),
+        tr: element('tr', '\n'),
+        th: cell('th'),
+        td: cell('td'),
+        list: (inside, { ordered, start = 1 }) =>
+          ordered ? `<ol${start === 1 ? '' : ` start="${start}"`}>${inside}</ol>\n` : `<ul>${inside}</ul>\n`,
+        listItem: element('li', '\n'),
+        paragraph: element('p', '\n'),
+        blockquote: element('blockquote', '\n'),
+        strong: element('strong'),
+        emphasis: element('em'),
+        strikethrough: element('del'),
+        hr: () => '<hr>\n',
+        code: refuse('code that is indented is not a block here: use a fence'),
+        image: refuse('an image goes in by `::image`, with its size and its text'),
+      },
+      { autolinks: { url: true } },
+    )
+    .replaceAll(KEY[0], '<kbd>')
+    .replaceAll(KEY[1], '</kbd>');
 
   // Terms of the glossary show what they mean, the first time a page uses each: in paragraphs, and not in a link
   if (context.terms) {
@@ -274,12 +310,12 @@ export const renderMarkdown = async (source: string, context: RenderContext): Pr
 };
 
 /** ```` ```ts file=src/main.ts mark=2-3 unchecked="why" ```` */
-const renderFence = async (
+const renderFence = (
   info: string,
   code: string,
   context: RenderContext,
   index: number,
-): Promise<{ html: string; markdown: string }> => {
+): { html: string; markdown: string } => {
   const [language = 'text'] = info.split(/\s/);
   const { options } = parseArguments(info.slice(language.length));
   const fence: CodeFence = { id: `block-${index}`, language, code, options, where: context.file };
@@ -298,7 +334,7 @@ const renderFence = async (
   }
   const title = options['file'] ?? languageLabel(language);
   return {
-    html: await codeWindow({
+    html: codeWindow({
       id: fence.id,
       kind: 'static',
       title,

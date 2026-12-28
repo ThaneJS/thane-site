@@ -79,7 +79,7 @@ test('ranges of lines', () => {
 
 test('code is coloured, and stays the same text', async () => {
   const code = "const name = signal('<b>');";
-  const html = await highlight(code, languageOfFile('a.ts'));
+  const html = highlight(code, languageOfFile('a.ts'));
   const text = html
     .replace(/<[^>]+>/g, '')
     .replaceAll('&lt;', '<')

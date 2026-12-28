@@ -119,7 +119,7 @@ export const listOf = async (
         .replace(/^export (declare )?/gm, '');
       const title = `import { ${entry.name} } from '${entry.module}'`;
       return {
-        html: `${await codeWindow({ id: `signature-${kebab(entry.name)}${entry.kind === 'type' ? '-type' : ''}`, kind: 'static', title: `Signature of ${entry.name}`, sides: [{ name: 'signature', label: 'Signature', files: [{ name: title, language: 'ts', code }] }] })}<p class="source-link">From <code>${entry.module}</code>. <a href="${entry.source}">Source of ${entry.name}</a></p>`,
+        html: `${codeWindow({ id: `signature-${kebab(entry.name)}${entry.kind === 'type' ? '-type' : ''}`, kind: 'static', title: `Signature of ${entry.name}`, sides: [{ name: 'signature', label: 'Signature', files: [{ name: title, language: 'ts', code }] }] })}<p class="source-link">From <code>${entry.module}</code>. <a href="${entry.source}">Source of ${entry.name}</a></p>`,
         markdown: `\`\`\`ts\nimport { ${entry.name} } from '${entry.module}';\n\n${code}\n\`\`\`\n\n[Source](${entry.source})`,
       };
     }
@@ -357,7 +357,7 @@ export const listOf = async (
       };
     case 'cli-help': {
       const help = await run(['--help']);
-      const code = await highlight(help, 'text');
+      const code = highlight(help, 'text');
       return {
         html: `<div class="code-window window"><pre tabindex="0" class="help plain" aria-label="Output of thane --help"><code>${code}</code></pre></div>`,
         markdown: `\`\`\`text\n${help}\n\`\`\``,
