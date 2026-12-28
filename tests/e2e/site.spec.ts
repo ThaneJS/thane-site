@@ -32,6 +32,18 @@ test('from the home page to a guide, and back', async ({ page }) => {
   expect(loads.filter((url) => !/\/(x|apps)\//.test(url))).toHaveLength(1);
 });
 
+test('a list of pages that did not arrive is asked for again', async ({ page }) => {
+  let asked = 0;
+  await page.route('**/_content/nav.json', (route) =>
+    ++asked === 1 ? route.fulfill({ status: 404, body: 'Not Found' }) : route.continue(),
+  );
+  await page.goto('/');
+  await expect.poll(() => asked).toBe(1);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs' }).click();
+  await expect(page.getByRole('link', { name: 'Signals', exact: true }).first()).toBeVisible();
+  expect(asked).toBe(2);
+});
+
 test('what is pressed before its script is there still counts', async ({ page }) => {
   await page.route(/code-window/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 900));

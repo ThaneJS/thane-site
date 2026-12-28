@@ -20,8 +20,17 @@ interface KeptPage extends LoadedPage {
 const pages = new Map<string, Promise<KeptPage | null>>();
 let navigation: Promise<NavSection[]> | undefined;
 
+const fetchNavigation = async (): Promise<NavSection[]> => {
+  const response = await fetch('/_content/nav.json');
+  if (!response.ok) throw new Error(`The list of pages could not be loaded: ${response.status}`);
+  return (await response.json()) as NavSection[];
+};
+/** Kept for the visit. One that did not arrive is asked for again at the next page */
 const loadNavigation = (): Promise<NavSection[]> =>
-  (navigation ??= fetch('/_content/nav.json').then((response) => response.json() as Promise<NavSection[]>));
+  (navigation ??= fetchNavigation().catch((error: unknown) => {
+    navigation = undefined;
+    throw error;
+  }));
 
 const plainPath = (path: string): string => path.replace(/\/+$/, '') || '/';
 
