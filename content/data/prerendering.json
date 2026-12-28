@@ -3,7 +3,7 @@
   "title": "Prerendering and the first paint",
   "measured": "First contentful paint of the home page of a site of 14 pages, from a cold cache.",
   "run": "bun run bench:first-paint --app",
-  "source": "https://github.com/thanejs/thane/blob/master/docs/cli.md",
+  "source": "https://github.com/thanejs/thane/blob/master/bench/first-paint.ts",
   "date": "2026-12-26",
   "dateMeans": "the day the figures were read",
   "sampleSize": 20,

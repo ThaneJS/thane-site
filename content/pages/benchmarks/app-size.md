@@ -1,6 +1,6 @@
 ---
 title: How much script a small app ships
-description: A counter and three small features, built the same way in each framework, minified and gzipped. From the smallest thing to a real one.
+description: A counter and three small features, written in each framework, minified and gzipped. From the smallest thing to a real one.
 layout: article
 kind: benchmark
 order: 20
@@ -27,7 +27,7 @@ React's four are about the same size: almost all of it is React. Thane's grow wi
 
 ## Method {#method}
 
-Each framework is built as its docs say, for production, by the same bundler. All script of the page is minified and compressed with gzip, and counted together. The sources are in [the repository](https://github.com/thanejs/thane/tree/master/bench/defects), with a reference app for each feature in each framework.
+Each app is a minified production build. `thane build --prod` makes those of Thane, and Vite makes all others, without the polyfill it adds for module preloading, as that belongs to no framework. All script of a page is compressed with gzip and counted together. The sources are in [the repository](https://github.com/thanejs/thane/tree/master/bench/defects), with a reference app for each feature in each framework.
 
 ## Run it yourself {#reproduce}
 

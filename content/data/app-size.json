@@ -3,7 +3,7 @@
   "title": "The size of a small app",
   "measured": "The JavaScript a browser downloads for the same app in each framework, minified and gzipped.",
   "run": "bench/defects/harness/sizes.ts",
-  "source": "https://github.com/thanejs/thane/blob/master/docs/comparison.md#size",
+  "source": "https://github.com/thanejs/thane/blob/master/bench/defects/harness/sizes.ts",
   "date": "2026-12-27",
   "dateMeans": "the day the table was read",
   "sampleSize": 1,
