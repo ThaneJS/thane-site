@@ -78,14 +78,18 @@ for (const file of pages) {
     seen.set(value, path);
   }
 
-  if (!APPS.has(path)) {
-    const canonical = /<link [^>]*rel="canonical"[^>]*>/.exec(head)?.[0];
-    if (!canonical || attribute(canonical, 'href') !== `${site.url}${path}`)
-      say('its canonical address is not its own');
+  if (!APPS.has(path) || path === '/playground') {
     const image = meta('og:image');
     if (!image) say('no image for link previews');
     else if (!there.has(new URL(image).pathname.slice(1))) say(`its preview image is not there: ${image}`);
     if (meta('og:image:width') !== '1200' || meta('og:image:height') !== '630') say('no size of its preview image');
+    // WhatsApp reads no further
+    if (Buffer.byteLength(head) > 300_000) say('its head is over 300 KB, which is too long for a link preview');
+  }
+  if (!APPS.has(path)) {
+    const canonical = /<link [^>]*rel="canonical"[^>]*>/.exec(head)?.[0];
+    if (!canonical || attribute(canonical, 'href') !== `${site.url}${path}`)
+      say('its canonical address is not its own');
     for (const [, text = ''] of head.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       try {
         const data = JSON.parse(text) as { '@context'?: string };

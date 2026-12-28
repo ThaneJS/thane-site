@@ -132,6 +132,17 @@ export const COMMON_HEAD = [
   tag('meta', { name: 'theme-color', content: site.themeColour.light, media: '(prefers-color-scheme: light)' }),
 ].join('');
 
+/** The picture of a page's card */
+export const imageTags = (image: SocialImage): string[] => [
+  tag('meta', { property: 'og:image', content: absolute(image.path) }),
+  tag('meta', { property: 'og:image:width', content: '1200' }),
+  tag('meta', { property: 'og:image:height', content: '630' }),
+  tag('meta', { property: 'og:image:type', content: 'image/jpeg' }),
+  tag('meta', { property: 'og:image:alt', content: image.alt }),
+  tag('meta', { name: 'twitter:image', content: absolute(image.path) }),
+  tag('meta', { name: 'twitter:image:alt', content: image.alt }),
+];
+
 export const pageHead = (built: BuiltPage, image: SocialImage | undefined, changed: string): string => {
   const { data, page } = built;
   const title = titleOf(data);
@@ -151,17 +162,7 @@ export const pageHead = (built: BuiltPage, image: SocialImage | undefined, chang
     tag('meta', { name: 'twitter:title', content: social }),
     tag('meta', { name: 'twitter:description', content: data.description }),
   ];
-  if (image) {
-    parts.push(
-      tag('meta', { property: 'og:image', content: absolute(image.path) }),
-      tag('meta', { property: 'og:image:width', content: '1200' }),
-      tag('meta', { property: 'og:image:height', content: '630' }),
-      tag('meta', { property: 'og:image:type', content: 'image/jpeg' }),
-      tag('meta', { property: 'og:image:alt', content: image.alt }),
-      tag('meta', { name: 'twitter:image', content: absolute(image.path) }),
-      tag('meta', { name: 'twitter:image:alt', content: image.alt }),
-    );
-  }
+  if (image) parts.push(...imageTags(image));
   if (page.front.robots) parts.push(tag('meta', { name: 'robots', content: page.front.robots }));
   if (data.path.startsWith('/blog') || data.path === '/docs/project/releases')
     parts.push(tag('link', { rel: 'alternate', type: 'application/rss+xml', href: '/rss.xml', title: 'Thane blog' }));

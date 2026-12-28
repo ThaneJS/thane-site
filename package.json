@@ -12,6 +12,7 @@
     "dev": "bun scripts/dev.ts",
     "build": "bun scripts/build.ts",
     "serve": "bun scripts/serve.ts",
+    "share": "bun scripts/share.ts",
     "check": "bun scripts/check.ts",
     "gates": "bun scripts/gates.ts",
     "test": "bun test tests/unit",

@@ -1,8 +1,12 @@
-import { beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { nearestPages, search } from '../../src/app/services/search.service.js';
 import { DIST } from '../../scripts/lib/paths.js';
 
 /** What a reader types, and the page that has to come first, or among the first. Runs over the index in `dist/` */
+const ownFetch = globalThis.fetch;
+afterAll(() => {
+  globalThis.fetch = ownFetch;
+});
 beforeAll(async () => {
   globalThis.fetch = (async (path: string) => new Response(Bun.file(`${DIST}${path}`))) as unknown as typeof fetch;
   await search('signal');

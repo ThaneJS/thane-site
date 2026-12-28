@@ -12,11 +12,11 @@ import { dirname } from 'node:path';
 import { moduleAddress } from './lib/directives.js';
 import { DIST, PUBLIC, removeOthers, write } from './lib/paths.js';
 import { buildPages, changedDays, writePublic } from './lib/output/public.js';
-import { pageHead } from './lib/output/heads.js';
+import { imageTags, pageHead } from './lib/output/heads.js';
 import { openPages } from './lib/output/open-pages.js';
 import { headersFile, redirectsFile } from './lib/output/host-files.js';
 import { readScripts } from './lib/output/scripts.js';
-import { cardsOf, makeImages } from './lib/output/social-images.js';
+import { cardsOf, makeImages, PLAYGROUND_EXAMPLE } from './lib/output/social-images.js';
 import { buildApp, plainPage } from './lib/output/thane-build.js';
 import { fragmentOf, loadSite } from './lib/site.js';
 
@@ -117,12 +117,12 @@ for (const { data } of written)
 say(`${written.length} pages as they show, ${opened.known} of them known from before`);
 
 if (cards) {
-  const pictures = await makeImages(
-    written.map(({ data }) => ({ path: data.path, html: readFileSync(`${DIST}/${fileOf(data.path)}`, 'utf8') })),
-    cards,
-  );
+  const htmlOf = (path: string): string => readFileSync(`${DIST}/${fileOf(path)}`, 'utf8');
+  const wanted = written.map(({ data }) => ({ path: data.path, html: htmlOf(data.path) }));
+  if (inRange(PLAYGROUND_EXAMPLE)) wanted.push({ path: '/playground', html: htmlOf(PLAYGROUND_EXAMPLE) });
+  const pictures = await makeImages(wanted, cards);
   problems.push(...pictures.problems);
-  say(`${written.length} preview images, ${pictures.made} of them new`);
+  say(`${wanted.length} preview images, ${pictures.made} of them new`);
 }
 
 /** What the site's pages need once Thane has written them */
@@ -147,6 +147,15 @@ for (const { data } of written) {
 for (const name of ['playground', 'search', 'embed']) {
   const file = `${DIST}/${name}/index.html`;
   if (existsSync(file)) renameSync(file, `${DIST}/${name}.html`);
+}
+const picture = cards?.get('/playground');
+if (picture && existsSync(`${DIST}${picture.path}`)) {
+  const file = `${DIST}/playground.html`;
+  // It names no `og:url`: an app that goes to that address would lose the example that is in the link
+  const html = readFileSync(file, 'utf8')
+    .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
+    .replace('</head>', () => `${imageTags(picture).join('')}</head>`);
+  writeFileSync(file, html);
 }
 // The host answers an address that nothing has with this page and the status 404: the app shows what is near
 writeFileSync(

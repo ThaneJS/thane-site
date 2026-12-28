@@ -18,6 +18,7 @@ Every example on them has to compile with the real compiler. That is what these 
 | `build.ts` | `bun run build` | Makes `dist/`, in the steps below |
 | `gates.ts` | `bun run gates` | Checks what was **built**, the last thing before a deploy. See below |
 | `serve.ts` | `bun run serve` | Serves `dist/` on your machine as the host will, with its headers and redirects. The browser tests run against it |
+| `share.ts` | `bun run share` | Puts `dist/` at `https://share.thanejs.dev` while it runs, so that you can send a link to yourself and see its card in the app itself. The pages name that address as their own, as some apps follow the one a page names |
 | `external-links.ts` | `bun run links` | Follows the links to other sites. It runs weekly on GitHub, as other sites change on their own |
 
 ### `check` and `gates`

@@ -44,6 +44,7 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 | `bun run test:apps` | The browser tests of the store apps |
 | `bun run links` | Follows every link to another site |
 | `bun run serve` | Serves `dist/` with the headers and redirects of the host |
+| `bun run share` | Puts `dist/` at `https://share.thanejs.dev` for a while, to see the card of a shared link in the apps themselves |
 | `bun run format` | Prettier |
 | `bun run refresh:thane` | Fetches the texts of the installed Thane, and counts its rules and codes again |
 
@@ -58,6 +59,36 @@ bun add --exact thane@latest
 bun run refresh:thane
 bun run check          # names every page and example that the new version no longer agrees with
 ```
+
+## How a shared link looks
+
+WhatsApp, Slack, LinkedIn and the others fetch a page from the internet and draw its card themselves. To see the real
+card before a deploy, the site on your machine is put at `https://share.thanejs.dev` for a while, through
+[Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/), which every plan has. Once:
+
+```sh
+winget install Cloudflare.cloudflared   # on macOS: brew install cloudflared
+cloudflared tunnel login                # in the browser: choose thanejs.dev, and Authorize
+```
+
+And each time:
+
+```sh
+bun run build
+bun run share
+```
+
+It prints a link of each kind of page. Send one to yourself, and the terminal shows which app asked for the page and its
+picture. The pages, headers and pictures are the ones a deploy sends, and they come from Cloudflare as well. Two things
+differ from the live site:
+
+- The card names `share.thanejs.dev` where the live one says `thanejs.dev`.
+- An app keeps the card of an address for a while. The links have the time of the build in them, so each build shows
+  its own card. Facebook goes by the address without that: its Sharing Debugger fetches it again.
+
+Anyone who has the address can open the site while this runs. Ctrl+C ends it. The first run makes the tunnel
+`thanejs-share` and the DNS record of the address in the Cloudflare account, and later ones use them. Only the computer
+that made the tunnel can: for another one, run `cloudflared tunnel delete thanejs-share` first.
 
 ## Deploying
 

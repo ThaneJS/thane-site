@@ -215,10 +215,26 @@ const around = (): string =>
     'v3',
   );
 
+/** The page whose example is on the playground's card */
+export const PLAYGROUND_EXAMPLE = '/examples/snippets/counter';
+
+/** The playground is a page of the app and not one of the content, and people share it: its card has an example too */
+const playgroundCard = async (loaded: Site, same: string): Promise<Card> => {
+  const example = loaded.examples.get(PLAYGROUND_EXAMPLE.slice('/examples/snippets/'.length))!;
+  const [file, code] = Object.entries(example.sides.at(-1)!.files)[0]!;
+  const heading = 'Write a component in the browser';
+  const html = await exampleCard(heading, 'Playground', file, code);
+  return {
+    html,
+    path: `/og/playground-${hash(same, html, example.key).slice(0, 10)}.jpg`,
+    alt: `${heading}, in the Thane playground`,
+  };
+};
+
 /** The card of each page, with the address of its image */
 export const cardsOf = async (built: BuiltPage[], loaded: Site): Promise<Map<string, Card>> => {
   const same = around();
-  return new Map(
+  const cards = new Map(
     await Promise.all(
       built.map(async (one): Promise<[string, Card]> => {
         const { path } = one.data;
@@ -236,6 +252,7 @@ export const cardsOf = async (built: BuiltPage[], loaded: Site): Promise<Map<str
       }),
     ),
   );
+  return cards.set('/playground', await playgroundCard(loaded, same));
 };
 
 /** What the example of a page showed when the page was opened */
