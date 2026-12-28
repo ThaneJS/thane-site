@@ -1,8 +1,7 @@
 /** The files of the playground: its compiler with TypeScript, Thane's runtime, and the page that runs an app */
-import { readFileSync } from 'node:fs';
-import { bundleModule, packageFiles, runtimeModules } from '../../../src/playground/compiler/build.js';
+import { bundleWorker, packageFiles, runtimeModules } from '../../../src/playground/compiler/build.js';
 import { projectOf } from '../examples.js';
-import { PUBLIC, SITE, WORK, cached, compilerHash, hash, read, write } from '../paths.js';
+import { PUBLIC, SITE, cached, compilerHash, hash, read, write } from '../paths.js';
 import type { Site } from '../site.js';
 
 const sources = (folder: string): string =>
@@ -10,8 +9,6 @@ const sources = (folder: string): string =>
     .sort()
     .map((name) => read(`${SITE}/src/playground/${folder}/${name}`))
     .join('\n');
-
-const WASM = `${SITE}/node_modules/@typescript/typescript-wasip1-wasm/lib/tsc.wasm`;
 
 /** The frame's script is written into its page: with the sandbox, the page has no origin to load a script from */
 const framePage = async (): Promise<string> => {
@@ -40,7 +37,6 @@ const framePage = async (): Promise<string> => {
 /** What the playground loads, by names that carry a hash of what is in them */
 export interface PlaygroundFiles {
   worker: string;
-  typescript: string;
   types: string;
   runtime: string;
 }
@@ -81,27 +77,25 @@ const writeProjects = (loaded: Site): void => {
   write(`${PUBLIC}/playground/examples/index.json`, JSON.stringify(list));
 };
 
+const addressOf = (typescript: string): string => `./typescript-${hash(typescript).slice(0, 10)}.js`;
+
 export const writePlayground = async (loaded: Site): Promise<PlaygroundFiles> => {
   writeProjects(loaded);
-  const [worker, runtime] = await Promise.all([
-    cached('playground-worker', hash(compilerHash, sources('compiler'), 'v1'), () => bundleModule('worker.ts')),
+  const [code, runtime] = await Promise.all([
+    cached('playground-worker', hash(compilerHash, sources('compiler'), 'v2'), () => bundleWorker(addressOf)),
     cached('playground-runtime', hash(compilerHash, read(`${SITE}/src/playground/compiler/build.ts`), 'v1'), () =>
       runtimeModules(),
     ),
   ]);
-  const wasm = readFileSync(WASM);
-  const packed = `${WORK}/cache/tsc-${hash(wasm).slice(0, 12)}.gz`;
-  if (!(await Bun.file(packed).exists())) write(packed, Bun.gzipSync(wasm, { level: 9 }));
 
-  const put = (name: string, extension: string, content: string | Uint8Array): string => {
+  const put = (name: string, extension: string, content: string): string => {
     const address = `/playground/${name}-${hash(content).slice(0, 10)}.${extension}`;
     write(`${PUBLIC}${address}`, content);
     return address;
   };
+  put('typescript', 'js', code.typescript);
   const files: PlaygroundFiles = {
-    worker: put('compiler', 'js', worker),
-    // Not `.gz`: some hosts say of such a file that it is compressed, and the browser would unpack it
-    typescript: put('typescript', 'bin', readFileSync(packed)),
+    worker: put('compiler', 'js', code.worker),
     types: put('types', 'json', JSON.stringify(packageFiles())),
     runtime: put('runtime', 'json', JSON.stringify(runtime)),
   };

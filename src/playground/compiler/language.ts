@@ -4,8 +4,9 @@
  */
 import * as ts from 'typescript-6';
 import { createProgram, projectFiles } from './typescript/standin.js';
-import { writeFileSync } from './shims/fs.js';
-import type { Completion, Description, Place } from './contract.js';
+import { entriesOf, writeFileSync } from './shims/fs.js';
+import { join } from './shims/path.js';
+import type { Completion, Completions, Description, Place } from './contract.js';
 
 const OPTIONS: ts.CompilerOptions = {
   target: ts.ScriptTarget.ESNext,
@@ -46,7 +47,7 @@ const TYPE_KEYWORDS =
   'any bigint boolean false infer keyof never null number object readonly string symbol true typeof undefined unknown void'.split(
     ' ',
   );
-const { SymbolFlags } = ts;
+const SymbolFlags = ts.SymbolFlags;
 
 const kindOf = ({ flags, valueDeclaration }: ts.Symbol): Completion['kind'] => {
   if (flags & SymbolFlags.Method) return 'method';
@@ -64,36 +65,95 @@ const kindOf = ({ flags, valueDeclaration }: ts.Symbol): Completion['kind'] => {
 const PLACEHOLDER = '__here__';
 
 /** The texts a place takes: `'a' | 'b'` */
-const textsOf = (type: ts.Type | undefined): string[] =>
-  !type
-    ? []
-    : type.isUnion()
-      ? type.types.flatMap(textsOf)
-      : type.isStringLiteral()
-        ? [type.value]
-        : [];
+const textsOf = (type: ts.Type | undefined): string[] => {
+  if (!type) return [];
+  if (type.flags & ts.TypeFlags.Union) return (type as ts.UnionType).types.flatMap(textsOf);
+  return type.flags & ts.TypeFlags.StringLiteral ? [(type as ts.StringLiteralType).value] : [];
+};
+const nameOf = (symbol: ts.Symbol): string => ts.unescapeLeadingUnderscores(symbol.escapedName);
 
-/** The type that is expected of a text: by what it is given to, or by what it is compared with */
-const expectedOf = (checker: ts.TypeChecker, node: ts.StringLiteralLike): ts.Type | undefined => {
+/**
+ * The type that a value is given to: with what the unfinished value says about it, and without, where that is only
+ * itself again
+ */
+const expectedTypes = (checker: ts.TypeChecker, node: ts.Expression): ts.Type[] =>
+  [0, ts.ContextFlags.IgnoreNodeInferences]
+    .map((flags) => checker.getContextualType(node, flags))
+    .filter((type) => type !== undefined);
+
+/** What an object can have where one stands: of `A | B`, what either has */
+const keysAt = (checker: ts.TypeChecker, node: ts.ObjectLiteralExpression): ts.Symbol[] => {
+  const keys = expectedTypes(checker, node)
+    .map((type) => checker.getNonNullableType(type))
+    .flatMap((type) => (type.flags & ts.TypeFlags.Union ? (type as ts.UnionType).types : [type]))
+    .filter((type) => (type.flags & VALUES) === 0)
+    .flatMap((type) => checker.getPropertiesOfType(checker.getApparentType(type)));
+  return [...new Map(keys.map((key) => [key.escapedName, key])).values()];
+};
+/** What an object is not */
+const VALUES = ts.TypeFlags.StringLike | ts.TypeFlags.NumberLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Never;
+
+/** The texts that are expected where one stands: by what it is given to, or by what it is compared with */
+const expectedAt = (checker: ts.TypeChecker, node: ts.StringLiteralLike): string[] => {
   const { parent } = node;
   if (ts.isBinaryExpression(parent) && parent.operatorToken.getText().startsWith('=='))
-    return checker.getTypeAtLocation(parent.left === node ? parent.right : parent.left);
-  if (ts.isCaseClause(parent)) return checker.getTypeAtLocation(parent.parent.parent.expression);
-  return checker.getContextualType(node);
+    return textsOf(checker.getTypeAtLocation(parent.left === node ? parent.right : parent.left));
+  if (ts.isCaseClause(parent)) return textsOf(checker.getTypeAtLocation(parent.parent.parent.expression));
+  // Each way to call it: `addEventListener` takes any text, and lists those it knows in its first signature
+  const ofCall = ts.isCallExpression(parent)
+    ? checker
+        .getCandidateSignaturesForStringLiteralCompletions(parent, node)
+        .map((signature) => checker.getParameterType(signature, parent.arguments.indexOf(node)))
+        .flatMap((type) => textsOf(checker.getBaseConstraintOfType(type) ?? type))
+    : [];
+  return ofCall.length > 0 ? ofCall : expectedTypes(checker, node).flatMap(textsOf);
 };
 
-export const complete = (file: string, text: string, position: number): Completion[] => {
+/** What an import can name, of the folder that is written so far: `from './shared/…'` */
+const modulesIn = (file: string, folder: string): string[] => {
+  if (folder === '') return ['thane'];
+  if (folder === 'thane/') return ['router'];
+  if (!folder.startsWith('.')) return [];
+  const { files, directories } = entriesOf(join('/app', file, '..', folder)) ?? { files: [], directories: [] };
+  const own = file.slice(file.lastIndexOf('/') + 1);
+  return [
+    ...files.filter((name) => name.endsWith('.ts') && name !== own).map((name) => name.replace(/\.ts$/, '.js')),
+    ...directories,
+  ];
+};
+
+const isModuleName = ({ parent }: ts.Node): boolean =>
+  ts.isImportDeclaration(parent) ||
+  ts.isExportDeclaration(parent) ||
+  (ts.isCallExpression(parent) && parent.expression.kind === ts.SyntaxKind.ImportKeyword);
+
+export const complete = (file: string, text: string, position: number): Completions => {
   const word = /[\w$]*$/.exec(text.slice(0, position))![0];
   const start = position - word.length;
   const rest = /^[\w$]*/.exec(text.slice(position))![0].length;
-  const { source, checker } = open(file, text.slice(0, start) + PLACEHOLDER + text.slice(position + rest));
+  const asked = open(file, text.slice(0, start) + PLACEHOLDER + text.slice(position + rest));
+  const literal = nodeAt(asked.source, start, ts.isStringLiteralLike);
+  if (!literal || literal.getStart(asked.source) >= start || literal.end <= start) return { from: start, items: itemsAt(asked, start) };
 
-  const literal = nodeAt(source, start, ts.isStringLiteralLike);
-  if (literal && literal.getStart(source) < start) {
-    const inTag = ts.isTaggedTemplateExpression(literal.parent);
-    const texts = inTag ? [] : textsOf(expectedOf(checker, literal));
-    return texts.filter((name) => !name.includes(PLACEHOLDER)).map((name) => ({ name, kind: 'text', near: true }));
+  const { checker, source } = asked;
+  const from = literal.getStart(source) + 1;
+  const texts = (names: string[], at = from): Completions => ({
+    from: at,
+    items: names.filter((name) => !name.includes(PLACEHOLDER)).map((name) => ({ name, kind: 'text', near: true })),
+  });
+  const { parent } = literal;
+  if (isModuleName(literal)) {
+    const folder = text.slice(from, position).replace(/[^/]*$/, '');
+    return texts(modulesIn(file, folder), from + folder.length);
   }
+  if (ts.isTaggedTemplateExpression(parent)) return texts([]);
+  if (ts.isPropertyAssignment(parent) && parent.name === literal)
+    return texts(keysAt(checker, parent.parent).map(nameOf));
+  return texts([...new Set(expectedAt(checker, literal))]);
+};
+
+/** What can be written at a place in the code, where `PLACEHOLDER` stands */
+const itemsAt = ({ source, checker }: ReturnType<typeof open>, start: number): Completion[] => {
   const node = nodeAt(source, start, ts.isIdentifier);
   if (node?.text !== PLACEHOLDER) return [];
   const { parent } = node;
@@ -101,17 +161,16 @@ export const complete = (file: string, text: string, position: number): Completi
   const listed = (symbols: readonly ts.Symbol[], given: Iterable<string> = []): Completion[] => {
     const left = new Set([PLACEHOLDER, ...given]);
     return symbols
-      .filter(({ name }) => /^[A-Za-z_$][\w$]*$/.test(name) && !name.startsWith('__@') && !left.has(name))
+      .filter((symbol) => /^[A-Za-z_$][\w$]*$/.test(nameOf(symbol)) && !left.has(nameOf(symbol)))
       .map((symbol) => ({
-        name: symbol.name,
+        name: nameOf(symbol),
         kind: kindOf(symbol.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol),
         near: symbol.declarations?.some((one) => !one.getSourceFile().isDeclarationFile) ?? false,
       }));
   };
+  const asNear = (one: Completion): Completion => ({ ...one, near: true });
   const members = (type: ts.Type, given?: Iterable<string>): Completion[] =>
-    listed(checker.getPropertiesOfType(checker.getApparentType(checker.getNonNullableType(type))), given).map(
-      (one) => ({ ...one, near: true }),
-    );
+    listed(checker.getAugmentedPropertiesOfType(checker.getNonNullableType(type)), given).map(asNear);
   const namesOf = (elements: readonly { name?: ts.Node | undefined }[]): string[] =>
     elements.map(({ name }) => name?.getText(source) ?? '');
 
@@ -128,17 +187,15 @@ export const complete = (file: string, text: string, position: number): Completi
         ts.isImportDeclaration(one) || ts.isExportDeclaration(one),
     );
     const module = from?.moduleSpecifier && checker.getSymbolAtLocation(from.moduleSpecifier);
-    if (module)
-      return listed(checker.getExportsOfModule(module), namesOf(parent.parent.elements)).map((one) => ({
-        ...one,
-        near: true,
-      }));
+    if (module) {
+      const exported = listed(checker.getExportsOfModule(module), namesOf(parent.parent.elements));
+      return [...exported.map(asNear), { name: 'type', kind: 'keyword', near: false }];
+    }
   }
   if (ts.isBindingElement(parent) && ts.isObjectBindingPattern(parent.parent) && !parent.propertyName)
     return members(checker.getTypeAtLocation(parent.parent), namesOf(parent.parent.elements));
   if (ts.isShorthandPropertyAssignment(parent) || (ts.isPropertyAssignment(parent) && parent.name === node)) {
-    const expected = checker.getContextualType(parent.parent);
-    const found = expected ? members(expected, namesOf(parent.parent.properties)) : [];
+    const found = listed(keysAt(checker, parent.parent), namesOf(parent.parent.properties)).map(asNear);
     if (found.length > 0) return found;
   }
   // The name of something new

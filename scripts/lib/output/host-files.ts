@@ -23,8 +23,7 @@ const inlineScripts = (folder: string, framed: boolean): string => {
 export const contentPolicy = (folder: string): string =>
   [
     "default-src 'self'",
-    // The compiler of the playground is WebAssembly
-    `script-src 'self' 'wasm-unsafe-eval' ${inlineScripts(folder, false)}`,
+    `script-src 'self' ${inlineScripts(folder, false)}`,
     // Styles are written into each page, and a chart gives each mark its place in a style attribute
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",

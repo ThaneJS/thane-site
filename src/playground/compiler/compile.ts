@@ -9,7 +9,7 @@ import './shims/process.js';
 import { createBuildContext, logger } from 'thane-compiler/utils/index.js';
 import { createTypeSource } from 'thane-compiler/utils/callee-kinds.js';
 import { applyEdits } from 'thane-compiler/utils/source-editor.js';
-import { parse, syntaxErrors, transpile } from 'thane-compiler/typescript.js';
+import { parse, syntaxErrors } from 'thane-compiler/typescript.js';
 import { TSCTypeCheckerPlugin } from 'thane-compiler/plugins/tsc-type-checker/tsc-type-checker.js';
 import { ThaneLinterPlugin } from 'thane-compiler/plugins/thane-linter/thane-linter.js';
 import { createHotState, hotUpdatePlan } from 'thane-compiler/plugins/component-precompiler/hot-modules.js';
@@ -17,6 +17,7 @@ import { ComponentPrecompilerPlugin } from 'thane-compiler/plugins/component-pre
 import { GlobalCSSBundlerPlugin } from 'thane-compiler/plugins/global-css-bundler/global-css-bundler.js';
 import { flattenDiagnosticMessage } from 'typescript/sync';
 import * as ts from 'typescript/ast';
+import { transpile } from './typescript/standin.js';
 import { existsSync, filesBelow, readFileSync, rmSync, writeFileSync } from './shims/fs.js';
 import { dirname, resolve } from './shims/path.js';
 import type { CompileDiagnostic, CompileOptions, CompileResult } from './contract.js';

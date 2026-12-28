@@ -35,6 +35,14 @@ declare module 'typescript-6' {
   interface Program {
     getSourceFileByPath(path: ts.Path): ts.SourceFile | undefined;
   }
+  const ContextFlags: { IgnoreNodeInferences: number };
+  interface TypeChecker {
+    getContextualType(node: ts.Expression, flags: number): ts.Type | undefined;
+    getCandidateSignaturesForStringLiteralCompletions(call: ts.CallExpression, argument: ts.Node): ts.Signature[];
+    getParameterType(signature: ts.Signature, at: number): ts.Type;
+    /** With those that every function or every object has */
+    getAugmentedPropertiesOfType(type: ts.Type): ts.Symbol[];
+  }
   interface CompilerOptions {
     suppressOutputPathCheck?: boolean;
   }

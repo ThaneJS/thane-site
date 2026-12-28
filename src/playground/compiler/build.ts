@@ -29,18 +29,40 @@ const RENAMED: Record<string, string> = {
   isStringLiteralLikeNode: 'isStringLiteralLike',
   isTypeAssertion: 'isTypeAssertionExpression',
 };
-/** `typescript/ast` for all of the compiler: a name that TypeScript 6 has not got fails the bundling */
-const syntaxTree = `
+/** What is kept of TypeScript is what these names need */
+const typeScriptInUse = (): string => `export { ${namesInUse().join(', ')} } from 'typescript-6';`;
+
+/** Every name that Thane's compiler and the files here use of TypeScript, as `ts.name` */
+const namesInUse = (): string[] => {
+  const files = [
+    ...[...new Bun.Glob('**/*.js').scanSync(compiler)].map((name) => join(compiler, name)),
+    ...['compile.ts', 'language.ts', 'typescript/standin.ts'].map((name) => join(here, name)),
+  ];
+  const names = new Set<string>();
+  // Without the comments, and without the types, which are names of TypeScript too
+  const withoutTypes = new Bun.Transpiler({ loader: 'ts' });
+  for (const file of files) {
+    const text = withoutTypes.transformSync(readFileSync(file, 'utf8'));
+    if (!/import \* as ts /.test(text)) continue;
+    for (const [, name] of text.matchAll(/\bts\.(\w+)/g)) names.add(RENAMED[name!] ?? name!);
+  }
+  return [...names].filter((name) => name !== PSEUDO).sort();
+};
+const PSEUDO = 'isTemplateLiteralLikeNode';
+
+/** `typescript/ast` for all of the compiler */
+const syntaxTree = (): string => `
 import { SyntaxKind } from 'typescript-6';
-export * from 'typescript-6';
+export { ${namesInUse().join(', ')} } from 'typescript-6';
 export { ${Object.entries(RENAMED)
   .map(([name, known]) => `${known} as ${name}`)
   .join(', ')} } from 'typescript-6';
-export const isTemplateLiteralLikeNode = ({ kind }) =>
+export const ${PSEUDO} = ({ kind }) =>
   kind === SyntaxKind.TemplateHead || kind === SyntaxKind.TemplateMiddle || kind === SyntaxKind.TemplateTail;
 `;
 
-export const compilerPlugin: BunPlugin = {
+/** With `typescript`, the address of TypeScript: it is loaded from there, and not bundled */
+const compilerPlugin = (typescript?: string): BunPlugin => ({
   name: 'thane-in-a-worker',
   setup(build) {
     build.onResolve({ filter: /^node:/ }, ({ path }) => {
@@ -52,9 +74,12 @@ export const compilerPlugin: BunPlugin = {
     const standin = join(here, 'typescript', 'standin.ts');
     build.onResolve({ filter: /^typescript\/sync$/ }, () => ({ path: standin }));
     build.onResolve({ filter: /^typescript\/ast$/ }, () => ({ path: 'ast', namespace: 'typescript' }));
-    build.onResolve({ filter: /^typescript-6$/ }, () => ({ path: 'cut', namespace: 'typescript' }));
+    build.onResolve({ filter: /^typescript-in-use$/ }, () => ({ path: 'in-use', namespace: 'typescript' }));
+    build.onResolve({ filter: /^typescript-6$/ }, () =>
+      typescript ? { path: typescript, external: true } : { path: 'cut', namespace: 'typescript' },
+    );
     build.onLoad({ filter: /./, namespace: 'typescript' }, ({ path }) => ({
-      contents: path === 'cut' ? cutTypeScript() : syntaxTree,
+      contents: path === 'cut' ? cutTypeScript() : path === 'ast' ? syntaxTree() : typeScriptInUse(),
       loader: 'js',
     }));
     build.onLoad({ filter: /[\\/]dist[\\/]compiler[\\/]typescript\.js$/ }, () => ({
@@ -62,7 +87,7 @@ export const compilerPlugin: BunPlugin = {
       loader: 'js',
     }));
   },
-};
+});
 
 /** The type declarations of the package, which the worker's file system starts with */
 export const packageFiles = (): Record<string, string> => {
@@ -129,21 +154,35 @@ export const runtimeModules = async (): Promise<Record<string, string>> => {
   return modules;
 };
 
-export const bundleModule = async (entry: string, minify = true): Promise<string> => {
+const bundle = async (entry: string, minify: boolean, typescript?: string): Promise<string> => {
   const result = await Bun.build({
-    entrypoints: [join(here, entry)],
+    entrypoints: [entry],
     target: 'browser',
     format: 'esm',
     minify,
-    plugins: [compilerPlugin],
+    plugins: [compilerPlugin(typescript)],
     throw: false,
   });
   if (!result.success) throw new Error(result.logs.map(String).join('\n'));
   return result.outputs[0]!.text();
 };
 
+/** The compiler in one file, for the site's own build */
+export const bundleForBun = (): Promise<string> => bundle(join(here, 'in-bun.ts'), false);
+
+/**
+ * The worker, and TypeScript in a file of its own: that one is the same with every version of Thane, and a reader who
+ * has it does not load it again. `place` says where it is served.
+ */
+export const bundleWorker = async (
+  place: (typescript: string) => string,
+): Promise<{ worker: string; typescript: string }> => {
+  const typescript = await bundle('typescript-in-use', true);
+  return { typescript, worker: await bundle(join(here, 'worker.ts'), true, place(typescript)) };
+};
+
 if (import.meta.main) {
   if (!existsSync(compiler)) throw new Error(`Thane is not built: ${dirname(compiler)}`);
-  const code = await bundleModule('compile.ts');
-  console.log('compiler bundle', code.length, 'bytes,', Bun.gzipSync(code).length, 'gzip');
+  for (const [name, code] of Object.entries(await bundleWorker(() => './typescript.js')))
+    console.log(name, code.length, 'bytes,', Bun.gzipSync(code).length, 'gzip');
 }

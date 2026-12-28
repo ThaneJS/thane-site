@@ -1,13 +1,13 @@
 /** What the build makes of a component, as code that can be read: it runs the playground's compiler here */
 import { format } from 'prettier';
-import type { Compile, Completion, Description } from '../../src/playground/compiler/contract.js';
+import type { Compile, Completions, Description } from '../../src/playground/compiler/contract.js';
 import type { Example, Side } from './examples.js';
-import { SITE, WORK, cached, compilerHash, hash, write } from './paths.js';
+import { WORK, cached, compilerHash, hash, write } from './paths.js';
 
 interface Compiler {
   load: (files: Record<string, string>) => void;
   compile: Compile;
-  complete: (file: string, text: string, position: number) => Completion[];
+  complete: (file: string, text: string, position: number) => Completions;
   describe: (file: string, text: string, position: number) => Description | null;
 }
 let loading: Promise<Compiler> | undefined;
@@ -15,9 +15,9 @@ let loading: Promise<Compiler> | undefined;
 /** The playground's compiler, loaded once */
 export const playgroundCompiler = (): Promise<Compiler> =>
   (loading ??= (async () => {
-    const { bundleModule, packageFiles } = await import('../../src/playground/compiler/build.js');
+    const { bundleForBun, packageFiles } = await import('../../src/playground/compiler/build.js');
     const file = `${WORK}/compiler/in-bun.js`;
-    write(file, await bundleModule('in-bun.ts', false));
+    write(file, await bundleForBun());
     const made = (await import(file)) as Compiler;
     made.load(packageFiles());
     return made;

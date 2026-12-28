@@ -1,24 +1,18 @@
 /** The compiler of the playground: Thane's own with TypeScript, in a worker of the page */
-import { computed, signal } from 'thane';
+import { computed } from 'thane';
 import type { Ask, Questions } from '../../playground/compiler/contract.js';
 import { building } from '../services/content.service.js';
 
 interface PlaygroundFiles {
   worker: string;
-  typescript: string;
   types: string;
   runtime: string;
 }
-type Answer = { id: number; value: unknown } | { id: number; error: string } | { progress: number };
+type Answer = { id: number; value: unknown } | { id: number; error: string };
 type Send = <Name extends keyof Questions>(
   ask: Name,
   question: Questions[Name]['put'],
 ) => Promise<Questions[Name]['get']>;
-
-/** How much of TypeScript has arrived, from 0 to 1 */
-export const compilerProgress = signal(0);
-/** The compressed bytes of TypeScript, near enough for a bar that fills */
-const TYPESCRIPT_BYTES = 13_700_000;
 
 const json = async <T>(address: string, signal: AbortSignal): Promise<T> => {
   const response = await fetch(address, { signal });
@@ -32,10 +26,6 @@ const startWorker = (script: string): { worker: Worker; send: Send } => {
   const waiting = new Map<number, { resolve: (value: unknown) => void; reject: (error: Error) => void }>();
   let count = 0;
   worker.addEventListener('message', ({ data }: MessageEvent<Answer>) => {
-    if ('progress' in data) {
-      compilerProgress(Math.min(0.98, data.progress / TYPESCRIPT_BYTES));
-      return;
-    }
     const asked = waiting.get(data.id);
     waiting.delete(data.id);
     if ('error' in data) asked?.reject(new Error(data.error));
@@ -60,10 +50,7 @@ export const compiler = computed(async (signal): Promise<{ send: Send } | null> 
   const files = await json<PlaygroundFiles>('/playground/files.json', signal);
   const { worker, send } = startWorker(files.worker);
   try {
-    await send('load', {
-      typescript: files.typescript,
-      files: await json<Record<string, string>>(files.types, signal),
-    });
+    await send('load', { files: await json<Record<string, string>>(files.types, signal) });
     return { send };
   } catch (error) {
     worker.terminate();

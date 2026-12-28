@@ -73,6 +73,12 @@ export interface Completion {
   near: boolean;
 }
 
+/** `from` is where the word starts that an item takes the place of */
+export interface Completions {
+  from: number;
+  items: Completion[];
+}
+
 export interface Description {
   from: number;
   to: number;
@@ -96,7 +102,7 @@ export interface Questions {
   load: { put: { files: Record<string, string> }; get: true };
   compile: { put: { files: Record<string, string>; options?: CompileOptions }; get: CompileResult };
   ship: { put: { files: Record<string, string> }; get: Shipped | null };
-  complete: { put: { file: string; text: string; position: number }; get: Completion[] };
+  complete: { put: { file: string; text: string; position: number }; get: Completions };
   describe: { put: { file: string; text: string; position: number }; get: Description | null };
   definition: { put: { file: string; text: string; position: number }; get: Place | null };
 }

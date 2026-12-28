@@ -3,7 +3,7 @@ import type { FromFrame, ToFrame } from '../../playground/preview/messages.js';
 import { building } from '../services/content.service.js';
 import { theme } from '../services/preferences.store.js';
 import styles from './app-preview.component.css';
-import { compiler, compilerProgress, runtime } from './compiler.service.js';
+import { compiler, runtime } from './compiler.service.js';
 import { sourceLine } from './lines.js';
 import type { Build, Workbench } from './workbench.js';
 
@@ -177,8 +177,8 @@ export const AppPreview = defineComponent<AppPreviewProps>(({ props }) => {
           compiler.loading() || (compiler() && !bench.result() && !bench.buildError()),
           html`
             <div class="note" role="status">
-              <p>${compiler.loading() ? 'The compiler is loading: 14 MB, once.' : 'The first build is running.'}</p>
-              <progress max="1" value=${compiler() ? 1 : compilerProgress()} aria-label="The compiler"></progress>
+              <p>${compiler.loading() ? 'The compiler is loading.' : 'The first build is running.'}</p>
+              <progress aria-label="The compiler"></progress>
             </div>
           `,
         )}

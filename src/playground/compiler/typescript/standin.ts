@@ -13,7 +13,6 @@ const ROOT = '/app';
 /** The declarations of the language and the browser are files here too */
 export const LIBRARIES = '/typescript';
 
-const { objectAllocator } = ts;
 const sourceOf = (node: ts.Node): ts.SourceFile => ts.getSourceFileOfNode(node);
 const METHODS = {
   getSourceFile(this: ts.Node) {
@@ -41,7 +40,7 @@ const METHODS = {
   getChildren(this: ts.Node, file: ts.SourceFile = sourceOf(this)) {
     const children: ts.Node[] = [];
     if (ts.isTokenKind(this.kind)) return children;
-    const Token = objectAllocator.getTokenConstructor();
+    const Token = ts.objectAllocator.getTokenConstructor();
     let last = this.pos;
     const upTo = (end: number): void => {
       if (last >= end) return;
@@ -71,11 +70,11 @@ const METHODS = {
 } satisfies Record<string, (this: never, ...args: never[]) => unknown>;
 
 /** A private name is made as any other node is, and of nodes only the names have their text worked out */
-const Node = objectAllocator.getNodeConstructor();
+const Node = ts.objectAllocator.getNodeConstructor();
 class PrivateName extends Node {}
-objectAllocator.getPrivateIdentifierConstructor = () => PrivateName;
-const Name = objectAllocator.getIdentifierConstructor();
-for (const { prototype } of [Node, objectAllocator.getTokenConstructor(), Name]) Object.assign(prototype, METHODS);
+ts.objectAllocator.getPrivateIdentifierConstructor = () => PrivateName;
+const Name = ts.objectAllocator.getIdentifierConstructor();
+for (const { prototype } of [Node, ts.objectAllocator.getTokenConstructor(), Name]) Object.assign(prototype, METHODS);
 for (const { prototype } of [Name, PrivateName]) {
   Object.defineProperty(prototype, 'text', {
     get(this: ts.Identifier) {
@@ -441,4 +440,9 @@ export const syntaxErrors = (fileName: string, text: string): Diagnostic[] => {
 export const projectFiles = (): string[] =>
   filesBelow(ROOT).filter((name) => name.endsWith('.ts') && !name.includes('/node_modules/'));
 
-export const { DiagnosticCategory, ModuleKind, ModuleResolutionKind, ScriptTarget, SymbolFlags, TypeFlags } = ts;
+export const DiagnosticCategory = ts.DiagnosticCategory;
+export const ModuleKind = ts.ModuleKind;
+export const ModuleResolutionKind = ts.ModuleResolutionKind;
+export const ScriptTarget = ts.ScriptTarget;
+export const SymbolFlags = ts.SymbolFlags;
+export const TypeFlags = ts.TypeFlags;
