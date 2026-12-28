@@ -51,8 +51,8 @@ the keyboard, with its letters transparent, and the same code lies under it in i
 and screen readers work as in any field, and the component adds what a code needs: indenting, brackets, several cursors,
 folds, search, problems, and completions from the TypeScript that the playground has in memory.
 
-CodeMirror 6 was here before, and it was good. It was 21 packages and a download of 183 KB, where the editor, with the rest
-of the playground's page, is now 31. It looks and works the same, down to the keys.
+CodeMirror 6 was here before, and it was good. It was 21 packages and a download of 167 KB, where the editor, with the rest
+of the playground's page, is now 30. It looks and works the same, down to the keys.
 
 - A field has one selection. The others are drawn, and a key that writes at several places is handled by the editor.
 - Each change makes a new history step, or joins the last, as the browser's own undo does not know the brackets that the
