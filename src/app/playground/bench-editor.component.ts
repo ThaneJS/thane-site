@@ -16,15 +16,15 @@ export const BenchEditor = defineComponent<{ bench: Workbench; wrap: boolean }>(
   return {
     template: html`
       ${CodeEditor({
-      file: bench.active(),
-      text: bench.files()[bench.active()] ?? '',
-      change: (text) => bench.write(bench.active(), text),
-      problems: problems(),
-      wrap: props.wrap,
-      target: bench.target(),
-      help,
-      go: bench.go,
-    })}
+        file: bench.active(),
+        text: bench.files()[bench.active()] ?? '',
+        change: (text) => bench.write(bench.active(), text),
+        problems: problems(),
+        wrap: props.wrap,
+        target: bench.target(),
+        help,
+        go: bench.go,
+      })}
     `,
     styles: css`
       :host {

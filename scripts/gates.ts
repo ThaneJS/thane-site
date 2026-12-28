@@ -201,7 +201,7 @@ over(
 );
 over(
   'The fonts together',
-  files.filter((name) => name.startsWith('fonts/')).reduce((sum, name) => sum + statSync(`${DIST}/${name}`).size, 0),
+  files.filter((name) => name.endsWith('.woff2')).reduce((sum, name) => sum + statSync(`${DIST}/${name}`).size, 0),
   budgets.fonts,
 );
 for (const name of files.filter((one) => one.startsWith('og/')))
