@@ -1,4 +1,4 @@
-/** Everything beside the pages: `.build/public/` is copied to the root of the built site, and served by `bun run dev` */
+/** Everything beside the pages: `PUBLIC` is copied to the root of the built site, and served by `bun run dev` */
 import { SITE, PUBLIC, inTurns, write } from '../paths.js';
 import type { BuiltPage, Site } from '../site.js';
 import { writeApps, writeAssets, writeExamples } from './assets.js';

@@ -12,8 +12,8 @@ export const THANE_CLI = `${THANE}/dist/compiler/cli/thane.js`;
 export const WORK = `${SITE}/.build`;
 /** What a build keeps for the next one, by the hash of what it was made from */
 export const CACHE = `${WORK}/cache`;
-/** The folder the build copies to the root of the output */
-export const PUBLIC = `${WORK}/public`;
+/** The folder that is copied to the root of the output. `bun run dev` has its own: a build beside it takes nothing away */
+export const PUBLIC = `${WORK}/${/[\\/]dev\.ts$/.test(Bun.main) ? 'public' : 'dist-public'}`;
 export const DIST = `${SITE}/dist`;
 
 export const thanePackage: { name: string; version: string; description: string } = JSON.parse(
