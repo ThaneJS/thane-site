@@ -61,11 +61,17 @@ export const moved = (position: number, changes: readonly Change[]): number => {
 
 /** The one change that makes `next` of `text`, with the cursor at `head` after it */
 export const changeBetween = (text: string, next: string, head = next.length): Change => {
+  // Whole parts first: a long text is compared at each letter
+  const PART = 1024;
   const most = Math.min(text.length, next.length - head);
   let end = 0;
-  while (end < most && text[text.length - 1 - end] === next[next.length - 1 - end]) end++;
+  const isSameEnd = (size: number) =>
+    text.slice(text.length - end - size, text.length - end) === next.slice(next.length - end - size, next.length - end);
+  while (end + PART <= most && isSameEnd(PART)) end += PART;
+  while (end < most && isSameEnd(1)) end++;
   const room = Math.min(text.length, next.length) - end;
   let from = 0;
+  while (from + PART <= room && text.slice(from, from + PART) === next.slice(from, from + PART)) from += PART;
   while (from < room && text[from] === next[from]) from++;
   return { from, to: text.length - end, insert: next.slice(from, next.length - end) };
 };

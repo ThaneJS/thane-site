@@ -1,6 +1,13 @@
-/** Where a character of the shown lines is on the screen, and which one is at a point. Each row ends with its code */
+/** Where a character of the shown lines is on the screen, and which one is at a point */
 
-/** The text node a column of a row is in, with the place in it */
+export interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** The text node a column of a row is in, with the place in it. The code is the last element of a row */
 const placeIn = (row: Element, column: number): [node: Node, offset: number] => {
   const code = row.lastElementChild!;
   const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
@@ -14,15 +21,7 @@ const placeIn = (row: Element, column: number): [node: Node, offset: number] => 
   }
   return last ? [last, (last as Text).length] : [code, 0];
 };
-
-export interface Box {
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-}
-
-const boxOf = (row: Element, from: number, to = from): Box[] => {
+const boxesIn = (row: Element, from: number, to = from): Box[] => {
   const range = document.createRange();
   range.setStart(...placeIn(row, from));
   range.setEnd(...placeIn(row, to));
@@ -35,57 +34,83 @@ const boxOf = (row: Element, from: number, to = from): Box[] => {
   return [{ left: start, right: start, top, bottom }];
 };
 
-/** `list` holds an element for each row, and `text` is what they show */
-export const createGeometry = (list: () => HTMLElement, text: () => string) => {
-  const rowOf = (position: number): [row: Element, column: number] => {
-    const before = text().slice(0, position);
-    const index = before.split('\n').length - 1;
-    return [list().children[Math.min(index, list().children.length - 1)]!, position - before.lastIndexOf('\n') - 1];
+interface Sheet {
+  /** Holds an element for each row that is on the page */
+  list: () => HTMLElement;
+  /** Which row the first of them is */
+  first: () => number;
+  /** What all rows show */
+  text: () => string;
+}
+
+export const createGeometry = ({ list, first, text }: Sheet) => {
+  const lineHeight = (): number => parseFloat(getComputedStyle(list()).lineHeight);
+  const elementOf = (row: number): Element | undefined => list().children[row - first()];
+  const rowOf = (position: number): [row: number, column: number] => {
+    const start = position === 0 ? 0 : text().lastIndexOf('\n', position - 1) + 1;
+    let row = 0;
+    for (let at = text().indexOf('\n'); at !== -1 && at < start; at = text().indexOf('\n', at + 1)) row++;
+    return [row, position - start];
   };
-  const rowAt = (y: number): number => {
-    let [low, high] = [0, list().children.length - 1];
-    while (low < high) {
-      const middle = (low + high) >> 1;
-      if (list().children[middle]!.getBoundingClientRect().bottom <= y) low = middle + 1;
-      else high = middle;
-    }
-    return low;
-  };
-  const startOf = (index: number): number => {
+  const startOf = (row: number): number => {
     let start = 0;
-    for (let line = 0; line < index; line++) start = text().indexOf('\n', start) + 1;
+    for (let line = 0; line < row; line++) start = text().indexOf('\n', start) + 1;
     return start;
   };
+  const lengthFrom = (start: number): number => {
+    const end = text().indexOf('\n', start);
+    return (end === -1 ? text().length : end) - start;
+  };
+  /** The row at a height, or the nearest one */
+  const rowAt = (y: number): number => {
+    const { children } = list();
+    let [low, high] = [0, children.length - 1];
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (children[middle]!.getBoundingClientRect().bottom <= y) low = middle + 1;
+      else high = middle;
+    }
+    return first() + low;
+  };
   return {
+    lineHeight,
     rowAt,
-    /** The start of a row, as a place in the text */
     startOf,
-    /** Where the cursor is that stands at a place */
-    boxAt: (position: number): Box => boxOf(...rowOf(position)).at(-1)!,
-    /** What a selection covers, a box for each line on the screen */
+    /** The row that an element is in */
+    rowWith: (element: Element): number => first() + [...list().children].findIndex((row) => row.contains(element)),
+    topOf: (row: number): number => elementOf(row)!.getBoundingClientRect().top,
+    /** Where the cursor is that stands at a place. Of a row that is not on the page, only the height is known */
+    boxAt: (position: number): Box => {
+      const [row, column] = rowOf(position);
+      const element = elementOf(row);
+      if (element) return boxesIn(element, column).at(-1)!;
+      const { left, top } = list().getBoundingClientRect();
+      const y = top + row * lineHeight();
+      return { left, right: left, top: y, bottom: y + lineHeight() };
+    },
+    /** What a selection covers on the page, a box for each line on the screen */
     boxesOf: (from: number, to: number): Box[] => {
       const boxes: Box[] = [];
-      const [first, column] = rowOf(from);
-      let start = from - column;
-      for (let row: Element | null = first; row && start <= to; row = row.nextElementSibling) {
-        const end = text().indexOf('\n', start);
-        const length = (end === -1 ? text().length : end) - start;
-        boxes.push(...boxOf(row, Math.max(0, from - start), Math.min(length, to - start)));
+      let [row, column] = rowOf(from);
+      for (let start = from - column; start <= to; row++) {
+        const length = lengthFrom(start);
+        const element = elementOf(row);
+        if (element) boxes.push(...boxesIn(element, Math.max(0, from - start), Math.min(length, to - start)));
         start += length + 1;
+        if (start > text().length) break;
       }
       return boxes;
     },
     /** The place at a point: `between` gives the nearest gap between two characters, else the character that is there */
     positionAt: (x: number, y: number, between = true): number | undefined => {
-      const index = rowAt(y);
-      const row = list().children[index];
-      if (!row) return undefined;
-      const start = startOf(index);
-      const end = text().indexOf('\n', start);
-      const length = (end === -1 ? text().length : end) - start;
+      const row = rowAt(y);
+      const element = elementOf(row);
+      if (!element) return undefined;
+      const start = startOf(row);
+      const length = lengthFrom(start);
       let last = 0;
       for (let column = 0; column < length; column++) {
-        const box = boxOf(row, column, column + 1).at(-1)!;
+        const box = boxesIn(element, column, column + 1).at(-1)!;
         if (box.bottom <= y) continue;
         if (box.top > y) break;
         if (x < (between ? (box.left + box.right) / 2 : box.right))

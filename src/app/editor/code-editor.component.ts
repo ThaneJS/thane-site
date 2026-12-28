@@ -3,7 +3,7 @@
  * transparent; the same code lies under it in its colours. So typing, touch, input methods and screen readers work as
  * in any field, and this adds what a code needs.
  */
-import { computed, defineComponent, effect, html, onCleanup, ref, repeat, signal, untrack, when } from 'thane';
+import { batch, computed, defineComponent, effect, html, onCleanup, ref, repeat, signal, untrack, when } from 'thane';
 import type { Completions, Description, Place } from '../../playground/compiler/contract.js';
 import { createDocument, positionOf } from './code-document.js';
 import styles from './code-editor.component.css';
@@ -67,6 +67,8 @@ interface CodeEditorProps {
 
 /** How long Escape lets the next Tab leave the editor */
 const LEAVING = 2000;
+/** So many rows are put on the page, or taken from it, at once */
+const ROWS = 60;
 
 export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
   const frame = ref<HTMLElement>();
@@ -81,7 +83,23 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
     change: (text) => props.change(text),
   });
   const { state, edit } = code;
-  const geometry = createGeometry(() => list.el, code.shown);
+  /** The rows that are on the page: those in view, and some around them. Lines that wrap have no height to count with */
+  const first = signal(0);
+  const last = signal(ROWS);
+  const isWrapped = computed(() => props.wrap ?? false);
+  const rows = computed(() => (isWrapped() ? code.rows() : code.rows().slice(first(), last())));
+  const above = computed(() => {
+    const before = isWrapped() ? [] : code.rows().slice(0, first());
+    return { rows: before.length, lines: before.reduce((sum, { step }) => sum + step, 0) };
+  });
+  const below = computed(() => code.rows().length - above().rows - rows().length);
+  /** The widest line, which is as wide as the page of the code */
+  const widest = computed(() => {
+    if (isWrapped()) return '';
+    const { parts } = code.rows().reduce((most, row) => (row.width > most.width ? row : most));
+    return parts.map(([text]) => text).join('');
+  });
+  const geometry = createGeometry({ list: () => list.el, first: () => above().rows, text: code.shown });
   const panel = signal<'search' | 'line' | null>(null);
   const asked = signal(0);
   /** Tab goes to the next field, and does not indent */
@@ -97,15 +115,29 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
     const shown = geometry.positionAt(x, y, between);
     return shown === undefined ? undefined : fromShown(state().folds, shown);
   };
+  /** Puts the rows on the page that are in view now */
+  const look = () => {
+    const { scrollTop, clientHeight } = frame.el;
+    const row = scrollTop / geometry.lineHeight();
+    const count = clientHeight / geometry.lineHeight();
+    batch(() => {
+      first(Math.max(0, Math.floor(row / ROWS - 0.5) * ROWS));
+      last(Math.ceil((row + count) / ROWS + 0.5) * ROWS);
+      placed(untrack(placed) + 1);
+    });
+  };
   /** Scrolls as far as the cursor shows. `centre` is for a place that was not on the screen */
   const reveal = (centre = false) => {
-    const box = boxAt(mainOf(state()).head);
+    let box = boxAt(mainOf(state()).head);
     const { left, top } = frame.el.getBoundingClientRect();
     const { clientWidth, clientHeight } = frame.el;
-    const start = left + list.el.querySelector('code')!.offsetLeft;
     const [over, under] = [box.top - top - 12, box.bottom - top - clientHeight + 12];
     if (over < 0 || under > 0)
       frame.el.scrollTop += centre ? box.top - top - clientHeight / 2 : over < 0 ? over : under;
+    look();
+    // Only now is its row surely there to measure
+    box = boxAt(mainOf(state()).head);
+    const start = left + list.el.querySelector('code')!.offsetLeft;
     const [before, after] = [box.left - start - 8, box.left - left - clientWidth + 18];
     if (before < 0 || after > 0) frame.el.scrollLeft += before < 0 ? before : after;
   };
@@ -164,8 +196,7 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
   );
   /** What there is to say of a line, by the element that marks it */
   const lineOf = (mark: Element): Subject | null => {
-    const row = [...list.el.children].findIndex((one) => one.contains(mark));
-    const start = geometry.startOf(row);
+    const start = geometry.startOf(geometry.rowWith(mark));
     const { folds } = state();
     const [from, to] = [fromShown(folds, start), fromShown(folds, lineAt(code.shown(), start).to)];
     const problems = code.problemsIn(from, to);
@@ -183,6 +214,11 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
     if (pointerType === 'touch' || buttons > 0) return;
     const mark = (target as Element).closest('.gutter');
     hover.moved(() => (mark ? lineOf(mark) : wordOf(positionAt(clientX, clientY, false))));
+  };
+
+  const scrolled = () => {
+    hover.hide();
+    look();
   };
 
   // ---- Typing
@@ -408,7 +444,7 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
     const [first, last] = [geometry.rowAt(corner.y), geometry.rowAt(y)];
     const ranges: Range[] = [];
     for (let row = first; ; row += Math.sign(last - first)) {
-      const { top } = list.el.children[row]!.getBoundingClientRect();
+      const top = geometry.topOf(row);
       const [anchor, head] = [positionAt(corner.x, top + 4)!, positionAt(x, top + 4)!];
       ranges.push({ anchor, head });
       if (row === last) break;
@@ -430,7 +466,7 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
     if (fold) edit({ ...state(), folds: state().folds.filter((one) => one !== fold) });
   };
   const toggleFold = (event: MouseEvent) => {
-    const row = [...list.el.children].findIndex((one) => one.contains(event.target as Element));
+    const row = geometry.rowWith(event.target as Element);
     const { folds, text } = state();
     const line = lineAt(text, fromShown(folds, geometry.startOf(row)));
     const open = folds.filter(({ from }) => from < line.from || from > line.to);
@@ -445,12 +481,18 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
         class:wrap=${props.wrap ?? false}
         style="--digits: ${digits()}"
         ${frame}
-        @scroll.passive=${hover.hide}
+        @scroll.passive=${scrolled}
       >
         <div class="page" ${page} @pointermove=${hovered} @pointerleave=${hover.hold(false)}>
-          <div class="rows" aria-hidden="true" ${list}>
+          <div class="widest" aria-hidden="true">${widest()}</div>
+          <div
+            class="rows"
+            aria-hidden="true"
+            style="--above: ${above().rows}; --lines: ${above().lines}; --below: ${below()}"
+            ${list}
+          >
             ${repeat(
-              code.rows(),
+              rows(),
               (row) => html`
                 <div class:active=${row.active} style="--step: ${row.step}">
                   <span class="gutter ${row.problem}"
@@ -565,8 +607,9 @@ export const CodeEditor = defineComponent<CodeEditorProps>(({ props }) => {
           goTo('position' in target ? target.position : positionOf(code.text(), target.line, target.column));
         });
       });
-      const sizes = new ResizeObserver(() => placed(untrack(placed) + 1));
+      const sizes = new ResizeObserver(look);
       sizes.observe(page.el);
+      sizes.observe(frame.el);
       const listeners: [string, (event: never) => void][] = [
         ['selectionchange', selected],
         ['mousemove', dragged],

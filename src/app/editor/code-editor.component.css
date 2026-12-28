@@ -8,6 +8,7 @@
 .frame {
   /* Where the code begins: after the number, the fold and the mark of a problem */
   --start: calc(45px + var(--digits) * 1ch);
+  --line: round(1.6em, 1px);
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -15,7 +16,7 @@
   font-family: var(--mono);
   font-size: var(--editor-size, 14px);
   font-variant-ligatures: none;
-  line-height: round(1.6em, 1px);
+  line-height: var(--line);
   tab-size: 2;
   scrollbar-width: thin;
 }
@@ -30,8 +31,16 @@
 .wrap .page {
   width: 100%;
 }
+/* Rows that are not on the page leave their room, and the widest line its width */
 .rows {
-  counter-reset: line;
+  padding: calc(var(--above) * var(--line)) 0 calc(var(--below) * var(--line));
+  counter-reset: line var(--lines);
+}
+.widest {
+  height: 0;
+  padding: 0 18px 0 var(--start);
+  overflow: hidden;
+  white-space: pre;
 }
 .rows > div {
   display: flex;
@@ -43,7 +52,7 @@
 .rows code {
   flex: 1;
   min-width: 0;
-  min-height: round(1.6em, 1px);
+  min-height: var(--line);
   padding: 0 18px 0 8px;
   background: none;
   color: inherit;
@@ -81,7 +90,7 @@
   top: 0;
   right: 18px;
   width: 16px;
-  height: round(1.6em, 1px);
+  height: var(--line);
   padding: 0;
   border: 0;
   background: none;
@@ -106,7 +115,7 @@
 .error.gutter::after,
 .warning.gutter::after {
   position: absolute;
-  top: calc(round(1.6em, 1px) / 2 - 5px);
+  top: calc(var(--line) / 2 - 5px);
   right: 4px;
   width: 10px;
   height: 10px;

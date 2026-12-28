@@ -185,3 +185,65 @@ test('long lines wrap, and the letters stay on one another', async ({ page }) =>
   await page.keyboard.press('Alt+z');
   await expect.poll(measure).toEqual({ over: 0, isWide: false });
 });
+
+test('of a long file, the rows in view are on the page, each with its number', async ({ page }) => {
+  const lines = Array.from({ length: 3000 }, (_, at) => `const line${at + 1} = ${at + 1};`);
+  /** What the rows in view show beside their numbers, and where the field has the same line */
+  const inView = () =>
+    page.locator('code-editor .frame').evaluate((frame) => {
+      const { top, bottom } = frame.getBoundingClientRect();
+      const rows = [...frame.querySelectorAll('.rows > div')].filter((row) => {
+        const box = row.getBoundingClientRect();
+        return box.top >= top && box.bottom <= bottom;
+      });
+      if (rows.length === 0) return { texts: [], first: 0, total: 0 };
+      const height = rows[0]!.getBoundingClientRect().height;
+      const field = frame.querySelector('textarea')!.getBoundingClientRect();
+      return {
+        texts: rows.map((row) => row.querySelector('code')!.textContent),
+        // The first line of the field is 12 pixels under its top
+        first: (rows[0]!.getBoundingClientRect().top - field.top - 12) / height + 1,
+        total: frame.querySelectorAll('.rows > div').length,
+      };
+    });
+  const expectView = async (holds: number): Promise<void> => {
+    await expect.poll(async () => (await inView()).texts.join()).toContain(`line${holds} `);
+    const { texts, first, total } = await inView();
+    const line = Math.round(first);
+    expect(Math.abs(first - line)).toBeLessThan(0.05);
+    expect(texts[0]).toBe(`const line${line} = ${line};`);
+    expect(texts.length).toBeGreaterThan(5);
+    expect(total).toBeLessThan(400);
+  };
+  const scrollTo = async (top: number): Promise<void> =>
+    page.locator('code-editor .frame').evaluate((frame, to) => frame.scrollTo(0, to), top);
+
+  await open(page, 'let a = 1;');
+  // The command that `change` writes with takes Chrome half a minute for so many lines
+  await editorOf(page).evaluate(
+    (field: HTMLTextAreaElement, text) => {
+      field.setRangeText(text, 0, field.value.length, 'end');
+      field.dispatchEvent(new InputEvent('input', { inputType: 'insertFromPaste', bubbles: true }));
+    },
+    `${lines.join('\n')}\n// ${'wide '.repeat(60)}`,
+  );
+  await expectView(3000);
+  await scrollTo(0);
+  await expectView(3);
+  await scrollTo(22 * 1500);
+  await expectView(1503);
+  await scrollTo(22 * 40);
+  await expectView(43);
+
+  await page.keyboard.press(`${await modOf(page)}+Alt+g`);
+  await page.getByLabel('Go to line').fill('2500:7');
+  await page.keyboard.press('Enter');
+  await expectView(2500);
+  await page.keyboard.type('x');
+  await expect(page.locator('.rows .active code')).toHaveText('const xline2500 = 2500;');
+  await expect(editorOf(page)).toHaveValue(/\nconst xline2500 = 2500;\n/);
+  const { over } = await editorOf(page).evaluate((field: HTMLTextAreaElement) => ({
+    over: field.scrollWidth - field.clientWidth + field.scrollHeight - field.clientHeight,
+  }));
+  expect(over).toBe(0);
+});

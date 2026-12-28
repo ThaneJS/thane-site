@@ -14,6 +14,8 @@ export interface CodeLine {
   id: number;
   parts: Part[];
   length: number;
+  /** About how wide it is, in letters */
+  width: number;
 }
 export interface Row {
   id: number;
@@ -24,6 +26,7 @@ export interface Row {
   problem: '' | 'error' | 'warning';
   /** A cursor is on it */
   active: boolean;
+  width: number;
 }
 
 /** Characters that take no place, or another than they seem to: whoever pastes one should see it */
@@ -36,16 +39,22 @@ const isSame = (a: readonly Part[], b: readonly Part[]): boolean =>
 let ids = 0;
 /** The pieces by lines. A line that `before` has as well is the same object */
 export const linesOf = (pieces: readonly Piece[], before: readonly CodeLine[]): CodeLine[] => {
-  const all: Part[][] = [[]];
+  let line: Part[] = [];
+  const all = [line];
+  const add = (text: string, kind: string): void => {
+    if (!HIDDEN.test(text)) line.push([text, kind]);
+    else
+      for (const one of text.split(new RegExp(`(${HIDDEN.source})`)))
+        if (one) line.push([one, HIDDEN.test(one) ? 'hidden-character' : kind]);
+  };
   for (const [piece, kind] of pieces) {
-    piece.split('\n').forEach((text, index) => {
-      if (index > 0) all.push([]);
-      if (!text) return;
-      if (!HIDDEN.test(text)) all.at(-1)!.push([text, kind]);
-      else
-        for (const one of text.split(new RegExp(`(${HIDDEN.source})`)))
-          if (one) all.at(-1)!.push([one, HIDDEN.test(one) ? 'hidden-character' : kind]);
-    });
+    let from = 0;
+    for (let to = piece.indexOf('\n'); to !== -1; to = piece.indexOf('\n', from)) {
+      if (to > from) add(piece.slice(from, to), kind);
+      all.push((line = []));
+      from = to + 1;
+    }
+    if (from < piece.length) add(piece.slice(from), kind);
   }
   let start = 0;
   let end = 0;
@@ -57,7 +66,10 @@ export const linesOf = (pieces: readonly Piece[], before: readonly CodeLine[]): 
     if (index >= all.length - end) return before[index - all.length + before.length]!;
     // A line that changed keeps its element
     const known = index < before.length - end ? before[index]!.id : ids++;
-    return { id: known, parts, length: parts.reduce((sum, [text]) => sum + text.length, 0) };
+    const length = parts.reduce((sum, [text]) => sum + text.length, 0);
+    // Signs beyond the Latin ones may take the place of two
+    const wide = parts.reduce((sum, [text]) => sum + (text.match(/[\t\u1100-\uffff]/g)?.length ?? 0), 0);
+    return { id: known, parts, length, width: length + wide };
   });
 };
 
@@ -111,7 +123,7 @@ export const rowsOf = ({ lines, marks, folds, foldable, cursors }: Shown, before
     return found;
   };
   for (let index = 0; index < lines.length; index++) {
-    const { id, length } = lines[index]!;
+    const { id, length, width } = lines[index]!;
     const first = index;
     while (mark < marks.length && marks[mark]!.to < start) mark++;
     let from = start;
@@ -138,6 +150,7 @@ export const rowsOf = ({ lines, marks, folds, foldable, cursors }: Shown, before
       fold: index > first ? 'closed' : foldable.has(start) ? 'open' : '',
       problem: looks.includes('error') ? 'error' : looks.includes('warning') ? 'warning' : '',
       active: cursors.some((at) => start <= at && at <= end),
+      width: index > first ? parts.reduce((sum, [text]) => sum + text.length, 0) : width,
     };
     const old = known.get(id);
     const isOld =

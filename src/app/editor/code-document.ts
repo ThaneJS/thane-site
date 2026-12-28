@@ -108,7 +108,7 @@ export const createDocument = (source: DocumentSource) => {
   const take = (next: CodeState): void => {
     const before = state();
     batch(() => {
-      if (next.text !== before.text) {
+      if (next.text !== before.text && spots().length > 0) {
         const change = changeBetween(before.text, next.text);
         spots(
           spots()

@@ -194,6 +194,12 @@ const script = (code: string, from: number, emit: Emit, inside = false, jsx = fa
 
   while (i < code.length) {
     const char = code[i]!;
+    // Most of a code is names, and nothing else begins as one does
+    const found = at(NAME, code, i);
+    if (found) {
+      name(found);
+      continue;
+    }
     const space = at(SPACE, code, i);
     if (space) {
       // A type goes on in the next line only with what joins it
@@ -204,13 +210,13 @@ const script = (code: string, from: number, emit: Emit, inside = false, jsx = fa
       continue;
     }
     if (inside && char === '}' && !brackets.some(({ open }) => open === '{')) return i;
-    const comment = at(COMMENT, code, i);
+    const comment = char === '/' ? at(COMMENT, code, i) : undefined;
     if (comment) {
       emit(comment, 'c');
       i += comment.length;
       continue;
     }
-    const string = at(STRING, code, i);
+    const string = char === "'" || char === '"' ? at(STRING, code, i) : undefined;
     if (string) {
       const isKey = top()?.object && /^[{,;]$/.test(before) && /^\??:/.test(code.slice(i + string.length).trimStart());
       put(string, isKey ? 'a' : 's');
@@ -238,13 +244,8 @@ const script = (code: string, from: number, emit: Emit, inside = false, jsx = fa
       put(pattern, 's');
       continue;
     }
-    const number = at(NUMBER, code, i);
-    if (number) {
-      put(number, 'n');
-      continue;
-    }
-    const found = at(NAME, code, i);
-    if (found) name(found);
+    const number = char >= '0' && char <= '9' ? at(NUMBER, code, i) : undefined;
+    if (number) put(number, 'n');
     else sign(at(SIGN, code, i)!);
   }
   return i;
