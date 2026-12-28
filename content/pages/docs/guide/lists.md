@@ -83,6 +83,8 @@ If the row holds state of its own, such as an open editor, give it something tha
 - the parts it shows, `BookRow({ title: book.title })`, which mounts it again only when the title differs
 - the item's signal, if each item is one, which never mounts it again
 
+An array or an object that is made in the props, as in `BookRow({ title: book.title, tags: [] })`, is another value each time. Declare it outside the row, or it mounts the row again after all.
+
 ## Common mistakes {#common-mistakes}
 
 `.map()` is how a list is made in JSX. The build asks for `repeat()`, and prints it:

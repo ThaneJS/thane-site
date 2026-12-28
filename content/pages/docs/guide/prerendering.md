@@ -128,4 +128,6 @@ script-src 'self' 'sha256-afJzGhWAfhS8tRgXtMZt5NasInRBgriYf61BF9dmYTs='
 - **Routes with parameters get no page.** For a few known ones, write each address into the route table with a page of its own, such as `'/films/playtime'`. For thousands, a server that makes HTML is the better tool.
 - **`200.html` has the head of the home page,** with its title and its canonical link. A program that runs no scripts reads those for every address without a file.
 - **All or nothing.** The option is for the whole build. A page that shows `notFound`, or that sends the visitor elsewhere, stays as an ordinary build writes it.
+- **Other sites are out of reach.** While the build reads a page, scripts, stylesheets, fonts and images from elsewhere are not loaded. A `WebSocket` never connects, and a service worker is never registered.
+- **Nobody answers a dialog.** The build closes an `alert()`, a `confirm()` or a `prompt()` as Cancel would, and the log names the page.
 - **The app's script grows a little,** by the code that takes over. An app built without the option has none of it.

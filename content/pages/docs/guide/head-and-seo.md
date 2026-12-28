@@ -50,6 +50,8 @@ The second argument of `defineRoutes()` holds what is true for the whole site. A
 
 `titleTemplate` puts the site's name around each title, so a route says `The coast path` and the tab `The coast path | Slow Walks`. A route without a title shows the site's title as it is.
 
+At each navigation the tags are updated in place, and those that the next page does not have are removed. A tag that stands in `index.html` already is taken over, so there are never two. An app that sets nothing but the titles of its routes does not carry the code for this.
+
 ## The canonical link {#canonical}
 
 One page can often be reached at several addresses: with a slash at the end, with tracking values after a `?`, on two hosts. The canonical link tells a search engine which of them counts.

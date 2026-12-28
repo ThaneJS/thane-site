@@ -92,6 +92,8 @@ In the browser's inspector you see `class="_notice-card"` on the component's ele
 
 ::error styling-build-class
 
+The name of the element, `<notice-card>`, is safe to use. A production build shortens it as well, but not when a stylesheet or a string of your own has that name in it.
+
 The other mistake gives no error: a value that is read into the styles.
 
 ```ts unchecked="the wrong way, which builds and does not follow the signal"
