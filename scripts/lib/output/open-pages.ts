@@ -32,6 +32,9 @@ export const toOpen = (html: string): string =>
 export const opened = (html: string): string =>
   html.replace(HERE, '').replace(/(<iframe\b[^>]*?) data-src="/g, '$1 src="');
 
+/** Thane puts this before what the app shows. A page without it was read before the app had started */
+const SHOWN = '<!--thane-prerender-->';
+
 /**
  * Has Thane open pages in Playwright's browser without windows: Chrome makes a whole window for each page, which
  * is three times the work. Where it is not installed, Thane finds the Chrome of the machine.
@@ -82,7 +85,8 @@ export const openPages = async (
     notes.filter((note) => note.startsWith(`${page.route}: `));
   // A page can be late when all the browsers are busy: it is opened again, with only the other late ones beside it
   const isLate = (note: string): boolean => /still (?:loading|waiting)/.test(note);
-  const late = rest.filter((page) => results.some(({ notes }) => about(page, notes).some(isLate)));
+  const showsApp = ({ file }: PageFile): boolean => readFileSync(`${DIST}/${file}`, 'utf8').includes(SHOWN);
+  const late = rest.filter((page) => !showsApp(page) || results.some(({ notes }) => about(page, notes).some(isLate)));
   if (late.length > 0) {
     for (const { file, html } of late) writeFileSync(`${DIST}/${file}`, toOpen(html));
     for (const one of results) one.notes = one.notes.filter((note) => !isLate(note));
@@ -90,6 +94,7 @@ export const openPages = async (
   }
 
   const notes = results.flatMap((one) => one.notes);
+  for (const page of late) if (!showsApp(page)) notes.push(`${page.route}: the app had not started when it was read`);
   const done = new Set(results.flatMap((one) => one.written));
   for (const page of rest) {
     const file = `${DIST}/${page.file}`;
