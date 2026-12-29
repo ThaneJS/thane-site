@@ -98,8 +98,13 @@ The site is a folder of files: nothing runs on the host. It goes to
 `wrangler.jsonc` says. The free plan has room for it: 20,000 files where the site has under 5,000, and no charge or limit
 for requests to files.
 
-Nothing is deployed by a push. To deploy, open **Actions**, **CI** and **Run workflow** on GitHub, on `master`. All
-checks run, and the files that passed them go to Cloudflare. The build runs on GitHub, as it needs a browser.
+A push to `master` deploys. GitHub builds the site and runs all checks, and the files that passed them go to Cloudflare. A
+check that fails leaves the live site as it is. **Actions**, **CI** and **Run workflow** on GitHub does the same without a
+push.
+
+The build keeps what it made for the next one, so a changed text is live within a few minutes. A change that is on every
+page, such as the app's code, its styles or a new page in the navigation, has all pages opened again and takes a little
+longer. A new Thane compiles every example again as well.
 
 Once, before the first time:
 
