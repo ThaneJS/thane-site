@@ -7,13 +7,13 @@
  *   bun run build --draft              goes on when something is wrong with the content, and says what
  *   bun run build --no-images          without the preview images of the pages
  */
-import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { moduleAddress } from './lib/directives.js';
 import { DIST, PUBLIC, removeOthers, write } from './lib/paths.js';
 import { buildPages, changedDays, writePublic } from './lib/output/public.js';
 import { imageTags, pageHead } from './lib/output/heads.js';
-import { openPages } from './lib/output/open-pages.js';
+import { opened, openPages, useSlimBrowser } from './lib/output/open-pages.js';
 import { headersFile, redirectsFile } from './lib/output/host-files.js';
 import { readScripts } from './lib/output/scripts.js';
 import { cardsOf, makeImages, PLAYGROUND_EXAMPLE } from './lib/output/social-images.js';
@@ -56,6 +56,7 @@ problems.push(...(await writePublic(loaded, built)).problems);
 removeOthers(PUBLIC);
 say('Files beside the pages');
 
+await useSlimBrowser();
 await buildApp();
 say('The app');
 
@@ -100,21 +101,19 @@ for (const one of written) {
   const head = pageHead(one, cards?.get(one.data.path), changed(one));
   write(
     `${DIST}/${fileOf(one.data.path)}`,
-    plain
-      .replace('</head>', () => `${head}<meta name="building"></head>`)
-      .replace(/<body[^>]*>/, (body) => `${body}${fragmentOf(one)}`),
+    plain.replace('</head>', () => `${head}</head>`).replace(/<body[^>]*>/, (body) => `${body}${fragmentOf(one)}`),
   );
 }
 say(`${written.length} pages, before they are opened`);
 
-const opened = await openPages(
+const shown = await openPages(
   written.map(({ data }) => ({ route: data.path, file: fileOf(data.path) })),
   scripts.all,
 );
-problems.push(...opened.notes);
+problems.push(...shown.notes);
 for (const { data } of written)
-  if (!opened.written.has(fileOf(data.path))) problems.push(`${data.path} was not written with its content`);
-say(`${written.length} pages as they show, ${opened.known} of them known from before`);
+  if (!shown.written.has(fileOf(data.path))) problems.push(`${data.path} was not written with its content`);
+say(`${written.length} pages as they show, ${shown.known} of them known from before`);
 
 if (cards) {
   const htmlOf = (path: string): string => readFileSync(`${DIST}/${fileOf(path)}`, 'utf8');
@@ -128,7 +127,6 @@ if (cards) {
 /** What the site's pages need once Thane has written them */
 const finished = (html: string): string =>
   html
-    .replace('<meta name="building">', '')
     // What an example showed when the page was written, in a shadow root as it will have
     .replace(
       /<div class="example-host"><\/div><template data-first-state="">([\s\S]*?)<\/template>/g,
@@ -146,7 +144,8 @@ for (const { data } of written) {
 }
 for (const name of ['playground', 'search', 'embed']) {
   const file = `${DIST}/${name}/index.html`;
-  if (existsSync(file)) renameSync(file, `${DIST}/${name}.html`);
+  writeFileSync(`${DIST}/${name}.html`, opened(readFileSync(file, 'utf8')));
+  rmSync(file);
 }
 const picture = cards?.get('/playground');
 if (picture && existsSync(`${DIST}${picture.path}`)) {

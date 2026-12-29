@@ -4,6 +4,7 @@ import { site } from '../../../site.config.js';
 import { DIST, PUBLIC, SITE, THANE_CLI, WORK, cached, read, thanePackage, write } from '../paths.js';
 import { inlineScript } from './assets.js';
 import { COMMON_HEAD } from './heads.js';
+import { opened, toOpen } from './open-pages.js';
 
 /** The stars of the repository, asked for when the site is built. Without an answer the header has none */
 const stars = async (): Promise<string> => {
@@ -32,21 +33,21 @@ export const appEnvironment = async (): Promise<Record<string, string>> => ({
 });
 
 export const HTML = `${WORK}/index.html`;
-export const writeEntryPage = async (): Promise<void> => {
+const entryPage = async (): Promise<string> => {
   const script = await inlineScript();
-  write(
-    HTML,
-    read(`${SITE}/src/index.html`)
-      .replace('<!--common-->', COMMON_HEAD)
-      .replace(/<script>\s*\/\*preferences\*\/\s*<\/script>/, () => `<script>${script}</script>`),
-  );
+  return read(`${SITE}/src/index.html`)
+    .replace('<!--common-->', COMMON_HEAD)
+    .replace(/<script>\s*\/\*preferences\*\/\s*<\/script>/, () => `<script>${script}</script>`);
 };
+export const writeEntryPage = async (): Promise<void> => write(HTML, await entryPage());
 
 export const buildApp = async (): Promise<void> => {
-  await writeEntryPage();
+  // Thane opens the pages of the app as well: `plainPage` and `build.ts` take out what they have for that
+  const html = `${WORK}/build/index.html`;
+  write(html, toOpen(await entryPage()));
   rmSync(DIST, { recursive: true, force: true });
   const running = Bun.spawn(
-    ['bun', THANE_CLI, 'build', '--prod', '--prerender', '--public', PUBLIC, '--out', DIST, '--html', HTML],
+    ['bun', THANE_CLI, 'build', '--prod', '--prerender', '--public', PUBLIC, '--out', DIST, '--html', html],
     { cwd: SITE, stdout: 'pipe', stderr: 'pipe', env: { ...process.env, ...(await appEnvironment()), NO_COLOR: '1' } },
   );
   const [out, err, code] = await Promise.all([
@@ -60,7 +61,7 @@ export const buildApp = async (): Promise<void> => {
 
 /** The page of the app as Thane's build wrote it, without what it says of one address: each page has its own */
 export const plainPage = (): string =>
-  readFileSync(`${DIST}/200.html`, 'utf8')
+  opened(readFileSync(`${DIST}/200.html`, 'utf8'))
     .replace(/<title>[^<]*<\/title>/, '')
     .replace(/<meta (?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/g, '')
     .replace(/<link rel="canonical"[^>]*>/g, '');

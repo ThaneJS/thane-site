@@ -3,9 +3,10 @@
  * at a time, so several of them run side by side. A page whose text, scripts and styles are those of an earlier build
  * is taken from there.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
-import { CACHE, DIST, THANE, compilerHash, hash } from '../paths.js';
+import { chromium } from '@playwright/test';
+import { CACHE, DIST, THANE, compilerHash, hash, isKept } from '../paths.js';
 
 interface PageFile {
   route: string;
@@ -18,7 +19,32 @@ type Prerender = (options: {
   ownFallback: boolean;
 }) => Promise<{ written: string[]; notes: string[] }>;
 
-const BROWSERS = Math.max(1, Math.min(6, Math.floor(cpus().length / 2.5)));
+const BROWSERS = Math.max(1, Math.min(6, Math.floor(cpus().length / 1.5)));
+
+/**
+ * What a page has while it is open here. The `<meta>` tells the app, and an `<iframe>` gets its address without loading
+ * it: the page inside says nothing of this one, and the browser does not always tell when it has loaded.
+ */
+const HERE = `<meta name="building"><script>Object.defineProperty(HTMLIFrameElement.prototype, 'src', { set(address) { this.setAttribute('data-src', address); } });</script>`;
+export const toOpen = (html: string): string =>
+  html.replace('<head>', () => `<head>${HERE}`).replace(/(<iframe\b[^>]*?) src="/g, '$1 data-src="');
+/** The page without that */
+export const opened = (html: string): string =>
+  html.replace(HERE, '').replace(/(<iframe\b[^>]*?) data-src="/g, '$1 src="');
+
+/**
+ * Has Thane open pages in Playwright's browser without windows: Chrome makes a whole window for each page, which
+ * is three times the work. Where it is not installed, Thane finds the Chrome of the machine.
+ */
+export const useSlimBrowser = async (): Promise<void> => {
+  try {
+    const browser = await chromium.launchServer();
+    process.env['THANE_BROWSER'] ??= browser.process().spawnfile;
+    await browser.close();
+  } catch {
+    // `bun run playwright install --only-shell chromium` installs it
+  }
+};
 
 export const openPages = async (
   pages: PageFile[],
@@ -30,42 +56,52 @@ export const openPages = async (
   const around = hash(
     compilerHash,
     scripts.join(),
+    HERE,
     ...['site.css', 'example.css', '_content/nav.json'].map((name) => readFileSync(`${DIST}/${name}`, 'utf8')),
   );
-  const keys = new Map(pages.map(({ file }) => [file, hash(around, readFileSync(`${DIST}/${file}`, 'utf8'))]));
   const written = new Set<string>();
-  for (const { file } of pages) {
-    const kept = `${folder}/${keys.get(file)!}.html`;
-    if (!existsSync(kept)) continue;
-    writeFileSync(`${DIST}/${file}`, readFileSync(kept));
-    written.add(file);
+  const rest: (PageFile & { kept: string; html: string })[] = [];
+  for (const page of pages) {
+    const html = readFileSync(`${DIST}/${page.file}`, 'utf8');
+    const kept = `${folder}/${hash(around, html)}.html`;
+    if (isKept(kept)) {
+      writeFileSync(`${DIST}/${page.file}`, readFileSync(kept));
+      written.add(page.file);
+    } else rest.push({ ...page, kept, html });
   }
   const known = written.size;
-  const rest = pages.filter(({ file }) => !written.has(file));
+  if (rest.length === 0) return { written, notes: [], known };
 
+  for (const { file, html } of rest) writeFileSync(`${DIST}/${file}`, toOpen(html));
+  const open = (some: PageFile[]): ReturnType<Prerender> =>
+    prerender({ distDir: DIST, base: '/', pages: some, ownFallback: true });
   // The pages with the most on them are not all in one browser's share
   const shares = Array.from({ length: BROWSERS }, (_, share) => rest.filter((_page, at) => at % BROWSERS === share));
-  const results = await Promise.all(
-    shares
-      .filter((share) => share.length > 0)
-      .map((share) => prerender({ distDir: DIST, base: '/', pages: share, ownFallback: true })),
-  );
-  // A frame's document can seem to load for ever when all the browsers are busy: such a page is opened again, by itself
-  const isLate = (note: string): boolean => note.includes('still loading');
-  const late = rest.filter(({ route }) =>
-    results.some(({ notes }) => notes.some((note) => note.startsWith(`${route}: `) && isLate(note))),
-  );
+  const results = await Promise.all(shares.filter((share) => share.length > 0).map(open));
+  const about = (page: PageFile, notes: string[]): string[] =>
+    notes.filter((note) => note.startsWith(`${page.route}: `));
+  // A page can be late when all the browsers are busy: it is opened again, with only the other late ones beside it
+  const isLate = (note: string): boolean => /still (?:loading|waiting)/.test(note);
+  const late = rest.filter((page) => results.some(({ notes }) => about(page, notes).some(isLate)));
   if (late.length > 0) {
+    for (const { file, html } of late) writeFileSync(`${DIST}/${file}`, toOpen(html));
     for (const one of results) one.notes = one.notes.filter((note) => !isLate(note));
-    results.push(await prerender({ distDir: DIST, base: '/', pages: late, ownFallback: true }));
+    results.push(await open(late));
   }
+
   const notes = results.flatMap((one) => one.notes);
-  for (const file of results.flatMap((one) => one.written)) {
-    written.add(file);
-    const { route } = pages.find((one) => one.file === file)!;
+  const done = new Set(results.flatMap((one) => one.written));
+  for (const page of rest) {
+    const file = `${DIST}/${page.file}`;
+    if (!done.has(page.file)) {
+      writeFileSync(file, page.html);
+      continue;
+    }
+    const html = opened(readFileSync(file, 'utf8'));
+    writeFileSync(file, html);
+    written.add(page.file);
     // A page with something to say about is opened again the next time, so that it says it again
-    if (!notes.some((note) => note.startsWith(`${route}:`)))
-      writeFileSync(`${folder}/${keys.get(file)!}.html`, readFileSync(`${DIST}/${file}`));
+    if (about(page, notes).length === 0) writeFileSync(page.kept, html);
   }
   return { written, notes, known };
 };

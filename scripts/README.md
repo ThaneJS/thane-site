@@ -59,7 +59,8 @@ It is a gate in the plain sense: nothing goes out while it is closed. GitHub run
    | `public.ts` | Calls the four above |
 
 5. **Build the app and open every page.** `thane-build.ts` runs `thane build`. `open-pages.ts` opens each page in a
-   browser and saves what it shows, so the text is in the HTML without a script. `heads.ts` writes its title, description
+   browser and saves what it shows, so the text is in the HTML without a script. It uses the small browser of Playwright
+   where `bun run playwright install --only-shell chromium` has installed it, and else Chrome, which takes longer. `heads.ts` writes its title, description
    and structured data, `social-images.ts` takes its preview picture, and `scripts.ts` finds which scripts it needs.
 6. **Write the rules for the host.** `host-files.ts` writes `_headers` and `_redirects`, which the host applies:
    the security policy, how long a browser keeps a file, and old addresses. `host-rules.ts` reads the two for `serve.ts`.
@@ -68,7 +69,7 @@ The rest of `lib/` is small help for these: `paths.ts` (folders, the cache, the 
 compiled output that some pages show), `diff.ts`, `icons.ts`, and `repo-docs.ts` (text from Thane's own docs).
 
 A build keeps its results in `.build/cache/`, by the hash of what they were made from. The first one takes a few minutes,
-and the next ones make only what changed.
+and the next ones make only what changed. GitHub keeps the folder from one run to the next.
 
 ## What you run once in a while
 

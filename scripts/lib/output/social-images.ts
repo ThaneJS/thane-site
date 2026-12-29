@@ -3,12 +3,12 @@
  * of an image has the hash of what is on it, so a changed one has another address, and an image that is there already
  * is taken from the cache.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { chromium, type Browser } from '@playwright/test';
 import { chartOf, datasets, statOf } from '../data.js';
 import { highlight, languageOfFile } from '../highlight.js';
-import { CACHE, DIST, PUBLIC, SITE, escapeHtml, hash, read } from '../paths.js';
+import { CACHE, DIST, PUBLIC, SITE, escapeHtml, hash, isKept, read } from '../paths.js';
 import type { BuiltPage, Site } from '../site.js';
 import type { SocialImage } from './heads.js';
 
@@ -277,7 +277,7 @@ export const makeImages = async (
   const keptAt = (card: Card): string => `${folder}/${hash(card.path)}.jpg`;
   mkdirSync(folder, { recursive: true });
   const wanted = pages.map(({ path, html }) => ({ html, card: cards.get(path)! }));
-  const missing = wanted.filter(({ card }) => !existsSync(keptAt(card)));
+  const missing = wanted.filter(({ card }) => !isKept(keptAt(card)));
   if (missing.length > 0) {
     const browser = await start();
     const page = outer();

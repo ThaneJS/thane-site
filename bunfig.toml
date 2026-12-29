@@ -1,0 +1,3 @@
+# Playwright, Prettier and the rest ask for Node. They run in Bun, also on a machine that has Node
+[run]
+bun = true

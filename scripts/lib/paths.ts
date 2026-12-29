@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 /** The site's folder, with forward slashes */
@@ -49,10 +49,18 @@ export const hash = (...parts: (string | Uint8Array)[]): string => {
   return hasher.digest('hex').slice(0, 16);
 };
 
+/** Whether an earlier build kept this file. Its date becomes today's: on GitHub, what goes unused is thrown away */
+export const isKept = (file: string): boolean => {
+  if (!existsSync(file)) return false;
+  const now = new Date();
+  utimesSync(file, now, now);
+  return true;
+};
+
 /** What was made from `key` before, or what `make` makes now. The name says what it is, for whoever looks. */
 export const cached = async <T>(name: string, key: string, make: () => Promise<T>): Promise<T> => {
   const file = join(CACHE, name, `${key}.json`);
-  if (existsSync(file)) return readJson<T>(file);
+  if (isKept(file)) return readJson<T>(file);
   const made = await make();
   write(file, JSON.stringify(made));
   return made;
