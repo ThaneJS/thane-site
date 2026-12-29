@@ -46,7 +46,7 @@ A program that fetches a link for a chat runs no script. For `/teas/assam` it re
 This is a whole server for Bun, with its built-in [`HTMLRewriter`](https://bun.com/docs/runtime/html-rewriter). Cloudflare Workers have the same class.
 
 ```js file=server.js unchecked="a server for Bun, which is not part of the app"
-import { findTea } from './teas.js';
+import { findTea } from './server/Teas.js';
 
 const page = await Bun.file('dist/200.html').text();
 const html = { 'content-type': 'text/html; charset=utf-8' };

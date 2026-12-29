@@ -61,7 +61,7 @@ The build puts `false` into the code, and what stands behind an `if (false)` is 
 ```ts unchecked="a part of a handler, with a constant of the reader's own config file"
 const openCheckout = async () => {
   if (__NEW_CHECKOUT__) {
-    const { startCheckout } = await import('./new-checkout.js');
+    const { startCheckout } = await import('./services/NewCheckout.js');
     startCheckout();
   }
 };

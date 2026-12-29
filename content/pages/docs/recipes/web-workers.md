@@ -37,7 +37,7 @@ Move the slider quickly. The page keeps up, because each new number ends the cou
 Real work often needs a library. Then the worker is a file, and it has to be bundled by itself. Bun does that in one command, and the result goes into `public`:
 
 ```ts file=src/workers/Primes.ts unchecked="a worker: it is built by itself, and has no page"
-import { count } from '../app/count.js';
+import { count } from '../app/services/Count.js';
 
 onmessage = (event: MessageEvent<number>) => postMessage(count(event.data));
 ```

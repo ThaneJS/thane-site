@@ -54,8 +54,8 @@ With OAuth, signing in is a page of somebody else. Send the browser there with a
 
 A cookie runs out while a tab is open. The next request answers `401`, and the app still shows a name. Handle that where all requests pass:
 
-```ts file=src/app/request.ts unchecked="it talks to the reader's own server"
-import { session } from './stores/Session.js';
+```ts file=src/app/services/Request.ts unchecked="it talks to the reader's own server"
+import { session } from '../stores/Session.js';
 
 export const request = async (address: string, init?: RequestInit): Promise<Response> => {
   const response = await fetch(address, init);

@@ -38,14 +38,14 @@ The shop asks for its data as any shop does, with a path, a method, a body and a
 
 | File | What it does |
 | --- | --- |
-| `backend/request.ts` | Has the shape of `fetch()`. Waits as long as the panel says, fails as often, and stops when it is aborted |
-| `backend/server.ts` | Answers from `products.json`, and keeps the basket and the orders in the device's storage |
+| `backend/Request.ts` | Has the shape of `fetch()`. Waits as long as the panel says, fails as often, and stops when it is aborted |
+| `backend/Server.ts` | Answers from `products.json`, and keeps the basket and the orders in the device's storage |
 
-In a shop of your own, `request.ts` is `fetch()` and `server.ts` is your back end. One more line would change: the basket hears of another tab from the device's storage, and a real server has another way to tell.
+In a shop of your own, `Request.ts` is `fetch()` and `Server.ts` is your back end. One more line would change: the basket hears of another tab from the device's storage, and a real server has another way to tell.
 
-`request.ts` also shows what `untrack()` is for. The products are loaded by an async computed, which follows every signal that is read while it runs, in the functions it calls too:
+`Request.ts` also shows what `untrack()` is for. The products are loaded by an async computed, which follows every signal that is read while it runs, in the functions it calls too:
 
-```ts file=src/app/backend/request.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/backend/Request.ts unchecked="part of the example app, which is built and tested as a whole"
 const { delay, fails } = untrack(() => ({
   delay: Number(latency()),
   fails: Math.random() * 100 < Number(failureRate()),

@@ -149,11 +149,11 @@ A component below the page has no `route`. Pass it what it needs as a prop. The 
 A lazy page names its export, and what was `title` is part of `meta`:
 
 ```ts unchecked="an entry of 0.2.0, whose loader gave the whole module"
-const about = { component: () => import('./pages/about.js'), title: 'About' };
+const about = { component: () => import('./pages/About.js'), title: 'About' };
 ```
 
 ```ts unchecked="one entry, without its table"
-const about = { component: () => import('./pages/about.js').then((m) => m.AboutPage), meta: { title: 'About' } };
+const about = { component: () => import('./pages/About.js').then((m) => m.AboutPage), meta: { title: 'About' } };
 ```
 
 Two things change without an edit. Parameters arrive decoded, so take out a `decodeURIComponent()` around them. And a click on a plain `<a href="/about">` stays in the app, where it loaded the page again: a link that has to reach the server gets `rel="external"`.

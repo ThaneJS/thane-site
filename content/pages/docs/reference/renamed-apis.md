@@ -60,7 +60,7 @@ An import keeps its name. `import { html as h }` is refused (`THANE413`), becaus
 
 | Before | Now |
 | --- | --- |
-| `component: () => import('./home.js')` | `component: () => import('./home.js').then((m) => m.HomePage)` |
+| `component: () => import('./pages/Home.js')` | `component: () => import('./pages/Home.js').then((m) => m.HomePage)` |
 | `'/about': { component, title: 'About' }` | `'/about': { component, meta: { title: 'About' } }` |
 | `declare module 'thane'` with a `Register` interface | Removed. The types of routes are generated in `.thane/types` |
 | `.thane/router-types` and `__thane-router.generated.d.ts` | Delete them. Nothing writes or reads them any more |
