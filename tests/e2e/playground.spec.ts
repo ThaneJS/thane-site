@@ -80,9 +80,10 @@ test('the palette, the format command and the panels work by keys', async ({ pag
   await page.keyboard.press('Enter');
   await expect(editorOf(page)).toHaveValue(/const count = signal\(0\);/);
   await page.keyboard.press('F1');
-  await page.getByRole('combobox').fill('what ships');
+  await page.getByRole('combobox').fill('compiled');
   await page.keyboard.press('Enter');
   await expect(page.locator('.panel')).toContainText(/ships [\d.]+ KB/);
+  await expect(page.locator('.panel pre .k').first()).toHaveText('import');
   // Out of the editor without a mouse
   await editorOf(page).click();
   await page.keyboard.press('Escape');

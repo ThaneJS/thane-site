@@ -298,18 +298,6 @@ span.file-tab {
 .log.warn {
   color: var(--warning);
 }
-.window pre.ships {
-  max-height: 320px;
-  padding: 14px 18px;
-  overflow: auto;
-  background: var(--bg);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: 0.78rem;
-}
-.window pre.ships code {
-  width: 100%;
-}
 .window-status {
   flex-wrap: wrap;
   padding: 0 12px;

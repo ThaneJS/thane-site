@@ -5,6 +5,7 @@ import { CopyButton } from '../ui/copy-button.component.js';
 import { AppPreview } from './app-preview.component.js';
 import { BenchEditor } from './bench-editor.component.js';
 import { CommandPalette, type Command } from './command-palette.component.js';
+import { CompiledCode } from './compiled-code.component.js';
 import { ConsoleView } from './console-view.component.js';
 import { ExamplePicker } from './example-picker.component.js';
 import { FileExplorer } from './file-explorer.component.js';
@@ -14,12 +15,11 @@ import { PlaygroundSettings } from './playground-settings.component.js';
 import { ProblemList } from './problem-list.component.js';
 import { downloadProject, projectAsMarkdown, shareLink, type Project } from './project.service.js';
 import { bottomHeight, sideWidth, textSize, viewWidth, wrapLines } from './settings.store.js';
-import { ShippedCode } from './shipped-code.component.js';
 import { SplitHandle } from './split-handle.component.js';
 import { createWorkbench } from './workbench.js';
 
 type Side = 'files' | 'examples' | 'settings';
-type Bottom = 'problems' | 'console' | 'output' | 'ships';
+type Bottom = 'problems' | 'console' | 'output' | 'compiled';
 
 const VERSION = import.meta.env.THANE_SITE_VERSION ?? '';
 
@@ -93,7 +93,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
     { label: 'Show the problems', keys: 'Ctrl Shift M', run: () => bottom('problems') },
     { label: 'Show the console', keys: 'Ctrl `', run: () => bottom('console') },
     { label: 'Show the build output', run: () => bottom('output') },
-    { label: 'Show what ships', run: () => bottom('ships') },
+    { label: 'Show the compiled code', run: () => bottom('compiled') },
     { label: 'Show or hide the panel', keys: 'Ctrl J', run: () => bottom(bottom() ? null : 'problems') },
     { label: 'Wrap long lines, or not', keys: 'Alt Z', run: () => wrapLines(!wrapLines()) },
     { label: 'Download the project as a zip', run: download },
@@ -240,8 +240,8 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
               <button aria-pressed=${bottom() === 'output' ? 'true' : 'false'} @click=${toggleBottom('output')}
                 >Build output</button
               >
-              <button aria-pressed=${bottom() === 'ships' ? 'true' : 'false'} @click=${toggleBottom('ships')}
-                >What ships</button
+              <button aria-pressed=${bottom() === 'compiled' ? 'true' : 'false'} @click=${toggleBottom('compiled')}
+                >Compiled code</button
               >
               ${when(
                 bottom() === 'console' && bench.lines().length > 0,
@@ -252,7 +252,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
               ${when(bottom() === 'problems', html`<div>${ProblemList({ bench })}</div>`)}
               ${when(bottom() === 'console', html`<div>${ConsoleView({ bench })}</div>`)}
               ${when(bottom() === 'output', html`<pre class="output">${bench.output().join('\n')}</pre>`)}
-              ${when(bottom() === 'ships', html`<div>${ShippedCode({ bench })}</div>`)}
+              ${when(bottom() === 'compiled', html`<div>${CompiledCode({ bench })}</div>`)}
             </div>
           </section>
         </div>

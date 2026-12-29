@@ -9,12 +9,12 @@ import { strings } from '../strings.js';
 import { CopyButton } from '../ui/copy-button.component.js';
 import { DiagnosticCard } from './diagnostic-card.component.js';
 
-type Output = 'result' | 'console' | 'ships';
+type Output = 'result' | 'console';
 
 const kilobytes = (bytes: number): string => `${(bytes / 1000).toFixed(bytes < 100_000 ? 1 : 0)} KB`;
 
 /**
- * Every piece of code on the site: its files, what it does when it runs, what the build says of it and what it ships.
+ * Every piece of code on the site: its files, what it does when it runs, what the build says of it and how much it ships.
  * It is locked: it is read, used, copied and opened in the playground, and not edited here.
  */
 export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
@@ -67,11 +67,6 @@ export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
     else round(round() + 1);
     announce('The example starts again');
   };
-
-  const shipped = computed(async (cancelled) => {
-    const address = output() === 'ships' ? chosen().module : undefined;
-    return address ? (await fetch(address, { signal: cancelled })).text() : '';
-  });
 
   /** Marks the lines an address names, `3` or `3-5`, in the file that shows */
   const markLines = (range: string) => {
@@ -178,14 +173,6 @@ export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
                         </button>
                       `,
                     )}
-                    ${when(
-                      runs(),
-                      html`
-                        <button aria-pressed=${output() === 'ships' ? 'true' : 'false'} @click=${output('ships')}>
-                          What ships
-                        </button>
-                      `,
-                    )}
                   </div>
                   ${when(
                     !broken() && wanted(),
@@ -225,12 +212,6 @@ export const CodeWindow = defineComponent<IslandProps>(({ props }) => {
                     empty: html`<p class="log none">Nothing has been logged yet.</p>`,
                   })}
                 </div>
-                <pre
-                  class="ships"
-                  hidden=${output() !== 'ships'}
-                  tabindex="0"
-                  aria-label="The script this example ships"
-                ><code>${shipped.error() ? 'The script could not be loaded.' : shipped()}</code></pre>
               </div>
             `,
           )}
