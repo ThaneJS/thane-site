@@ -68,7 +68,7 @@ An `async` function makes the computed a loader. It starts when something first 
 ## Caveats {#caveats}
 
 - **It runs as it is made, and then only when it is wanted.** If a template, an effect or another computed follows it, it runs after each change. If nothing does, it waits for the next read, and ten writes in between cost nothing.
-- **A read is never stale.** In a `batch()` and in the middle of a notification, a read works the value out again if any signal was written since. So the function may run more often than its sources change: let it return a value and do nothing else.
+- **A read is never stale.** A `batch()` holds notifications back, and a read inside it still sees what was written. It looks at the sources, and the function runs if one of them has changed. Before 0.4.1 it also ran after a write to any other signal.
 - **An error belongs to the reader.** When the function throws, each read throws that error until a source changes. What subscribes, such as a text in a template, keeps the last value, and the error is reported to the page.
 - **A setup owns what it creates.** A computed made in a setup, an `onMount` or a run of an effect is disposed with it. One in a module follows its sources until you call `dispose()`.
 - **Each new object is a new value.** `computed(() => ({ … }))` differs from itself after every run, so its followers are told each time. Return a number, a text or an item that already exists where you can.

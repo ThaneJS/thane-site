@@ -24,7 +24,7 @@ exec thane check
 
 ```text
 src/pages/cart.ts:9:20 - error THANE417: `double` was read once from `count()` in setup and will not update.
-  fix: Read `count() * 2` in the template, or make `double` a `computed`.
+  fix: Read `count() * 2` in the template, make `double` a `computed`, or `untrack()` the read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 Check failed with 1 error.
 ```

@@ -12,7 +12,7 @@ actions) are also the failing examples of the numbered [Reactivity Rules](reacti
 form that builds.
 
 A project sets the severity of any rule and of those three, or turns it off, with `lint` in `thane.config.json`:
-`"lint": { "THANE405": "off" }` ([Lint Severities](cli.md#lint-severities)). What the compiler itself reports is
+`"lint": { "THANE405": "off" }` ([Lint Severities](https://thanejs.dev/docs/reference/configuration#lint)). What the compiler itself reports is
 always an error: the [template errors](#template-errors), the
 [errors of an async computed or an action](#async-computed-and-action-errors), THANE404 for a ternary, an `&&` or a
 `.map()` of templates, and the [build errors](#build-errors). Any other code in `lint` stops the command with an error.
@@ -44,7 +44,7 @@ about as the file writes it (`header`, `@click.prevnet`, `<div>`), and source te
 Every entry below is under an anchor of its code's name, in lower case: `#thane403`.
 
 Every mistake of a file is printed, and not the first alone: each component's, each attribute's and each `${…}`'s.
-A diagnostic is printed once, by `thane build`, `thane dev` and [`thane check`](cli.md#thane-check), which reports
+A diagnostic is printed once, by `thane build`, `thane dev` and [`thane check`](https://thanejs.dev/docs/reference/cli#check), which reports
 everything a build would without building. `thane check --json` gives each as one JSON object with the same parts:
 `code`, `severity`, `file`, `line`, `column`, `message`, `fix` and `docs`.
 
@@ -164,7 +164,7 @@ html`${Header}<p>${Badge({ label: 'New' })}</p>`;
 The same is reported where a `${…}` of a template gives a template only when the code runs, which is known by its
 type: a computed or a function that gives one of two fragments, a `when()` or a component call; a component made in
 the setup; a fragment held by an object. The page would show an empty place there. Write the choice in the template,
-with [`when()`](directives/when.md), and make a component of what takes values.
+with [`when()`](https://thanejs.dev/docs/guide/conditionals), and make a component of what takes values.
 
 ```typescript
 const List = html`<p>The list</p>`;
@@ -201,7 +201,7 @@ A template inside another one is [THANE404](#thane404)'s to report, and a variab
 
 An `html` template inside another is compiled where it is the whole `${…}` (it is inlined), an argument of a
 directive (a `when()` branch, a `repeat()` row or its `empty` template), or the value of a child component's prop
-(a slot, see [Slots](components.md#slots)). Anywhere else, such as an argument of your own function or an
+(a slot, see [Slots](https://thanejs.dev/docs/guide/props#optional-and-markup)). Anywhere else, such as an argument of your own function or an
 attribute's value, it would be a plain value, and it is reported. An attribute takes text: a template written as
 its value (``title=${html`<b>New</b>`}``) is reported with that fix, and the type check says the same (`TS1360`).
 
@@ -532,7 +532,7 @@ Each is reported once. TypeScript has an error of its own for a function where a
 (`TS1360: Type 'Signal<number>' does not satisfy the expected type 'ThaneContent'`), which names neither the mistake
 nor the call that mends it: the type check reports THANE414 in its place. A signal as the handler of an event
 type-checks, since a signal is a function, so the lint rule reports that one. With
-[`lint`](cli.md#lint-severities) set to `"off"` for the code, the type errors are left as TypeScript words them.
+[`lint`](https://thanejs.dev/docs/reference/configuration#lint) set to `"off"` for the code, the type errors are left as TypeScript words them.
 
 Not reported, because the template takes the signal itself there:
 
@@ -541,7 +541,7 @@ Not reported, because the template takes the signal itself there:
 - ``when(found, (item) => html`…`)`` and ``when(props.label, html`…`)``, for a signal that may be missing: the
   condition is whether there is one ([THANE018](#thane018));
 - `when(user, …)`, for an async computed: `when()` shows what it has to show
-  ([An Async Computed](directives/when.md#an-async-computed)). Anywhere else an async computed is a signal like
+  ([An Async Computed](https://thanejs.dev/docs/guide/loading-data#states)). Anywhere else an async computed is a signal like
   any other: `${user}` and `repeat(user, …)` are reported.
 
 A `${…}` alone in a tag is the place of an element ref, and anything else there is [THANE016](#thane016).
@@ -618,7 +618,8 @@ export const Chart = defineComponent(() => {
 
 A setup runs once. A variable it fills from a signal holds the value the signal had then, so a template that shows
 the variable never changes. A prop is the same: it follows the parent's signal where it is read
-([Props That Read a Signal](components.md#props-that-read-a-signal)), and a variable holds what it was.
+([Props That Read a Signal](https://thanejs.dev/docs/guide/props#values-that-follow)), and a variable holds what it was. Where the first
+value is the one you want, [`untrack()`](https://thanejs.dev/docs/reference/untrack) says so: `const first = untrack(() => count() * 2)`.
 
 <!-- fails: THANE417 -->
 ```typescript
@@ -694,7 +695,7 @@ Not reported:
   `const start = todos().length` and `computed(() => todos().length - start)`;
 - a signal or a function that the variable holds, called in the template (`form.name()`);
 - what an event handler reads, and a function handed to a child (`onPick: () => pick(id)`), which run later;
-- a value read once on purpose, which is written with [`untrack()`](signals.md#untrack):
+- a value read once on purpose, which is written with [`untrack()`](https://thanejs.dev/docs/reference/untrack):
 
 ```typescript
 const count = signal(0);
@@ -704,7 +705,7 @@ html`<p>Started at ${initial}, now ${count()}</p>`;
 ```
 
 A store's signal is known by its type, and so is which prop is a value and which is a signal or a function handed
-on ([Signals, Functions and Their Types](templates.md#signals-functions-and-their-types)). A prop typed `any` counts
+on ([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed)). A prop typed `any` counts
 as a value: give it its type, or read it where the template shows it.
 
 ---
@@ -745,7 +746,7 @@ It reports a signal called with an argument in the function `computed()` is give
 `register(() => picked(id()))`), in every file of the build: a computed of a store module is
 checked like a component's. The signal is one the file declares with `signal()`, a store's, or a signal prop: the
 last two are known by their types
-([Signals, Functions and Their Types](templates.md#signals-functions-and-their-types)).
+([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed)).
 
 It also follows a function that the computed calls, one call deep: a function declaration, what a `const` holds, or
 a member (`cart.touch()`), in the same file or in another of the app's. A write in its body, or in a callback it hands
@@ -773,7 +774,7 @@ Not reported:
 
 The build does not see a write that it does not follow, such as one that is made two calls deep. A development build (`thane dev`, and `thane build` without `--prod`) reports it as it runs: the write throws, and
 the computed gives that error the way it gives any error of its function, to whatever reads it, or as a reported
-error when only a binding follows it ([Computed Signals](signals.md#computed-signals)). The error names the
+error when only a binding follows it ([Computed Signals](https://thanejs.dev/docs/guide/computed)). The error names the
 computed by its function, and by the component whose setup created it:
 
 ```text
@@ -782,7 +783,7 @@ computed by its function, and by the component whose setup created it:
 
 A production build has no such check.
 
-The function [`linked()`](signals.md#linked-signals) is given works out a value in the same way, and is held to the
+The function [`linked()`](https://thanejs.dev/docs/guide/linked-state) is given works out a value in the same way, and is held to the
 same. A write in it is reported:
 
 <!-- fails: THANE418 -->
@@ -831,7 +832,7 @@ count(5);
 
 It is reported by the build's type check, in every file the check reads, in place of the type error TypeScript has
 for the call (`TS2554: Expected 0 arguments, but got 1`), which says nothing of signals. It fails the build with
-[`--no-strict-type-check`](cli.md#thane-build) too. The fix names the signals the computed
+[`--no-strict-type-check`](https://thanejs.dev/docs/reference/cli#build-flags) too. The fix names the signals the computed
 reads, where the computed is declared with `computed()` in the project:
 
 ```text
@@ -842,10 +843,10 @@ src/pages/cart.ts:14:3 - error THANE419: `doubled` is a computed and cannot be w
 
 A read-only signal that is no computed, such as a `ReadonlySignal` a store exposes or a parent passes as a prop, is
 reported the same way: write the signal behind it where that one is declared, or call what its owner exports to
-change it ([Read-Only Signals](signals.md#read-only-signals)).
+change it ([Read-Only Signals](https://thanejs.dev/docs/reference/readonly-signal)).
 
-[`lint`](cli.md#lint-severities) sets its severity like a rule's, in a build and in
-[`thane check`](cli.md#thane-check): `"warning"` lets the build go on and the check pass, and `"off"` leaves the
+[`lint`](https://thanejs.dev/docs/reference/configuration#lint) sets its severity like a rule's, in a build and in
+[`thane check`](https://thanejs.dev/docs/reference/cli#check): `"warning"` lets the build go on and the check pass, and `"off"` leaves the
 type error as TypeScript words it, which fails a check and a build as every type error does.
 
 An async computed is a computed, and a write to one is reported the same way
@@ -921,7 +922,7 @@ declared in, `const rows = computed(() => user()?.rows ?? [])` and `${rows().len
 
 **One that is read again.** `user.reload()`, and the reload that follows an action's `user.optimistic()`, read
 what is on screen once more. When that fails, what loaded stays, and the `failed` template does not show: it is
-for a value there is none for ([An Async Computed](directives/when.md#an-async-computed)). So a computed that is
+for a value there is none for ([An Async Computed](https://thanejs.dev/docs/guide/loading-data#states)). So a computed that is
 read again has its `error()` read outside that template too:
 
 <!-- fails: THANE420 -->
@@ -1063,7 +1064,7 @@ const save = action(async () => {
 ```
 
 Nor is one whose `catch` tells what it caught and then throws it on, which gives up an
-[`optimistic()`](api-reference.md#actions) choice: `catch (error) { status(String(error)); throw error; }`.
+[`optimistic()`](https://thanejs.dev/docs/reference/action) choice: `catch (error) { status(String(error)); throw error; }`.
 
 Any other `catch` that throws, a `finally` that throws, a `try` with no `catch`, and an `await` before the `try` or in
 the `catch` leave a failure that reaches `error()`, and the action is held to the rule. So is one whose `catch` does
@@ -1195,7 +1196,7 @@ It reports a signal called with an argument that names a `const` of the same fun
 from the same signal and an `await` (or a `for await`) comes between the two. It looks at every `async` function
 of the build, the function of an action included. The signal is one the file declares with `signal()`, a store's,
 or a signal prop: the last two are known by their types
-([Signals, Functions and Their Types](templates.md#signals-functions-and-their-types)).
+([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed)).
 
 Not reported:
 
@@ -1286,7 +1287,7 @@ It reports a signal called with an argument, in every file of the build:
   `settle` gives its parameter to `.then()`, or calls it in one or after an `await`.
 
 The signal is one the file declares with `signal()`, a store's, or a signal prop
-([Signals, Functions and Their Types](templates.md#signals-functions-and-their-types)).
+([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed)).
 
 Not reported:
 
@@ -1319,7 +1320,7 @@ A function of a package, an `async` function and a function that one calls in tu
 does not see what they write.
 
 A project with loads written by hand can move them over one at a time: `"lint": { "THANE423": "warning" }` in
-`thane.config.json` shows each of them and lets the build go on ([Lint Severities](cli.md#lint-severities)).
+`thane.config.json` shows each of them and lets the build go on ([Lint Severities](https://thanejs.dev/docs/reference/configuration#lint)).
 
 ---
 
@@ -1356,7 +1357,7 @@ src/stores/search.ts:6:26 - warning THANE424: `fetch(`/api/search?q=${encodeURIC
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane424
 ```
 
-The load of a page ([Loading a Page's Data](routing.md#loading-a-pages-data)) gets a signal too, aborted when the
+The load of a page ([Loading a Page's Data](https://thanejs.dev/docs/guide/routing#page-loads)) gets a signal too, aborted when the
 visitor goes elsewhere before the page shows: `async ({ params }, signal) => … fetch(url, { signal }) …`.
 
 It is a warning because the value is right either way: the answer of an overtaken run is dropped. It reports a
@@ -1558,7 +1559,7 @@ So is a value worked out from it under another name: a `const` of the action
 worked out before, and used in the function: `const done = !todo.done; todos.optimistic((rows) => …done…)`.
 
 Not reported: a value that reads other signals (`likes.optimistic(id() + 1)`), and the computed's `loading()` and
-`error()`. A value given with a key ([Actions](api-reference.md#actions)) is held to the same, and the fix keeps
+`error()`. A value given with a key ([Actions](https://thanejs.dev/docs/reference/action)) is held to the same, and the fix keeps
 the key.
 
 ---
@@ -1617,11 +1618,9 @@ function.
 
 **Severity:** Error
 
-A computed's function can run again without a change in what it reads: a read while subscribers run computes again
-when any signal was written since ([A Computed Makes No Signals](signals.md#a-computed-makes-no-signals)). What
-the function makes is made again. A signal or a linked signal starts over from its first value, and what was
-written to the one before is lost; a computed or an effect is one more on each run, and the ones before are not
-disposed.
+A computed's function runs again when a signal it read has changed, and what the function makes is made again. A signal
+or a linked signal starts over from its first value, and what was written to the one before is lost; a computed or an
+effect is one more on each run, and the ones before are not disposed.
 
 <!-- fails: THANE432 -->
 ```typescript
@@ -1821,7 +1820,7 @@ Not reported:
 - a write in a condition, or after a `return`: `if (n() > 5) n(n() - 1)` comes to rest;
 - a value that may be the one it read, `n(Math.min(n(), 10))` and `text(text().trim())`;
 - a write of a signal that another effect, or a computed the effect reads, follows. A development build stops that
-  loop as it runs ([Circular Dependencies](signals.md#circular-dependencies)).
+  loop as it runs ([Circular Dependencies](https://thanejs.dev/docs/guide/effects#common-mistakes)).
 
 ---
 
@@ -1945,7 +1944,7 @@ src/links.ts:3:9 - error THANE437: No route of the app has the path `/abuot`, wh
 
 `navigate(path)` is judged in the same way. Its type takes the paths of the app and no `string`, which may be any text:
 write `as const` after the object or the list that holds the path, or declare what holds it as
-[`RoutePaths`](routing.md#type-safe-routes).
+[`RoutePaths`](https://thanejs.dev/docs/reference/route-paths).
 
 Not reported:
 
@@ -2059,7 +2058,7 @@ otherwise.
 The prefixes other frameworks bind with mean nothing in a template: Vue's `:src`, and Lit's `.value` for a
 property and `?disabled` for an attribute that is there or not. An attribute is bound by its value, and the
 compiler writes it the way the attribute needs: `value`, `checked`, `disabled` and the other form and state
-attributes as DOM properties ([Attribute Bindings](templates.md#attribute-bindings)).
+attributes as DOM properties ([Attribute Bindings](https://thanejs.dev/docs/guide/templates#attributes)).
 
 <!-- fails: THANE006 -->
 ```typescript
@@ -2127,7 +2126,7 @@ html`<p class=${tone()}>Saved</p><label for="email">Email</label>`;
 A value bound to an event handler attribute is reported under this code too: `onclick=${…}`, `onerror="…${…}"`, and
 JSX's `onClick=${…}`, which HTML reads as the same attribute. The browser runs the text of such an attribute as a
 script when the event happens, so the value would be code, and text that came from a user or a server would run. A
-handler is bound with `@` and the event's name ([Event Handling](event-handling.md)). An `on…` attribute written out
+handler is bound with `@` and the event's name ([Event Handling](https://thanejs.dev/docs/guide/events)). An `on…` attribute written out
 in full, with no `${…}` in it, is the app's own text and stays as it is. On an element of HTML or SVG every bound `on…`
 attribute that can name an event is reported, as a browser can have events of its own. On an element with a hyphen in
 its name it is those the DOM has an event for: `onready=${…}` on an element of your own is an attribute like any other.
@@ -2257,7 +2256,7 @@ html`<textarea bind:value=${note}></textarea>`;
 ```
 
 A document's title is set in code: a route's `meta: { title }`, `setMeta({ title })` from `thane/router`
-([Route Heads](routing.md#route-heads)), or `document.title` in an `effect()`. A component's rules go in its
+([Route Heads](https://thanejs.dev/docs/guide/head-and-seo)), or `document.title` in an `effect()`. A component's rules go in its
 `styles`, and what changes is bound as a `class:name` or a `style` attribute.
 
 A component directly in an `<svg>` or a `<math>` is reported, and so is HTML in a branch or a row that stands in one.
@@ -2325,7 +2324,7 @@ html`<div><span>${status()}</span></div>`;
 
 A component written as an element is reported too. `<Badge count=${n()} />` is an unknown element, `<badge>`, to
 the browser, and no component is mounted: a component is placed with a call in the content
-([Child Components](templates.md#child-components-in-templates)). An element's name is written in lower case; a
+([Child Components](https://thanejs.dev/docs/guide/components)). An element's name is written in lower case; a
 name of HTML in capitals (`<DIV>`) is the same element, and is left alone.
 
 <!-- fails: THANE009 -->
@@ -2490,7 +2489,7 @@ html`<div>${when(open(), when(busy(), html`<p>Busy</p>`))}</div>`;
 ```
 
 For an async computed, `when()` is given the computed itself, what shows once it has loaded, and its options,
-written in the call ([An Async Computed](directives/when.md#an-async-computed)):
+written in the call ([An Async Computed](https://thanejs.dev/docs/guide/loading-data#states)):
 
 <!-- fails: THANE014 -->
 ```typescript
@@ -2537,7 +2536,7 @@ html`<div @wheel.passive.prevent=${zoom}>…</div>`;
 html`<form @submit.prevent=${save}>…</form>`;
 ```
 
-The modifiers are listed in [Event Handling](event-handling.md#modifiers). An unknown one would otherwise be dropped
+The modifiers are listed in [Event Handling](https://thanejs.dev/docs/guide/events#modifiers). An unknown one would otherwise be dropped
 without a word, and the handler run without the `preventDefault()` it asked for.
 
 The name of an event is written as the DOM has it, in lower case. A listener of `keyDown` is one of an event that
@@ -2591,10 +2590,10 @@ html`<p bind:text=${label} class:active>…</p>`;
 html`<input bind:value=${label} /><p class:active=${selected()}>…</p>`;
 ```
 
-Any other `bind:` is reported, with what a template has for it: `bind:this` is a [ref](templates.md#element-refs), and
+Any other `bind:` is reported, with what a template has for it: `bind:this` is a [ref](https://thanejs.dev/docs/guide/element-refs), and
 `bind:group` a radio group's one signal. So is `bind:checked` or `bind:value` on a radio button, and `bind:value` on a
 checkbox. A browser tells a page which radio of a group is chosen, and not which one no longer is, so with a signal for
-each the ones chosen before would stay `true` ([Two-Way Bindings](templates.md#two-way-bindings)):
+each the ones chosen before would stay `true` ([Two-Way Bindings](https://thanejs.dev/docs/guide/forms#fields)):
 
 <!-- fails: THANE017 -->
 ```typescript
@@ -2603,7 +2602,7 @@ html`<input type="radio" name="size" bind:checked=${small} />`;
 ```
 
 A `class` with a `${…}` is written whole each time a signal in it changes, and takes away what a `class:name` beside it
-had added. An element has one or the other ([Class Toggles](templates.md#class-toggles)):
+had added. An element has one or the other ([Class Toggles](https://thanejs.dev/docs/guide/classes-and-styles#toggle)):
 
 <!-- fails: THANE017 -->
 ```typescript
@@ -2658,8 +2657,8 @@ An event binding subscribes to nothing and is not reported: `@click=${props.onCl
 ## Async Computed and Action Errors
 
 Reported by the compiler while it compiles an async computed
-([Async Computeds](api-reference.md#async-computeds)) or the function of an action
-([Actions](api-reference.md#actions)), as a build error at the code it is about. Like a template error it cannot be
+([Async Computeds](https://thanejs.dev/docs/reference/async-computed)) or the function of an action
+([Actions](https://thanejs.dev/docs/reference/action)), as a build error at the code it is about. Like a template error it cannot be
 turned off: what it reports would not be compiled correctly.
 
 <a id="thane425"></a>
@@ -2799,7 +2798,7 @@ An `await` in a function written inside the async computed's function is that fu
 
 ### THANE200 — no tsconfig.json for the type check
 
-Every build and every [`thane check`](cli.md#thane-check) runs the type check, which reads the project's own
+Every build and every [`thane check`](https://thanejs.dev/docs/reference/cli#check) runs the type check, which reads the project's own
 `tsconfig.json`. A project without one, or with one that cannot be read as JSON, stops the build: the check cannot
 run, and without the types the compiler cannot tell which values are signals. `--no-strict-type-check` does not
 change this. `thane init` writes a `tsconfig.json` that extends `thane/tsconfig.json`.
@@ -2836,6 +2835,6 @@ entries `thane/tsconfig.json` has:
 }
 ```
 
-It stops the build with `--no-strict-type-check` too, and [`thane check`](cli.md#thane-check) reports it.
+It stops the build with `--no-strict-type-check` too, and [`thane check`](https://thanejs.dev/docs/reference/cli#check) reports it.
 
 ← [Back to Docs](README.md)

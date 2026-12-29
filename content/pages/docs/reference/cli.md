@@ -143,7 +143,7 @@ It reads the config file for `"entry"`, `"html"`, `"define"`, `"envPrefix"` and 
 
 ```text
 src/pages/cart.ts:9:20 - error THANE417: `double` was read once from `count()` in setup and will not update.
-  fix: Read `count() * 2` in the template, or make `double` a `computed`.
+  fix: Read `count() * 2` in the template, make `double` a `computed`, or `untrack()` the read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 Check failed with 1 error.
 ```
@@ -196,7 +196,7 @@ The second line writes `ui/user-card/user-card.component.ts` and `user-card.comp
 | Flag | What it does |
 | --- | --- |
 | `--help`, `-h` | Prints the help and exits |
-| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.4.0 (for Bun 1.5.0)` |
+| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.4.1 (for Bun 1.5.0)` |
 | `--verbose`, `-V` | Prints more of what the build does |
 | `--quiet`, `-q` | Prints errors only |
 

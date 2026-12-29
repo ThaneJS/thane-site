@@ -53,7 +53,7 @@ Change the visitor's name: the log stays quiet. Without `untrack()` the visit wo
 ## Caveats {#caveats}
 
 - **It covers reads that happen while `fn` runs.** In an async computed, keep the `await` outside: `untrack(() => city())` is a value, and that is what to pass on.
-- **It does not hold a value still in a computed.** It may run for other reasons, such as a read in a batch, and then reads the untracked signal afresh. To keep a rate or a date until one given signal changes, put the `untrack()` in a `linked()` signal. That function runs for its sources and for nothing else.
+- **In a computed it holds the value until the next run.** The function runs again when a signal it follows has changed, and then reads the untracked one afresh. A rate or a date stays what it was until that moment. Before 0.4.1 a read in a `batch()` could bring the new value earlier.
 - **Writes are not affected.** A signal that is written in `untrack()` notifies as always, and in a computed it stays forbidden.
 - **Handlers have no use for it.** Nothing is followed in an event handler, an `action()` or a timer.
 

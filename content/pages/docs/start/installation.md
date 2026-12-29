@@ -21,7 +21,7 @@ They end in the same place: a project with `thane` in it, and four scripts.
 **Bun 1.5.0, exactly.** Every `thane` command runs on [Bun](https://bun.sh), and Bun also bundles, splits and minifies what Thane's compiler writes. Another version of Bun could therefore make another app from the same source. Each Thane is released for the one version that its tests ran on, and `thane --version` prints both:
 
 ```text
-thane v0.4.0 (for Bun 1.5.0)
+thane v0.4.1 (for Bun 1.5.0)
 ```
 
 `thane check`, `build`, `dev` and `serve` stop on any other version, older or newer, and say which one to install.

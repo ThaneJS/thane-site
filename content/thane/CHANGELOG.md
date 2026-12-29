@@ -7,13 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-29
+
+What a person typed into a field could be lost without a message, in an app that keeps it in a `linked()` signal over a `computed`. An app with such a field should move to this version; nothing has to change in its code.
+
+### Fixed
+
+- **What was written to a `linked()` signal stays until its source changes,** also when the source is a `computed` that makes a list or an object. With `const open = computed(() => tasks().filter((task) => !task.done))` and `const title = linked(() => open()[0].title)`, a write to any other signal could put `title` back to its first value: when it was read in a `batch()`, or while an effect or another subscriber ran.
+- **A `linked()` signal that makes a list or an object from such a `computed` comes to rest.** Read by another `computed`, or beside a second one like it, it was set again and again until an error stopped it ("Signals keep setting each other" in a development build, "Maximum call stack size exceeded" in production), and the page kept the old list.
+- **The function of a `computed` runs only when a signal it read has changed.** Read in a `batch()`, or while subscribers ran, it ran again after a write to any signal at all, and a list it made was then another list. A value it reads with `untrack()` is now always the one of its last run.
+- **Two `computed` functions that read each other in a circle end with an error** when something follows them. The page hung.
+- **`thane build --prerender` waits for its browser on Windows** when the browser still holds the file with its address. The build could end with `EBUSY: resource busy or locked`.
+
+### Performance
+
+- **Reading and updating a `computed` takes the same time or less** (Chrome 159): about 30% less for one that reads five signals, and for a `batch()` that reads one after each write. To create one takes about 10% more. An app that uses `computed` grows by about 110 bytes, before compression; any other app stays as it was.
+
+### Changed
+
+- **THANE417 says what to write when the first value is the one you want:** its `fix:` line also names `untrack()`, beside a read in the template and a `computed`. `const total = untrack(() => cups() * 3.5)` was accepted before; the message did not say so.
+
 ## [0.4.0] - 2026-12-27
 
 A component that is a whole row of a list stands in its own element, as it does everywhere else. An app without such a list is the app that 0.3.1 built.
 
 ### Breaking
 
-- **A row that is a component is mounted in the component's element, not in a `<div>`:** `repeat(cards(), (card) => UiCard({ card }))` makes `<ui-card>` rows, and a parent's or a global stylesheet reaches them with `ui-card { … }` ([Styling](docs/styling.md#a-component-from-outside)). Two things to look for in an app that has such a list:
+- **A row that is a component is mounted in the component's element, not in a `<div>`:** `repeat(cards(), (card) => UiCard({ card }))` makes `<ui-card>` rows, and a parent's or a global stylesheet reaches them with `ui-card { … }` ([Styling](https://thanejs.dev/docs/guide/styling#from-outside)). Two things to look for in an app that has such a list:
   - A rule or a script that found the rows as `div` (`.list > div`) names the component's element now (`.list > ui-card`).
   - A rule for `ui-card` in a parent's or a global stylesheet applies to the rows as well.
 
@@ -35,7 +55,7 @@ The build refuses a mistake in list rows that 0.3.0 let through, and every page 
 
 ### Changed
 
-- **The documentation says what the code does,** in about fifty places where it did not. Those an app may have gone by: a component that is a whole row of a list stands in a `<div>`, not in an element of its own name ([Styling](docs/styling.md#a-component-from-outside)); a project without a `tsconfig.json` does not build ([Templates](docs/templates.md#signals-functions-and-their-types)); a production build leaves out the router's messages in the console with every other `console.*` call ([Routing](docs/routing.md)); and a signal made in a function that a computed calls is reported, one call deep ([Signals](docs/signals.md#a-computed-makes-no-signals)).
+- **The documentation says what the code does,** in about fifty places where it did not. Those an app may have gone by: a component that is a whole row of a list stands in a `<div>`, not in an element of its own name ([Styling](https://thanejs.dev/docs/guide/styling#from-outside)); a project without a `tsconfig.json` does not build ([THANE200](docs/lint-rules.md#thane200)); a production build leaves out the router's messages in the console with every other `console.*` call ([Not-Found and Error Pages](https://thanejs.dev/docs/recipes/not-found-and-error-pages#report-it)); and a signal made in a function that a computed calls is reported, one call deep ([THANE432](docs/lint-rules.md#thane432)).
 - **The guide for agents, `AGENTS.md`,** says that `${open() && 'text'}` is refused, and which errors come with a `fix:` line.
 - **The package's homepage is [thanejs.dev](https://thanejs.dev),** and the README has the new logo and Thane's place in js-framework-benchmark.
 
@@ -79,7 +99,7 @@ Components compiled by an earlier version, for example in a library, have to be 
 
 #### The tools
 
-- **Each version of Thane builds with one version of Bun, this one with 1.5.0.** Bun is the bundler now, so another Bun could write another app. `thane check`, `build`, `dev` and `serve` stop on any other version and say how to install the right one ([CLI](docs/cli.md#the-bun-a-thane-builds-with)).
+- **Each version of Thane builds with one version of Bun, this one with 1.5.0.** Bun is the bundler now, so another Bun could write another app. `thane check`, `build`, `dev` and `serve` stop on any other version and say how to install the right one ([CLI](https://thanejs.dev/docs/reference/cli#bun)).
 - **A project is checked by TypeScript 7.** It has removed some options of `tsconfig.json` (`baseUrl`, `moduleResolution: "node"`, `target: "ES5"`): each is an error that names it. A project that extends `thane/tsconfig.json` has none of them.
 - **A type error fails the build.** 0.2.0 printed it and built anyway. `--no-strict-type-check`, or `"strictTypeCheck": false` in `thane.config.json`, prints it as a warning. These stop a build either way: a project without a `tsconfig.json`, or with one that cannot be read (THANE200), and a source that `tsconfig.json` does not include (THANE203).
 - **esbuild is gone, and `--target` with it.** A build keeps the JavaScript an app is written in. The browsers are the ones they were: Chrome 120, Firefox 117, Safari 17.2, Edge 120 and later.
@@ -87,11 +107,11 @@ Components compiled by an earlier version, for example in a library, have to be 
 
 #### Templates
 
-- **What a `${…}` takes is typed.** In content: text, a number, a boolean, nothing, or templates. In a tag: text, a number, a boolean or nothing. On an event: a handler for that event, or a call that runs on it. An object (which showed `[object Object]`), a promise and a signal without its call are errors where they are written ([Templates](docs/templates.md#what-a--takes)). `disabled`, `checked` and their like take `true` or `false`: `disabled=${busy() ? '' : null}` never disabled anything.
+- **What a `${…}` takes is typed.** In content: text, a number, a boolean, nothing, or templates. In a tag: text, a number, a boolean or nothing. On an event: a handler for that event, or a call that runs on it. An object (which showed `[object Object]`), a promise and a signal without its call are errors where they are written ([Templates](https://thanejs.dev/docs/reference/template-syntax)). `disabled`, `checked` and their like take `true` or `false`: `disabled=${busy() ? '' : null}` never disabled anything.
 - **An `html` template is a `Fragment`,** a type `thane` exports. It was `any`, so code that used a template as a string no longer type-checks.
 - **A template is written where the compiler reads it:** in a component, a `const`, another template, `when()` or `repeat()`. One that a function returns, or that stands in an object or an array, showed an empty place or its markup as text. It is THANE403.
 - **An attribute is left out for `null` and `undefined`.** `aria-current=${id === selected() ? 'page' : undefined}` wrote `aria-current="undefined"`. `true` and `false` are still written as words, as `aria-expanded` takes them.
-- **A space you write is on the page, and a line break between two tags is not.** `<b>Name:</b> ${name()}` in a row showed `Name:Ada`, and `<b>x</b> <i>y</i>` showed `xy` ([Whitespace](docs/templates.md#whitespace)). The content of `<pre>` and `<textarea>` is kept as written.
+- **A space you write is on the page, and a line break between two tags is not.** `<b>Name:</b> ${name()}` in a row showed `Name:Ada`, and `<b>x</b> <i>y</i>` showed `xy` ([Whitespace](https://thanejs.dev/docs/guide/templates#whitespace)). The content of `<pre>` and `<textarea>` is kept as written.
 - **The empty template of a `repeat()` is one static element** (THANE011), and a row is one element, with nothing beside it (THANE007). Two rows with one key are an error in a development build, which names the key.
 
 #### Components and routes
@@ -113,7 +133,7 @@ Components compiled by an earlier version, for example in a library, have to be 
 
 #### Building and serving
 
-- **A build empties only an output folder of its own.** `--out .` or `"outDir": "./src"` deleted what the folder held. A folder that holds the project, the entry, the HTML file or the assets is refused, and one outside the project is built into and not emptied, unless `--empty-out-dir` is on the command line ([The Output Folder](docs/cli.md#the-output-folder)).
+- **A build empties only an output folder of its own.** `--out .` or `"outDir": "./src"` deleted what the folder held. A folder that holds the project, the entry, the HTML file or the assets is refused, and one outside the project is built into and not emptied, unless `--empty-out-dir` is on the command line ([The Output Folder](https://thanejs.dev/docs/reference/cli#build-flags)).
 - **A build writes through no link** in its output folder, in `.thane` or in the public folder. It stops, or leaves the file out, and names the link.
 - **`thane dev` and `thane serve` answer to their own names:** `localhost`, an IP address, and the name `--host` gives. Start a server that is reached by another name with that name: `--host my-name.test`. `--host` takes a host name or an IP address and nothing else.
 - **A build fails for what it left out before.** An asset that could not be copied, a stylesheet that cannot be read, and an `index.html` without a `</head>` each stop it.
@@ -162,10 +182,10 @@ THANE401, 402, 406, 407 and 410 are retired: the order of a component's keys, th
 
 #### Loading and saving
 
-- **`computed(async (signal) => …)` is a value that is loaded.** `user()` is the last value that loaded, `undefined` until there is one. `user.loading()`, `user.error()` and `user.reload()` are what they say, and `await user.load()` reads one from another. It starts when it is first read and loads again when a signal it read has changed, also one read after an `await`. The newest run wins: an older one has its `signal` aborted, and its answer never replaces a newer one. See [Async Data](docs/async.md).
-- **`when(user, ready, { loading, failed })` shows it by its state.** `` ${when(user, (u) => html`<h1>${u.name}</h1>`, { loading: html`<p>Loading…</p>`, failed: html`<p>${user.error()?.message}</p>` })} ``. What has loaded stays on the page through a reload, and when a reload fails ([An Async Computed](docs/directives/when.md#an-async-computed)).
-- **`action(async (…) => …)` is a change that is saved.** A call gives `true` when it worked and `false` when it threw, and never rejects. `save.pending()` and `save.error()` say how it goes. In it, `user.optimistic(next)` shows the new value at once, takes it back when the save fails, and holds it until the reload is in when it works. `{ key: id }` keeps the saves of two items apart ([Actions](docs/api-reference.md#actions)).
-- **`linked(() => user()?.name ?? '')` is a signal that starts from another and can be written:** a form field over loaded data, or a selection that goes back to the first row when the list changes ([Linked Signals](docs/signals.md#linked-signals)).
+- **`computed(async (signal) => …)` is a value that is loaded.** `user()` is the last value that loaded, `undefined` until there is one. `user.loading()`, `user.error()` and `user.reload()` are what they say, and `await user.load()` reads one from another. It starts when it is first read and loads again when a signal it read has changed, also one read after an `await`. The newest run wins: an older one has its `signal` aborted, and its answer never replaces a newer one. See [Async Data](https://thanejs.dev/docs/guide/loading-data).
+- **`when(user, ready, { loading, failed })` shows it by its state.** `` ${when(user, (u) => html`<h1>${u.name}</h1>`, { loading: html`<p>Loading…</p>`, failed: html`<p>${user.error()?.message}</p>` })} ``. What has loaded stays on the page through a reload, and when a reload fails ([An Async Computed](https://thanejs.dev/docs/guide/loading-data#states)).
+- **`action(async (…) => …)` is a change that is saved.** A call gives `true` when it worked and `false` when it threw, and never rejects. `save.pending()` and `save.error()` say how it goes. In it, `user.optimistic(next)` shows the new value at once, takes it back when the save fails, and holds it until the reload is in when it works. `{ key: id }` keeps the saves of two items apart ([Actions](https://thanejs.dev/docs/reference/action)).
+- **`linked(() => user()?.name ?? '')` is a signal that starts from another and can be written:** a form field over loaded data, or a selection that goes back to the first row when the list changes ([Linked Signals](https://thanejs.dev/docs/guide/linked-state)).
 
 An app that uses none of the four holds none of their code.
 
@@ -188,35 +208,35 @@ An app that uses none of the four holds none of their code.
 
 #### The router
 
-- **A page can load its data before it shows:** `definePage('/users/:id', load, ({ data }) => …)`. `null` from the load shows the `notFound` route, an error the `error` route, and a click elsewhere aborts it ([Loading a Page's Data](docs/routing.md#loading-a-pages-data)).
-- **A thin bar shows while a page is on its way,** when that takes more than 200 ms. An app has it when one of its pages loads data, or when the route table asks for it with `loading: { color: 'tomato' }`. `loading: { component: LoadingPage }` shows a page of your own in its place, and `loading: false` nothing ([While a Page Is on Its Way](docs/routing.md#while-a-page-is-on-its-way)).
+- **A page can load its data before it shows:** `definePage('/users/:id', load, ({ data }) => …)`. `null` from the load shows the `notFound` route, an error the `error` route, and a click elsewhere aborts it ([Loading a Page's Data](https://thanejs.dev/docs/guide/routing#page-loads)).
+- **A thin bar shows while a page is on its way,** when that takes more than 200 ms. An app has it when one of its pages loads data, or when the route table asks for it with `loading: { color: 'tomato' }`. `loading: { component: LoadingPage }` shows a page of your own in its place, and `loading: false` nothing ([While a Page Is on Its Way](https://thanejs.dev/docs/guide/routing#loading-bar)).
 - **Links are checked.** `<a href="/abuot">` is an error where the path is written, also when the link takes it from a variable, a list, a prop or another file. A link that a server answers says so: `rel="external"`.
-- **Page heads:** `meta` sets the title, the description, the image, the canonical address and the tags that search engines and link previews read, with defaults for the site, fields of your own, and `setMeta()` for what a page learns later. A production build writes the head of each page into a file of its own ([Route Heads](docs/routing.md#route-heads)).
-- **Redirects and guards:** `'/old': { redirectTo: '/new' }`, and `canEnter: () => signedIn() || '/login'`, which runs before the page's code is fetched ([Redirects and Guards](docs/routing.md#redirects-and-guards)).
+- **Page heads:** `meta` sets the title, the description, the image, the canonical address and the tags that search engines and link previews read, with defaults for the site, fields of your own, and `setMeta()` for what a page learns later. A production build writes the head of each page into a file of its own ([Route Heads](https://thanejs.dev/docs/guide/head-and-seo)).
+- **Redirects and guards:** `'/old': { redirectTo: '/new' }`, and `canEnter: () => signedIn() || '/login'`, which runs before the page's code is fetched ([Redirects and Guards](https://thanejs.dev/docs/recipes/guards-and-redirects)).
 - **An error route,** `error: { component: … }`, for a page that cannot be loaded or shown.
-- **Search parameters with types:** `search: { page: searchNumber(1) }` on a route, and `route.search.page` in its page ([Search Parameters](docs/routing.md#search-parameters)).
+- **Search parameters with types:** `search: { page: searchNumber(1) }` on a route, and `route.search.page` in its page ([Search Parameters](https://thanejs.dev/docs/guide/routing#parameters)).
 - **Typed addresses:** `navigate('/users/:id', { id })`, and `href('/users/:id', { id })` for a link.
 - **`isActive('/work/*')`** says whether the page is at or below a path, and **`markActiveLinks()`** gives the links to the present page `aria-current="page"`.
-- **Page transitions of the browser:** `mount(App, { routes, transition: viewTransition })` ([Route Transitions](docs/routing.md#route-transitions)).
+- **Page transitions of the browser:** `mount(App, { routes, transition: viewTransition })` ([Route Transitions](https://thanejs.dev/docs/recipes/page-transitions)).
 - **A page names the scripts of its route,** so the browser fetches them at once and not one after another.
 
 A production build leaves out the parts of the router that an app does not use.
 
 #### The command line
 
-- **`thane check`** runs the type check, the lint rules and the template compiler, writes nothing into the output folder, and ends with `Check passed.` or a count of the errors. `--json` prints one object for each diagnostic ([thane check](docs/cli.md#thane-check)).
+- **`thane check`** runs the type check, the lint rules and the template compiler, writes nothing into the output folder, and ends with `Check passed.` or a count of the errors. `--json` prints one object for each diagnostic ([thane check](https://thanejs.dev/docs/reference/cli#check)).
 - **`thane init my-app`** makes a project, and **`thane generate component user-card`** a component. `thane/tsconfig.json` holds the options a project needs.
 - **`thane dev` updates the open page in place.** A changed component is swapped and its signals keep their values, and so do a changed store, helper and stylesheet. 0.2.0 built again and left the page as it was.
-- **`thane build --prod --prerender`** opens each page in a Chrome, Edge or Chromium of the machine and writes what it shows into the page, so it is on screen before the script is, and can be read without JavaScript ([Prerendering](docs/cli.md#prerendering)).
+- **`thane build --prod --prerender`** opens each page in a Chrome, Edge or Chromium of the machine and writes what it shows into the page, so it is on screen before the script is, and can be read without JavaScript ([Prerendering](https://thanejs.dev/docs/guide/prerendering)).
 - **A public folder:** the files in `./public` go to the root of the output: `robots.txt`, `favicon.ico`.
 - **`lint` in `thane.config.json`** sets each rule to `"off"`, `"warning"` or `"error"`.
 
 #### Documentation
 
-- **`AGENTS.md`, a guide to Thane for coding agents,** ships in the package, is copied into a new project by `thane init`, and is a skill: `npx skills add thanejs/thane`. [Thane for Agents](docs/thane-for-agents.md) is the page for the people who work with one.
+- **`AGENTS.md`, a guide to Thane for coding agents,** ships in the package, is copied into a new project by `thane init`, and is a skill: `npx skills add thanejs/thane`. [Thane for Agents](https://thanejs.dev/docs/agents/overview) is the page for the people who work with one.
 - **[SECURITY.md](SECURITY.md)** says what is supported and how to report a problem.
 - **[Reactivity Rules](docs/reactivity-rules.md):** what an app has to get right for the page to follow its state, each with an example that builds and one that does not. The test suite builds them all.
-- **[Thane beside other frameworks](docs/comparison.md),** and three benchmarks with their results: [defects in what a coding agent writes](docs/benchmarks/defects.md), [a whole app from one description](docs/benchmarks/agent-framework-benchmark.md) in eight frameworks, and [ReactiveScript's rejected programs](docs/benchmarks/reactivescript-scenarios.md) written in Thane.
+- **[Thane beside other frameworks](https://thanejs.dev/compare),** and three benchmarks with their results: [defects in what a coding agent writes](docs/benchmarks/defects.md), [a whole app from one description](docs/benchmarks/agent-framework-benchmark.md) in eight frameworks, and [ReactiveScript's rejected programs](docs/benchmarks/reactivescript-scenarios.md) written in Thane.
 
 ### Changed
 

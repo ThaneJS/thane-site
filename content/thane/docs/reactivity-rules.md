@@ -6,13 +6,14 @@ that builds, and an example the build refuses, with what the build prints for it
 **Every example on this page is run.** An example is a whole file, or the files it names: a line `// store.ts`
 starts the file `src/store.ts`, and the rest is `src/main.ts`. The test suite builds each one as a project of its own
 (`src/compiler/testing/reactivity-rules.test.ts`, part of `bun run test`). An example with output under it has to
-make [`thane check`](cli.md#thane-check) print exactly that output, which is what a build is refused for, and any
+make [`thane check`](https://thanejs.dev/docs/reference/cli#check) print exactly that output, which is what a build is refused for, and any
 other example has to pass the check with nothing reported. So this page cannot say what the compiler does not do.
 
 The rules are about what changes on a page: signals, the bindings that follow them, props, conditionals, lists,
 data that is loaded and changes that are saved.
 How a component is declared and what markup a template may hold is in [Lint Rules](lint-rules.md), which has an
-entry for every code named here. When subscribers, computeds and effects run is in [Signals](signals.md).
+entry for every code named here. When subscribers, computeds and effects run is in
+[The Reactivity Model](https://thanejs.dev/docs/concepts/reactivity-model#the-order).
 
 ## Signals
 
@@ -84,7 +85,7 @@ export const Counter = defineComponent(() => {
 
 ```text
 src/main.ts:6:42 - error THANE417: `double` was read once from `count()` in setup and will not update.
-  fix: Read `count() * 2` in the template, or make `double` a `computed`.
+  fix: Read `count() * 2` in the template, make `double` a `computed`, or `untrack()` the read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 ```
 
@@ -159,7 +160,7 @@ signal the function read changes. A field that starts from loaded data is one, a
 to the first row when its list changes. It is one signal where an effect that copies would be two that agree only
 after the effect has run. A load that runs again gives a new object, which starts the field over while someone types
 in it: read the one part through a computed, `const saved = computed(() => user()?.name ?? '')` and
-`linked(() => saved())`, and it starts over when that part changes ([Linked Signals](signals.md#linked-signals)).
+`linked(() => saved())`, and it starts over when that part changes ([Linked Signals](https://thanejs.dev/docs/guide/linked-state)).
 
 ```ts
 // store.ts
@@ -377,8 +378,8 @@ src/main.ts:6:42 - error THANE431: The computed `label` reads `total` as it is m
 
 ### SG-7. Signals are made once, in a setup, a store or an async computed, and not in a computed
 
-A computed's function can run again without a change in what it reads, and what it makes is made again. Signals
-are made where their values arrive: in the setup, or in the run of the async computed that loads them.
+A computed's function runs again when a signal it read has changed, and what it makes is made again. Signals are made
+where their values arrive: in the setup, or in the run of the async computed that loads them.
 
 ```ts
 import { defineComponent, signal, html, repeat } from 'thane';
@@ -529,7 +530,7 @@ src/main.ts:8:72 - error THANE414: `${cart.total}` is the signal `cart.total` it
 
 A binding that calls a function follows the signals the function reads. The compiler reads a function of the same
 file, and follows any other function as it runs
-([Functions of Another File](templates.md#functions-of-another-file)). Either way the function has to read the
+([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed)). Either way the function has to read the
 signal when it is called: a variable of the setup that it uses is a value read once (SG-2).
 
 ```ts
@@ -567,7 +568,7 @@ export const Price = defineComponent(() => {
 
 ```text
 src/main.ts:8:20 - error THANE417: `total()` reads `sum`, which was read once in setup and will not update.
-  fix: Read `price() * qty()` inside `total`, which runs each time the template needs it.
+  fix: Read `price() * qty()` inside `total`, which then follows it, or `untrack()` the first read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 ```
 
@@ -633,7 +634,7 @@ src/main.ts:5:18 - error THANE017: `bind:text` on `<p>` is not a two-way binding
 
 A parent hands a child plain expressions. One that reads a signal stays live: the child follows it wherever it reads
 `props.label`, in a binding, a `computed` or a function
-([Props That Read a Signal](components.md#props-that-read-a-signal)). A signal handed down is called by the child
+([Props That Read a Signal](https://thanejs.dev/docs/guide/props#values-that-follow)). A signal handed down is called by the child
 like any signal. Taking the props apart in the setup reads each of them once (SG-2).
 
 ```ts
@@ -670,7 +671,7 @@ export const Counter = defineComponent(() => {
 
 ```text
 src/main.ts:5:23 - error THANE417: `label` was read once from `props` in setup and will not update.
-  fix: Read `props.label` in the template, or make `label` a `computed`.
+  fix: Read `props.label` in the template, make `label` a `computed`, or `untrack()` the read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 ```
 
@@ -683,7 +684,7 @@ src/main.ts:5:23 - error THANE417: `label` was read once from `props` in setup a
 `when(condition, template, otherwise)` shows the first template while the condition is truthy and the other one, or
 nothing, while it is not. Each branch is compiled like any template, and the binding follows the signals the
 condition reads. `&&` and a ternary of templates are JavaScript: they would pick a template once
-([when()](directives/when.md)).
+([when()](https://thanejs.dev/docs/guide/conditionals)).
 
 ```ts
 import { defineComponent, signal, when, html } from 'thane';
@@ -798,7 +799,7 @@ src/main.ts:8:21 - error THANE018: `found?.()` reads a signal that may be missin
 `repeat(list, (item, index) => row, { key, empty })` keeps a row for each item and adds, moves and removes rows as
 the list changes: `key` says what identifies an item, and without one a row goes by its position. A row follows
 what it reads: the item, the index, a signal the item holds, and the component's own signals. `.map()` would build
-the rows once ([repeat()](directives/repeat.md)).
+the rows once ([repeat()](https://thanejs.dev/docs/guide/lists)).
 
 ```ts
 import { defineComponent, signal, repeat, html, type Signal } from 'thane';
@@ -2007,16 +2008,16 @@ A build reads the code. It cannot see these, and a development build (`thane dev
 `--prod`) reports each as it happens, with an error that starts with `[thane]`:
 
 - a signal written by a function that a computed calls, which is SG-3 where the build cannot read it: two calls
-  deep, or in a package (one call deep it is refused: [THANE418](lint-rules.md#thane418)); see [A Computed Writes No Signal](signals.md#a-computed-writes-no-signal);
+  deep, or in a package (one call deep it is refused: [THANE418](lint-rules.md#thane418)); see [A Computed Writes No Signal](https://thanejs.dev/docs/guide/computed#common-mistakes);
 - `${label()}` where `label` has a type the build cannot read and turns out to be no signal
-  ([Signals, Functions and Their Types](templates.md#signals-functions-and-their-types));
-- signals that keep setting each other ([Circular Dependencies](signals.md#circular-dependencies));
+  ([How a Read Is Followed](https://thanejs.dev/docs/concepts/reactivity-model#how-a-read-is-followed));
+- signals that keep setting each other ([Circular Dependencies](https://thanejs.dev/docs/guide/effects#common-mistakes));
 - a `computed` whose function gave a promise, where the build could not read that from the function's type and so
-  did not compile it as an async computed ([Async Computeds](api-reference.md#async-computeds));
+  did not compile it as an async computed ([Async Computeds](https://thanejs.dev/docs/reference/async-computed));
 - `onCleanup()` called where nothing would run it: outside a setup, an `onMount` and an effect's run
-  ([Ownership](signals.md#ownership));
+  ([Ownership](https://thanejs.dev/docs/guide/lifecycle#ownership));
 - `optimistic()` that runs after its action has ended, in a timer the action did not wait for
-  ([Actions](api-reference.md#actions)).
+  ([Actions](https://thanejs.dev/docs/reference/action)).
 
 A production build has none of these checks.
 

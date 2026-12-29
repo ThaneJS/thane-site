@@ -2,7 +2,7 @@
 title: Upgrade from 0.2 or 0.3 to 0.4
 description: From 0.3 one thing changes, the element of some list rows. From 0.2.0 it is eleven steps, with the old and the new form of everything.
 order: 20
-checked: 2026-12-27
+checked: 2026-12-29
 keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
 related:
   - /docs/reference/renamed-apis
@@ -31,6 +31,8 @@ If your app has such a list, look for two things:
 - **A rule for `ui-card` in a parent's styles or in the global ones.** It applies to the rows as well now.
 
 The rows are still blocks, one below the other. `thane check` cannot see either of the two, so look at the page. What it may report is a row whose markup a browser would rebuild, such as a `<div>` in a `<p>` (`THANE009`). Such a list failed on its first row before.
+
+If you are on 0.4.0, take 0.4.1. You change nothing for it, and it mends a fault that could lose what a person had typed. A `linked()` signal over a `computed()` that makes a list or an object could go back to its first value after a write to another signal.
 
 ## From 0.2.0 {#from-0-2}
 

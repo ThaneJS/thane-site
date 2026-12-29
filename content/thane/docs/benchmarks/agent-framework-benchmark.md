@@ -80,7 +80,7 @@ one such step proves little by itself. The first round and the last are far apar
   words: a whole app, every type of the API, and how to run, build and publish.
 - **A page's data came too late for its title and its place on the page.** All three sessions of the second round
   loaded it in the route's `canEnter`, and kept it in a store of their own. A page can have a load now:
-  `definePage('/users/:id', load, ({ data }) => …)` ([Routing](../routing.md)).
+  `definePage('/users/:id', load, ({ data }) => …)` ([Routing](https://thanejs.dev/docs/guide/routing)).
 - **An app's class with a component's name got that component's styles.** `class="product-card"` in one component took
   the `:host` rules of `ProductCard`. The class of a component's element is Thane's own now.
 - **Two sessions gave up `thane serve --prod` for a server of their own, for three defects.** The site was gone while a

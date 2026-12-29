@@ -27,7 +27,7 @@
     "refresh:thane": "bun scripts/refresh/thane.ts && bun scripts/refresh/agent-benchmark.ts && bun scripts/refresh/build-checks.ts"
   },
   "dependencies": {
-    "thane": "0.4.0",
+    "thane": "0.4.1",
     "typescript": "7.1.2"
   },
   "devDependencies": {
