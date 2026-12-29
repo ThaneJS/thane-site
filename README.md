@@ -118,6 +118,9 @@ Once, before the first time:
 4. Change **Admin** to **Editor** in the token. Only
    [making a Worker](https://developers.cloudflare.com/workers/authorization/workers/) needs the first. The other
    permission stays, as each deploy sends the domain along.
+5. In Cloudflare, turn off what it adds to the pages by itself. **Web Analytics**, **Manage site**, **Disable**: its script
+   is refused by the site's security policy, which every visitor's console shows as an error. And for `thanejs.dev`,
+   **Security**, **Settings**, **Email Address Obfuscation**: it rewrites addresses and adds a script.
 
 Another host works if it applies `dist/_headers` and `dist/_redirects`. `PREVIEW_ORIGIN` at build time is optional: a
 second origin for the playground's previews. Without one they run in a frame with an origin of its own.

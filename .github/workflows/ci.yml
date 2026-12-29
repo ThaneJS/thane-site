@@ -103,9 +103,9 @@ jobs:
       fail-fast: false
       matrix:
         project: [chrome, firefox, webkit]
-        shard: [1, 2]
+        shard: [1, 2, 3]
     env:
-      TESTS: bun run test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2
+      TESTS: bun run test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
