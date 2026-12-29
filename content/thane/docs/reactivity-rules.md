@@ -3,11 +3,12 @@
 What an app has to get right for the page to follow its state, as numbered rules. Each rule is one line, an example
 that builds, and an example the build refuses, with what the build prints for it.
 
-**Every example on this page is run.** An example is a whole file, or the files it names: a line `// store.ts`
-starts the file `src/store.ts`, and the rest is `src/main.ts`. The test suite builds each one as a project of its own
-(`src/compiler/testing/reactivity-rules.test.ts`, part of `bun run test`). An example with output under it has to
-make [`thane check`](https://thanejs.dev/docs/reference/cli#check) print exactly that output, which is what a build is refused for, and any
-other example has to pass the check with nothing reported. So this page cannot say what the compiler does not do.
+**Every example on this page is run.** An example is a whole file, or the files it names: a line `// stores/User.ts`
+starts the file `src/stores/User.ts`, and the rest is `src/main.ts`. The test suite builds each one as a project of
+its own (`src/compiler/testing/reactivity-rules.test.ts`, part of `bun run test`). An example with output under it has
+to make [`thane check`](https://thanejs.dev/docs/reference/cli#check) print exactly that output, which is what a build
+is refused for, and any other example has to pass the check with nothing reported. So this page cannot say what the
+compiler does not do.
 
 The rules are about what changes on a page: signals, the bindings that follow them, props, conditionals, lists,
 data that is loaded and changes that are saved.
@@ -163,7 +164,7 @@ in it: read the one part through a computed, `const saved = computed(() => user(
 `linked(() => saved())`, and it starts over when that part changes ([Linked Signals](https://thanejs.dev/docs/guide/linked-state)).
 
 ```ts
-// store.ts
+// stores/User.ts
 import { signal } from 'thane';
 
 export const user = signal<{ id: number; name: string } | undefined>(undefined);
@@ -171,7 +172,7 @@ export const addresses = signal<{ id: number; street: string }[]>([]);
 
 // main.ts
 import { defineComponent, linked, html, repeat } from 'thane';
-import { user, addresses } from './store.js';
+import { user, addresses } from './stores/User.js';
 
 export const EditUser = defineComponent(() => {
   const name = linked(() => user()?.name ?? '');
@@ -468,7 +469,7 @@ module, as a member of an object. The binding subscribes to it and updates the o
 Without the call, the template is given the signal itself, which is a function.
 
 ```ts
-// store.ts
+// stores/Cart.ts
 import { signal, computed } from 'thane';
 
 export const stock = signal(3);
@@ -476,7 +477,7 @@ export const cart = { count: signal(1), total: computed(() => stock() * 2) };
 
 // main.ts
 import { defineComponent, signal, html } from 'thane';
-import { stock, cart } from './store.js';
+import { stock, cart } from './stores/Cart.js';
 
 export const Basket = defineComponent(() => {
   const note = signal('');
@@ -490,7 +491,7 @@ export const Basket = defineComponent(() => {
 Signals without their calls: as a handler, as an attribute's value and as text.
 
 ```ts
-// store.ts
+// stores/Cart.ts
 import { signal, computed } from 'thane';
 
 export const stock = signal(3);
@@ -498,7 +499,7 @@ export const cart = { count: signal(1), total: computed(() => stock() * 2) };
 
 // main.ts
 import { defineComponent, signal, html } from 'thane';
-import { stock, cart } from './store.js';
+import { stock, cart } from './stores/Cart.js';
 
 export const Basket = defineComponent(() => {
   const note = signal('');
@@ -534,7 +535,7 @@ file, and follows any other function as it runs
 signal when it is called: a variable of the setup that it uses is a value read once (SG-2).
 
 ```ts
-// format.ts
+// services/Format.ts
 import { signal } from 'thane';
 
 export const currency = signal('EUR');
@@ -542,7 +543,7 @@ export const fmt = (n: number): string => `${n} ${currency()}`;
 
 // main.ts
 import { defineComponent, signal, html } from 'thane';
-import { fmt } from './format.js';
+import { fmt } from './services/Format.js';
 
 export const Price = defineComponent(() => {
   const price = signal(2);
@@ -1272,7 +1273,7 @@ threw, so the computed that awaits it fails when the other one fails. It follows
 `user` runs again, so does `team`.
 
 ```ts
-// store.ts
+// stores/Team.ts
 import { signal, computed } from 'thane';
 
 type User = { name: string; teamId: number };
@@ -1291,7 +1292,7 @@ export const team = computed(async (signal) => {
 
 // main.ts
 import { defineComponent, html, when } from 'thane';
-import { team, user } from './store.js';
+import { team, user } from './stores/Team.js';
 
 export const Profile = defineComponent(
   () => html`
@@ -1305,7 +1306,7 @@ A plain read gives the value there is now, which is `undefined` until the other 
 before while it loads again:
 
 ```ts
-// store.ts
+// stores/Team.ts
 import { signal, computed } from 'thane';
 
 type User = { name: string; teamId: number };
@@ -1323,7 +1324,7 @@ export const team = computed(async (signal) => {
 
 // main.ts
 import { defineComponent, html, when } from 'thane';
-import { team, user } from './store.js';
+import { team, user } from './stores/Team.js';
 
 export const Profile = defineComponent(
   () => html`
@@ -1334,7 +1335,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/store.ts:12:46 - error THANE427: `user()` in the async computed `team` does not wait for `user`: it is `undefined` until that has loaded.
+src/stores/Team.ts:12:46 - error THANE427: `user()` in the async computed `team` does not wait for `user`: it is `undefined` until that has loaded.
   fix: Wait for it: `await user.load()`, which gives its value, and fails when `user` fails.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane427
 ```
@@ -1411,7 +1412,7 @@ own failures, and gives them as a part of its value, never fails. The files of t
 computed is shown by a page.
 
 ```ts
-// store.ts
+// stores/User.ts
 import { signal, computed } from 'thane';
 
 type User = { name: string };
@@ -1425,7 +1426,7 @@ export const user = computed(async (signal) => {
 
 // main.ts
 import { defineComponent, html, when } from 'thane';
-import { user } from './store.js';
+import { user } from './stores/User.js';
 
 export const Profile = defineComponent(
   () => html`
@@ -1440,7 +1441,7 @@ export const Profile = defineComponent(
 Without `failed`, the page of a load that failed is empty, and says nothing:
 
 ```ts
-// store.ts
+// stores/User.ts
 import { signal, computed } from 'thane';
 
 type User = { name: string };
@@ -1454,7 +1455,7 @@ export const user = computed(async (signal) => {
 
 // main.ts
 import { defineComponent, html, when } from 'thane';
-import { user } from './store.js';
+import { user } from './stores/User.js';
 
 export const Profile = defineComponent(
   () => html`${when(user, (u) => html`<h1>${u.name}</h1>`, { loading: html`<p>Loading…</p>` })}`,
@@ -1462,7 +1463,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/store.ts:6:14 - error THANE420: `user` is shown in a template, and nothing shows that it failed: no `failed` template, and no read of `user.error()`.
+src/stores/User.ts:6:14 - error THANE420: `user` is shown in a template, and nothing shows that it failed: no `failed` template, and no read of `user.error()`.
   fix: Give its `when()` one, `when(user, ready, { loading, failed })`, or show `user.error()`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane420
 ```

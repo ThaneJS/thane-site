@@ -5,7 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-29
+
+Files are named for what they hold, and the folder says what kind of thing that is: `components/Button.ts`, where it was `button.component.ts`. An app keeps the names it has: the build does not look at them. And a prerendered page always has its app's content, or the build says that it has not.
+
+### Breaking
+
+- **`thane generate component` takes the name as it is exported,** and writes into a `components` folder: `thane generate component src/app/UserCard` makes `src/app/components/UserCard.ts` and `UserCard.css`. With `user-card` it stops, and the message has the name to write.
+
+### Changed
+
+- **`thane init` writes `src/app/components/App.ts`, `App.css` and `src/app/stores/Counter.ts`.** The guide for agents, the docs and the store example use the same names.
+
+### Fixed
+
+- **`thane build --prerender` writes no page without its app.** When a computer with many pages open refused the request for the app's own script, the page was written empty and the build said nothing. Such a page is now opened again, up to three times, and a file that still does not arrive is named in the log.
+- **`thane build --prerender` waits for an app that starts late,** as one that awaits something before its `mount()`, for 20 seconds at most. A page on which no `mount()` has run stays as the build wrote it, and the log says so. It was written with an empty body.
 
 ## [0.4.1] - 2026-12-29
 

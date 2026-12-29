@@ -1,6 +1,6 @@
 ---
-title: Upgrade from 0.2 or 0.3 to 0.4
-description: From 0.3 one thing changes, the element of some list rows. From 0.2.0 it is eleven steps, with the old and the new form of everything.
+title: Upgrade to 0.5
+description: From 0.4 an app changes nothing. From 0.3 one thing changes, the element of some list rows. From 0.2.0 it is eleven steps, with the old and the new forms.
 order: 20
 checked: 2026-12-29
 keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
@@ -11,15 +11,25 @@ related:
   - /errors
 ---
 
-From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
+From 0.4 your app changes nothing. From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
 
-## From 0.3 to 0.4 {#from-0-3}
+## From 0.4 {#from-0-4}
 
 ```pm
 add thane@latest
 ```
 
-Bun stays at 1.5.0. One thing changes: a component that is a whole row of a list. It stood in a `<div>`, and now has an element of its own, as it has everywhere else. This list makes `<ui-card>` rows:
+Bun stays at 1.5.0, and the code of an app stays as it is. Three things are different around it:
+
+- **`thane generate component` takes the name as you export it.** Write `src/app/UserCard` where you wrote `src/app/user-card`. The files go into a `components` folder, and [the command's page](/docs/reference/cli#generate) says where exactly.
+- **New projects name their files in another way.** A component is `components/UserCard.ts`, where it was `user-card.component.ts`. The build does not look at the names, so a project with the older ones works as before. [Project layout](/docs/start/project-layout) has the new ones, for when you want to rename yours.
+- **`thane build --prerender` writes a page only with your app on it.** It opens a page again when a file did not arrive, and waits for an app that starts late. A page without the app used to be written empty, and is now left and named in the log.
+
+From 0.4.0 you also get a fix that came with 0.4.1, for a fault that could lose what a person had typed. A `linked()` signal over a `computed()` that makes a list or an object could go back to its first value after a write to another signal.
+
+## From 0.3 {#from-0-3}
+
+The command is the same, and Bun stays at 1.5.0. What is above is yours too, and one thing changes in the app: a component that is a whole row of a list. It stood in a `<div>`, and now has an element of its own, as it has everywhere else. This list makes `<ui-card>` rows:
 
 ```ts unchecked="one call, without the component around it"
 repeat(cards(), (card) => UiCard({ card }), { key: 'id' });
@@ -31,8 +41,6 @@ If your app has such a list, look for two things:
 - **A rule for `ui-card` in a parent's styles or in the global ones.** It applies to the rows as well now.
 
 The rows are still blocks, one below the other. `thane check` cannot see either of the two, so look at the page. What it may report is a row whose markup a browser would rebuild, such as a `<div>` in a `<p>` (`THANE009`). Such a list failed on its first row before.
-
-If you are on 0.4.0, take 0.4.1. You change nothing for it, and it mends a fault that could lose what a person had typed. A `linked()` signal over a `computed()` that makes a list or an object could go back to its first value after a write to another signal.
 
 ## From 0.2.0 {#from-0-2}
 

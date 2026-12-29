@@ -39,7 +39,7 @@ It is an option of a production build:
 thane build --prod --prerender
 ```
 
-When the files are written, the build starts a browser without a window and opens every route that has no parameter. It waits until a page has come to rest, for 20 seconds at most, and saves what is there. To look at the result before you publish it, use `thane serve --prod --prerender`.
+When the files are written, the build starts a browser without a window and opens every route that has no parameter. It waits until your app has started and the page has come to rest, for 20 seconds at most, and saves what is there. A page on which no `mount()` has run stays as the build wrote it, and the log says so. To look at the result before you publish it, use `thane serve --prod --prerender`.
 
 The browser is one of your machine: Chrome, Edge or Chromium. Thane does not install one. In CI, or where yours is in an unusual place, give its full path in the environment variable `THANE_BROWSER`.
 

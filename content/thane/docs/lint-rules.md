@@ -34,7 +34,7 @@ the column, the code and what is wrong on the first line, then what to write ins
 entry on this page.
 
 ```text
-src/pages/home.ts:12:5 - error THANE403: `header` holds an `html` template and is declared with `let`, so the compiler cannot read it at build time.
+src/pages/Home.ts:12:5 - error THANE403: `header` holds an `html` template and is declared with `let`, so the compiler cannot read it at build time.
   fix: Declare it with `const`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane403
 ```
@@ -390,7 +390,7 @@ export const UiCounter = defineComponent(() => html`<p>0</p>`);
 
 ```typescript
 // ✅ GOOD — a re-export of a component declared in another file (a barrel)
-export { MyCounter } from './counter.js';
+export { MyCounter } from './components/MyCounter.js';
 ```
 
 ---
@@ -523,7 +523,7 @@ the build's type check knows for one, which is a store's signal, a member of an 
 prop (`props.count`). A row's parameter or a local of the same name is not the signal.
 
 ```text
-src/pages/cart.ts:9:14 - error THANE414: `${cart.count}` is the signal `cart.count` itself, a function, and not its value.
+src/pages/Cart.ts:9:14 - error THANE414: `${cart.count}` is the signal `cart.count` itself, a function, and not its value.
   fix: Call it: `${cart.count()}`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane414
 ```
@@ -836,7 +836,7 @@ for the call (`TS2554: Expected 0 arguments, but got 1`), which says nothing of 
 reads, where the computed is declared with `computed()` in the project:
 
 ```text
-src/pages/cart.ts:14:3 - error THANE419: `doubled` is a computed and cannot be written.
+src/pages/Cart.ts:14:3 - error THANE419: `doubled` is a computed and cannot be written.
   fix: Write the signal it reads (`count`) instead.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane419
 ```
@@ -902,7 +902,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/pages/profile.ts:6:7 - error THANE420: `user` is shown in a template, and nothing shows that it failed: no `failed` template, and no read of `user.error()`.
+src/pages/Profile.ts:6:7 - error THANE420: `user` is shown in a template, and nothing shows that it failed: no `failed` template, and no read of `user.error()`.
   fix: Give its `when()` one, `when(user, ready, { loading, failed })`, or show `user.error()`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane420
 ```
@@ -952,7 +952,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/pages/profile.ts:6:7 - error THANE420: `user` is read again while it is shown, and a read that fails then keeps what loaded on screen: nothing says that it failed.
+src/pages/Profile.ts:6:7 - error THANE420: `user` is read again while it is shown, and a read that fails then keeps what loaded on screen: nothing says that it failed.
   fix: Show `user.error()` outside the `failed` template: `${when(user.error(), (error) => html`<p>${error.message}</p>`)}`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane420
 ```
@@ -1032,7 +1032,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/pages/profile.ts:6:7 - error THANE421: `save` is an action whose `error()` nothing reads, so a call of it that fails shows nothing.
+src/pages/Profile.ts:6:7 - error THANE421: `save` is an action whose `error()` nothing reads, so a call of it that fails shows nothing.
   fix: Show it where the action is called: `${when(save.error(), html`<p>Not saved</p>`)}`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane421
 ```
@@ -1136,7 +1136,7 @@ export const Profile = defineComponent(
 ```
 
 ```text
-src/pages/profile.ts:9:11 - error THANE421: `save()` never rejects, so this `catch` never runs, and what is after the call runs when it failed too.
+src/pages/Profile.ts:9:11 - error THANE421: `save()` never rejects, so this `catch` never runs, and what is after the call runs when it failed too.
   fix: Ask what it gives, `true` when it worked, `if (await save(…)) … else …`, and show `save.error()`, which holds what it threw.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane421
 ```
@@ -1178,7 +1178,7 @@ export const like = action(async () => {
 ```
 
 ```text
-src/stores/likes.ts:9:3 - error THANE422: `count(n + 1)` writes `count` from `n`, which was read before the `await`: a change made while it waited is lost.
+src/stores/Likes.ts:9:3 - error THANE422: `count(n + 1)` writes `count` from `n`, which was read before the `await`: a change made while it waited is lost.
   fix: Read the signal again after the `await`, in the write: `count(count() + 1)`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane422
 ```
@@ -1268,7 +1268,7 @@ computed, whose `loading()` and `error()` take the place of the signals the load
 refuses the action when the app itself calls it ([THANE436](#thane436)).
 
 ```text
-src/pages/profile.ts:12:22 - error THANE423: `user(found)` writes a signal in `.then()` outside an `action()`: nothing knows which call started last, or that one failed.
+src/pages/Profile.ts:12:22 - error THANE423: `user(found)` writes a signal in `.then()` outside an `action()`: nothing knows which call started last, or that one failed.
   fix: A load is `const user = computed(async () => api.user(id()))`; a save is `action(async () => …)`, which may write signals after its `await`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane423
 ```
@@ -1352,7 +1352,7 @@ export const results = computed(async (signal) => {
 ```
 
 ```text
-src/stores/search.ts:6:26 - warning THANE424: `fetch(`/api/search?q=${encodeURICom…` in the async computed `results` is not given the run's `signal`: an overtaken run's request goes on.
+src/stores/Search.ts:6:26 - warning THANE424: `fetch(`/api/search?q=${encodeURICom…` in the async computed `results` is not given the run's `signal`: an overtaken run's request goes on.
   fix: Take the signal and pass it on: `computed(async (signal) => … fetch(url, { signal }) …)`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane424
 ```
@@ -1404,7 +1404,7 @@ export const team = computed(async (signal) => {
 ```
 
 ```text
-src/stores/team.ts:6:57 - error THANE427: `user()` in the async computed `team` does not wait for `user`: it is `undefined` until that has loaded.
+src/stores/Team.ts:6:57 - error THANE427: `user()` in the async computed `team` does not wait for `user`: it is `undefined` until that has loaded.
   fix: Wait for it: `await user.load()`, which gives its value, and fails when `user` fails.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane427
 ```
@@ -1446,7 +1446,7 @@ effect(() => {
 ```
 
 ```text
-src/stores/clock.ts:8:10 - error THANE428: `() => clearInterval(id)` is returned from an effect's function, and nothing calls what an effect returns.
+src/stores/Clock.ts:8:10 - error THANE428: `() => clearInterval(id)` is returned from an effect's function, and nothing calls what an effect returns.
   fix: Register it in the run instead: `onCleanup(() => clearInterval(id))`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane428
 ```
@@ -1498,7 +1498,7 @@ const name = computed(async (signal) => {
 ```
 
 ```text
-src/pages/profile.ts:14:25 - warning THANE429: `loadName` is given to `computed` by name, so the signals it reads after an `await` are not followed.
+src/pages/Profile.ts:14:25 - warning THANE429: `loadName` is given to `computed` by name, so the signals it reads after an `await` are not followed.
   fix: Write its body in the call, `computed(async (signal) => …)`, where the build follows it across each `await`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane429
 ```
@@ -1543,7 +1543,7 @@ export const like = action(async () => {
 ```
 
 ```text
-src/pages/likes.ts:5:3 - error THANE430: `likes.optimistic()` is worked out from `likes()`, and covers any value that loads before the save ends.
+src/pages/Likes.ts:5:3 - error THANE430: `likes.optimistic()` is worked out from `likes()`, and covers any value that loads before the save ends.
   fix: Give it a function of the value it covers: `likes.optimistic((shown) => (shown ?? 0) + 1)`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane430
 ```
@@ -1592,7 +1592,7 @@ const label = computed(() => `Total: ${total()}`);
 ```
 
 ```text
-src/store.ts:3:40 - error THANE431: The computed `label` reads `total` as it is made, and `total` is declared after it, so the read throws.
+src/stores/Order.ts:3:40 - error THANE431: The computed `label` reads `total` as it is made, and `total` is declared after it, so the read throws.
   fix: Declare `total` above it; if `total` reads it as well, work one of the two out from the signals both read.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane431
 ```
@@ -1636,7 +1636,7 @@ export const loaded = computed(async (abort) => (await api.items(abort)).map((it
 ```
 
 ```text
-src/store.ts:2:51 - error THANE432: `signal(item)` makes a signal inside the computed `rows`: each run makes it anew, and what was written to it is lost.
+src/stores/Rows.ts:2:51 - error THANE432: `signal(item)` makes a signal inside the computed `rows`: each run makes it anew, and what was written to it is lost.
   fix: Make it once, in the setup or the store, or in the function of an async computed, which runs once for each load.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane432
 ```
@@ -1687,7 +1687,7 @@ html`
 ```
 
 ```text
-src/hello.ts:3:25 - error THANE433: `{{ name }}` is text here, and the page shows it with its braces.
+src/components/Hello.ts:3:25 - error THANE433: `{{ name }}` is text here, and the page shows it with its braces.
   fix: Write `${name()}`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane433
 ```
@@ -1745,7 +1745,7 @@ export const finish = (id: number) =>
 ```
 
 ```text
-src/stores/todos.ts:9:3 - error THANE434: `next.push(todo)` changes in place what `todos` holds: it is the same value still, so nothing updates.
+src/stores/Todos.ts:9:3 - error THANE434: `next.push(todo)` changes in place what `todos` holds: it is the same value still, so nothing updates.
   fix: Write a new array: `todos([...todos(), todo])`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane434
 ```
@@ -1804,7 +1804,7 @@ effect(() => {
 ```
 
 ```text
-src/stores/search.ts:8:3 - error THANE435: `searches(searches() + 1)` writes `searches` in an effect that reads it, with another value each time: it runs again without end.
+src/stores/Search.ts:8:3 - error THANE435: `searches(searches() + 1)` writes `searches` in an effect that reads it, with another value each time: it runs again without end.
   fix: Read it without following it, `untrack(() => searches())`, or write it in the handler that makes the change.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane435
 ```
@@ -1858,7 +1858,7 @@ export const removeFromTeam = action(async (id: number) => {
 ```
 
 ```text
-src/stores/team.ts:3:3 - error THANE436: `loadTeam()` loads `team`, and is called as its module loads: a load is an async computed, and an action saves what the user changes.
+src/stores/Team.ts:3:3 - error THANE436: `loadTeam()` loads `team`, and is called as its module loads: a load is an async computed, and an action saves what the user changes.
   fix: Declare `const team = computed(async () => fetchItems())`: `team.reload()` loads again, and `team.optimistic(…, { key })` shows a change.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane436
 ```
@@ -1919,7 +1919,7 @@ html`
 ```
 
 ```text
-src/shell.ts:4:12 - error THANE437: No route of the app has the path `/abuot`.
+src/components/Shell.ts:4:12 - error THANE437: No route of the app has the path `/abuot`.
   fix: Correct the path, or add its route: a link that something else than the app answers has `rel="external"`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane437
 ```
@@ -1939,7 +1939,7 @@ html`<nav>${repeat(LINKS, (link) => html`<a href=${link.to}>${link.label}</a>`)}
 ```
 
 ```text
-src/links.ts:3:9 - error THANE437: No route of the app has the path `/abuot`, which the link on line 5 goes to.
+src/components/Links.ts:3:9 - error THANE437: No route of the app has the path `/abuot`, which the link on line 5 goes to.
 ```
 
 `navigate(path)` is judged in the same way. Its type takes the paths of the app and no `string`, which may be any text:
@@ -2010,7 +2010,7 @@ export const AppIcon = defineComponent<{ name: string }>(({ props }) => ({
 ```
 
 ```text
-src/toolbar.ts:5:5 - warning THANE438: `.app-icon` matches nothing: no template here has it, and `AppIcon` is the element `<app-icon>`.
+src/components/Toolbar.ts:5:5 - warning THANE438: `.app-icon` matches nothing: no template here has it, and `AppIcon` is the element `<app-icon>`.
   fix: Write the element's name: `app-icon { … }`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane438
 ```
@@ -2453,7 +2453,7 @@ of a build with one selector would share all three, so the build stops: two comp
 files, or two names that derive one selector (`UICard` and `UiCard` are both `ui-card`).
 
 ```typescript
-// ❌ BAD — src/pages/home.ts and src/pages/admin.ts each declare a Row: both get the selector `row`
+// ❌ BAD — src/pages/Home.ts and src/pages/Admin.ts each declare a Row: both get the selector `row`
 const Row = defineComponent<{ label: string }>(({ props }) => html`<li>${props.label}</li>`);
 ```
 
@@ -2514,7 +2514,7 @@ Options given with a condition are the same error, which the type of the conditi
 `when(user(), …, { loading })` is a conditional on the value, and `when(user, …, { loading })` shows the computed.
 
 ```text
-src/pages/profile.ts:11:63 - error THANE014: `when()` is given the options `{ loading: html`<p>Loading…</p>` }` with `user()`, which is not an async computed.
+src/pages/Profile.ts:11:63 - error THANE014: `when()` is given the options `{ loading: html`<p>Loading…</p>` }` with `user()`, which is not an async computed.
   fix: Give it the async computed itself, `when(user, …)`, or a template as the else-branch: `when(c, html`…`, html`…`)`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane014
 ```
@@ -2705,7 +2705,7 @@ export const rename = action(async (name: string) => {
 ```
 
 ```text
-src/pages/profile.ts:8:8 - error THANE425: `user.optimistic()` is not written in the function of an action, and an optimistic value belongs to the action that saves it.
+src/pages/Profile.ts:8:8 - error THANE425: `user.optimistic()` is not written in the function of an action, and an optimistic value belongs to the action that saves it.
   fix: Call it in the function given to `action()`: `const save = action(async () => { user.optimistic(…); await … });`.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane425
 ```
@@ -2754,7 +2754,7 @@ effect(() => {
 ```
 
 ```text
-src/pages/ticker.ts:9:3 - error THANE426: `for await` in the async computed `price` gives a value on each turn, and an async computed has one value for a run.
+src/pages/Ticker.ts:9:3 - error THANE426: `for await` in the async computed `price` gives a value on each turn, and an async computed has one value for a run.
   fix: Keep the values in a `signal()`: an `effect()` opens the source and writes each one, and `onCleanup()` closes it.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane426
 ```
