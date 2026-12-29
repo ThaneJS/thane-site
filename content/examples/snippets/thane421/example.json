@@ -2,6 +2,6 @@
   "title": "A save whose failure nobody sees",
   "summary": "The first save fails here on purpose, and its `error()` says so on the page.",
   "code": "THANE421",
-  "files": ["delivery-address.component.ts", "api.ts"],
+  "files": ["components/DeliveryAddress.ts", "services/Api.ts"],
   "height": 170
 }

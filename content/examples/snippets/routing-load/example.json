@@ -3,5 +3,5 @@
   "summary": "The list stays until the concert is there. One concert does not exist, and one makes the server fail.",
   "frame": true,
   "height": 220,
-  "files": ["pages/concert.page.ts", "routes.ts", "shell.component.ts", "pages/api.ts", "main.ts"]
+  "files": ["pages/Concert.ts", "routes.ts", "components/Shell.ts", "services/Api.ts", "main.ts"]
 }

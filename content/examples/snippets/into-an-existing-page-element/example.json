@@ -3,5 +3,5 @@
   "summary": "The other app writes one HTML element. The component is mounted when it arrives and taken out when it leaves.",
   "frame": true,
   "height": 230,
-  "files": ["main.ts", "delivery-cost.component.ts", "other-app.ts"]
+  "files": ["main.ts", "components/DeliveryCost.ts", "other-app.ts"]
 }

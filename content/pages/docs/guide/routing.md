@@ -16,7 +16,7 @@ comingFrom:
   solid: "Solid Router's `<Route>` with `preload`. Routes stand in a table and not in JSX."
   angular: "`provideRouter(routes)`. `resolve` is the page's load, `canActivate` is `canEnter`, and there is no `routerLink`."
 do:
-  - "Load each page with `() => import('./pages/teas.page.js').then((m) => m.TeasPage)`."
+  - "Load each page with `() => import('./pages/Teas.js').then((m) => m.TeasPage)`."
   - "Link with a plain `<a href>`, and build an address with parameters by `href('/teas/:id', { id })`."
   - "Declare search values with `search`, and read them parsed from `route.search`."
   - "Load what a page is about in `definePage()`, and return `null` when it does not exist."

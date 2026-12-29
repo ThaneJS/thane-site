@@ -3,5 +3,5 @@
   "summary": "A list, a page for one tea, a basket, and the page for an address that no route has.",
   "frame": true,
   "height": 220,
-  "files": ["shop.page.ts", "shell.component.ts", "routes.ts", "basket.store.ts", "main.ts"]
+  "files": ["pages/Shop.ts", "components/Shell.ts", "routes.ts", "stores/Basket.ts", "main.ts"]
 }

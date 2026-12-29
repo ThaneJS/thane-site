@@ -3,5 +3,5 @@
   "summary": "The site has one image for every page. The page of a tea sets its own from the tea that was loaded.",
   "frame": true,
   "height": 380,
-  "files": ["routes.ts", "teas.pages.ts", "preview-tags.component.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Teas.ts", "components/PreviewTags.ts", "main.ts"]
 }

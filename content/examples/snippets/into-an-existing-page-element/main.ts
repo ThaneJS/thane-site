@@ -1,5 +1,5 @@
 import { mount, unmount, type MountHandle } from 'thane';
-import { DeliveryCost } from './delivery-cost.component.js';
+import { DeliveryCost } from './components/DeliveryCost.js';
 import './other-app.js';
 
 class DeliveryCostElement extends HTMLElement {

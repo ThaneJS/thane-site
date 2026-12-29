@@ -3,7 +3,7 @@ title: Ask the shopkeeper
 description: Show what there is to say about the tea that was pressed, and a hint until then.
 learned: "Given a function, `when()` hands it the value it tested, so the branch reads it knowing that it is there."
 challenge: true
-open: app.component.ts
+open: components/App.ts
 ---
 
 Press a tea, and the shopkeeper tells you about it below the list: the name as a heading, and its `about` as a

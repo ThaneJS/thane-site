@@ -46,7 +46,7 @@ A guard can look at the role as well. Answer `false` for somebody who is signed 
 
 ```ts file=src/app/routes.ts unchecked="one entry of a route table"
 '/admin': {
-  component: () => import('./pages/admin.page.js').then((m) => m.AdminPage),
+  component: () => import('./pages/Admin.js').then((m) => m.AdminPage),
   canEnter: async () => (await session.load()).role === 'admin',
 },
 ```

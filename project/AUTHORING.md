@@ -117,7 +117,7 @@ Each is a line of its own, with a blank line before and after.
 
 | Folder holds | It is |
 | --- | --- |
-| `name.component.ts` | A live example. The last exported component of the first file is mounted; `component` names another |
+| `components/Name.ts` | A live example. The last exported component of the first file is mounted; `component` names another |
 | `before/` and `after/`, with `code` in the JSON | An error: `before/` has to fail with that code, and `after/` has to build |
 | `before/` and `after/` | A change, where both build and run |
 | `thane/` and `react/`, `vue/`, … | A comparison. `unchecked` in the JSON says why the others are not compiled here |
@@ -129,11 +129,12 @@ Each is a line of its own, with a blank line before and after.
 - **`frame: true`** is for an example with routes, or one that changes the whole page. It has a `main.ts` of its own that
   mounts it, and runs in a frame at an address of its own. `content/examples/snippets/routing` is one.
 - **`run: "click"`** is for one that is heavy.
-- **Files are named** `product-card.component.ts`, `basket.store.ts`, `teas.page.ts`, `routes.ts`, as in an app.
+- **Files are named** `components/ProductCard.ts`, `stores/Basket.ts`, `pages/Teas.ts`, `routes.ts`, as in an app: a name
+  in PascalCase, in the folder of its kind.
   Imports are relative and end in `.js`.
 - **Complete:** every import is there, and nothing depends on another example. Under 50 lines where that is possible,
   and about 40 are shown before the fold.
-- **No network.** Data is in the file, or comes from a small `api.ts` in the example that answers after a moment:
+- **No network.** Data is in the file, or comes from a small `services/Api.ts` in the example that answers after a moment:
 
   ```ts
   /** Answers like a server would, after a moment */

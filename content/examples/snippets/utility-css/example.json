@@ -3,5 +3,5 @@
   "summary": "The classes come from one stylesheet for the whole page, and a component writes them like any other.",
   "frame": true,
   "height": 220,
-  "files": ["ticket-card.component.ts", "utilities.css", "main.ts"]
+  "files": ["components/TicketCard.ts", "utilities.css", "main.ts"]
 }

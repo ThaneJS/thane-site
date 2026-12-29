@@ -1,6 +1,6 @@
 {
   "title": "A search with the states a test reaches",
   "summary": "It loads, lists, finds nothing, and fails when you type \"down\".",
-  "files": ["tea-search.component.ts", "teas.api.ts"],
+  "files": ["components/TeaSearch.ts", "services/Teas.ts"],
   "height": 170
 }

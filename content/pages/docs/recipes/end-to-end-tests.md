@@ -51,7 +51,7 @@ export default defineConfig({
 
 One test follows the whole path, and two more open an address directly:
 
-```ts file=e2e/buy-a-tea.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=e2e/BuyATea.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { expect, test } from '@playwright/test';
 
 test('a tea goes from the list into the basket', async ({ page }) => {

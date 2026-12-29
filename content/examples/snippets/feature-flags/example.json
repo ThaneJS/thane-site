@@ -1,7 +1,7 @@
 {
   "title": "Two features behind flags",
   "summary": "Each flag is a value of one signal, and the features appear and go as it is written.",
-  "files": ["flags.store.ts", "basket.component.ts", "shop.component.ts"],
+  "files": ["stores/Flags.ts", "components/Basket.ts", "components/Shop.ts"],
   "component": "Shop",
   "height": 230
 }

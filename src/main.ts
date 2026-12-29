@@ -1,8 +1,8 @@
 import { mount } from 'thane';
 import { markActiveLinks, viewTransition } from 'thane/router';
 import routes from './app/routes.js';
-import { keepFocus } from './app/services/early-focus.service.js';
-import { SiteShell } from './app/ui/site-shell.component.js';
+import { keepFocus } from './app/services/EarlyFocus.js';
+import { SiteShell } from './app/components/SiteShell.js';
 
 /**
  * WebKit 26.6 crashes in a fade that starts on a page which is scrolled down, when the next one has long lines of code.

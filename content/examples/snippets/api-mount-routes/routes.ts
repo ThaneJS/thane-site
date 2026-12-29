@@ -1,6 +1,6 @@
 import { defineComponent, html } from 'thane';
 import { defineRoutes } from 'thane/router';
-import { GuestbookPage, SignedPage } from './pages/guestbook.page.js';
+import { GuestbookPage, SignedPage } from './pages/Guestbook.js';
 
 const NotFound = defineComponent(() => html`<p>Nothing here. <a href="/">The guestbook</a></p>`);
 

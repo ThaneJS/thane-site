@@ -3,5 +3,5 @@
   "summary": "The colour of the browser's bar, for a light and a dark screen. A route gives both colours as one value.",
   "frame": true,
   "height": 250,
-  "files": ["routes.ts", "pages/ices.page.ts", "main.ts", "head-view.component.ts"]
+  "files": ["routes.ts", "pages/Ices.ts", "main.ts", "components/HeadView.ts"]
 }

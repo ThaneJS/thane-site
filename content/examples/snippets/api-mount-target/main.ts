@@ -1,5 +1,5 @@
 import { mount } from 'thane';
-import { AddToBasket, BasketCount } from './basket.component.js';
+import { AddToBasket, BasketCount } from './components/Basket.js';
 import { place } from './old-page.js';
 
 mount(BasketCount, { target: place('basket') });

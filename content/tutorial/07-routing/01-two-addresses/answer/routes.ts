@@ -1,8 +1,8 @@
 import { defineRoutes } from 'thane/router';
-import { NotFound } from './not-found.page.js';
+import { NotFound } from './pages/NotFound.js';
 
 export default defineRoutes({
-  '/': { component: () => import('./teas.page.js').then((m) => m.TeasPage) },
-  '/basket': { component: () => import('./basket.page.js').then((m) => m.BasketPage) },
+  '/': { component: () => import('./pages/Teas.js').then((m) => m.TeasPage) },
+  '/basket': { component: () => import('./pages/Basket.js').then((m) => m.BasketPage) },
   'notFound': { component: NotFound },
 });

@@ -2,6 +2,6 @@
   "title": "A load that an effect starts",
   "summary": "Press Porto, then Bergen: the slow answer for Porto would come last, and stay.",
   "code": "THANE423",
-  "files": ["town-weather.component.ts", "api.ts"],
+  "files": ["components/TownWeather.ts", "services/Api.ts"],
   "height": 100
 }

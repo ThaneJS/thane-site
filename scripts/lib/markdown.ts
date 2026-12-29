@@ -5,7 +5,7 @@
  * two forms, the HTML of the article and the plain Markdown of the twin, and both come from here, so no page has a
  * second copy that someone has to keep.
  */
-import type { TocEntry } from '../../src/app/models/page.model.js';
+import type { TocEntry } from '../../src/app/models/Page.js';
 import { highlight, languageLabel } from './highlight.js';
 import { codeWindow, shellBlock, type CodeFence } from './windows.js';
 import { escapeHtml, kebab } from './paths.js';

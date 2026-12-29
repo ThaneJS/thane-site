@@ -1,6 +1,6 @@
 {
   "title": "A packing list that survives a reload",
   "summary": "The store's signal starts from what the browser kept, and an effect keeps each change.",
-  "files": ["saved-signal.ts", "packing.store.ts", "packing-list.component.ts"],
+  "files": ["services/SavedSignal.ts", "stores/Packing.ts", "components/PackingList.ts"],
   "height": 240
 }

@@ -3,5 +3,5 @@
   "summary": "The trail is worked out from the path, so it follows links, back and forward without being told.",
   "frame": true,
   "height": 210,
-  "files": ["nursery.component.ts", "routes.ts", "main.ts"]
+  "files": ["components/Nursery.ts", "routes.ts", "main.ts"]
 }

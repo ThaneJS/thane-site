@@ -2,7 +2,7 @@
 title: Listen for one key
 description: Let the Escape key empty the search field.
 learned: "Words after the event's name do the usual work of a handler: `@keydown.esc` is for one key, `@submit.prevent` stops the page from reloading."
-open: app.component.ts
+open: components/App.ts
 ---
 
 Whoever types wants to clear the field without reaching for the mouse. An element takes as many events as you like, so

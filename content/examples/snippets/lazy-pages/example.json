@@ -5,10 +5,10 @@
   "height": 330,
   "files": [
     "routes.ts",
-    "pages/timetable.page.ts",
-    "pages/fares.page.ts",
-    "fetched-scripts.component.ts",
-    "shell.component.ts",
+    "pages/Timetable.ts",
+    "pages/Fares.ts",
+    "components/FetchedScripts.ts",
+    "components/Shell.ts",
     "main.ts"
   ]
 }

@@ -34,7 +34,7 @@ Two apps in one repository can compile the same files. Keep the components in a 
 }
 ```
 
-```ts file=apps/shop/src/app/review.component.ts unchecked="the alias is in the tsconfig.json of the reader's project"
+```ts file=apps/shop/src/app/components/Review.ts unchecked="the alias is in the tsconfig.json of the reader's project"
 import { defineComponent, html, signal } from 'thane';
 import { StarRating } from 'tea-ui';
 
@@ -92,7 +92,7 @@ export declare const startRating: (
 
 An app uses it as it uses [any library that draws by itself](/docs/recipes/use-a-dom-library). This one is a Thane app, and could be anything:
 
-```ts file=src/app/review.component.ts unchecked="it imports the package of this page, which is not installed here"
+```ts file=src/app/components/Review.ts unchecked="it imports the package of this page, which is not installed here"
 import { defineComponent, effect, html, onCleanup, ref, signal } from 'thane';
 import { startRating } from 'tea-rating';
 
@@ -114,7 +114,7 @@ export const Review = defineComponent(() => {
 });
 ```
 
-`kept-names.ts` is part of the package for a reason. A production build shortens component names, the app's as well as the package's, and both start from the same short ones. The styles of one would then reach the other. A name that stands in the code as text is kept.
+`services/KeptNames.ts` is part of the package for a reason. A production build shortens component names, the app's as well as the package's, and both start from the same short ones. The styles of one would then reach the other. A name that stands in the code as text is kept.
 
 ## Variations {#variations}
 

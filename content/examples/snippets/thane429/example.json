@@ -2,6 +2,6 @@
   "title": "An async function given by name",
   "summary": "Given by name, the function would not run again when the box is ticked.",
   "code": "THANE429",
-  "files": ["pool-temperature.component.ts", "api.ts"],
+  "files": ["components/PoolTemperature.ts", "services/Api.ts"],
   "height": 100
 }

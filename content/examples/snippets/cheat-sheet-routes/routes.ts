@@ -1,13 +1,13 @@
 import { defineRoutes, searchOneOf } from 'thane/router';
-import { NotFound } from './shell.component.js';
+import { NotFound } from './components/Shell.js';
 
 export default defineRoutes(
   {
     '/': {
-      component: () => import('./trains.page.js').then((m) => m.TrainsPage),
+      component: () => import('./pages/Trains.js').then((m) => m.TrainsPage),
       search: { sort: searchOneOf(['time', 'town'], 'time') }, // /?sort=town
     },
-    '/trains/:id': { component: () => import('./trains.page.js').then((m) => m.TrainPage) },
+    '/trains/:id': { component: () => import('./pages/Trains.js').then((m) => m.TrainPage) },
     '/departures': { redirectTo: '/' },
     'notFound': { component: NotFound, meta: { title: 'No such page' } },
   },

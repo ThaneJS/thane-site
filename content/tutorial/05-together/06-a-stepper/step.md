@@ -3,7 +3,7 @@ title: A stepper of its own
 description: Take the two buttons for the packets out of the card, into a component that any count can use.
 learned: "A child that has to write its parent's value is given the signal itself, as a prop of the type `Signal<number>`."
 challenge: true
-open: stepper.component.ts
+open: components/Stepper.ts
 ---
 
 "One fewer" and "One more" are wanted in other places soon. Move them to `Stepper`, and have the card call it as

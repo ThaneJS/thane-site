@@ -3,7 +3,7 @@ title: Only through the store
 description: Let everyone read the basket, and nobody but the store write it.
 learned: "Exported as a `ReadonlySignal`, a signal can be read and followed anywhere, and written only where it was made."
 challenge: true
-open: basket.store.ts
+open: stores/Basket.ts
 ---
 
 Any file that imports `lines` can write `lines([])`, and one does. In a year, somebody will ask who emptied the basket,

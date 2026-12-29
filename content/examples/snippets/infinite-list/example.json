@@ -2,5 +2,5 @@
   "title": "A harvest log that grows as you scroll",
   "summary": "Scroll to the end of the box. The third page fails once, and the rows that are there stay.",
   "height": 330,
-  "files": ["harvest-log.component.ts", "api.ts"]
+  "files": ["components/HarvestLog.ts", "services/Api.ts"]
 }

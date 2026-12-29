@@ -2,6 +2,6 @@
   "title": "A departure board in Thane and in Solid",
   "summary": "Each second of the clock stands for a minute, and a train that has left disappears.",
   "height": 230,
-  "files": ["departure-board.component.ts", "DepartureBoard.tsx"],
+  "files": ["components/DepartureBoard.ts", "DepartureBoard.tsx"],
   "unchecked": "This site does not install Solid. The file was type-checked, built and run with Solid 2.0.6 on 26 December 2026."
 }

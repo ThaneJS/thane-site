@@ -186,11 +186,17 @@ for (const { path, script, css, html } of sizes) {
 }
 const first = new Set(scripts.startOf(readFileSync(`${DIST}/index.html`, 'utf8')));
 const shared = scripts.weigh(first);
-for (const name of files.filter((one) => /^[\w-]+\.component-\w+\.js$/.test(one)))
+/** The script of a component that is loaded when it is needed: it has the name of the component's file */
+const nameOf = (script: string): string => script.replace(/-\w+\.js$/, '');
+const components = new Set(
+  [...new Bun.Glob('src/app/**/components/*.ts').scanSync(SITE)].map((file) => file.replace(/^.*[\\/]|\.ts$/g, '')),
+);
+const parts = files.filter((one) => /^[\w-]+\.js$/.test(one) && components.has(nameOf(one)));
+for (const name of parts)
   over(
     `The part ${name}`,
     scripts.weigh([...first, name]) - shared,
-    budgets.playgroundParts[name.split('.')[0]!] ?? budgets.island,
+    budgets.playgroundParts[nameOf(name)] ?? budgets.island,
   );
 over(
   "The playground's compiler",
@@ -243,8 +249,7 @@ if (process.argv.includes('--report')) {
     const heaviest = [...sizes].sort((a, b) => b[key] - a[key]).slice(0, 5);
     console.log(`${key}: ${heaviest.map((one) => `${one.path} ${kilobytes(one[key])}`).join(', ')}`);
   }
-  for (const name of files.filter((one) => /^[\w-]+\.component-\w+\.js$/.test(one)))
-    console.log(`${name.split('-')[0]}: ${kilobytes(scripts.weigh([...first, name]) - shared)}`);
+  for (const name of parts) console.log(`${nameOf(name)}: ${kilobytes(scripts.weigh([...first, name]) - shared)}`);
 }
 for (const one of problems.slice(0, 80)) console.error(`✗ ${one}`);
 if (problems.length > 80) console.error(`… and ${problems.length - 80} more`);

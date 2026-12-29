@@ -34,7 +34,10 @@ const row = (what: string, files: string[]): string => {
 
 const html = read('index.html').toString();
 const first = [...html.matchAll(/(?:modulepreload" href|module" src)="\/([^"]+\.js)"/g)].map(([, file]) => file!);
-const pages = readdirSync(`${root}/dist`).filter((file) => /\.page-\w+\.js$/.test(file) && !first.includes(file));
+/** A page's script has the name of its file in `src/app/pages` */
+const pageOf = (file: string): string => file.replace(/-\w+\.js$/, '');
+const named = new Set(readdirSync(`${root}/src/app/pages`).map((file) => file.replace(/\.\w+$/, '')));
+const pages = readdirSync(`${root}/dist`).filter((file) => named.has(pageOf(file)) && !first.includes(file));
 
 const table = [
   '| What | Files | As it is | gzip | brotli |',
@@ -43,7 +46,7 @@ const table = [
   row('The scripts of that first page, with their styles', first),
   ...pages.map((page) =>
     row(
-      `More for \`${page.replace(/-\w+\.js$/, '')}\`, when it is first opened`,
+      `More for \`${pageOf(page)}\`, when it is first opened`,
       [...withImports(page)].filter((file) => !first.includes(file)),
     ),
   ),

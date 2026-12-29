@@ -3,5 +3,5 @@
   "summary": "Three pages place what they show in one layout component, which has the section's menu.",
   "frame": true,
   "height": 260,
-  "files": ["account-layout.component.ts", "pages/account.page.ts", "routes.ts", "shell.component.ts", "main.ts"]
+  "files": ["components/AccountLayout.ts", "pages/Account.ts", "routes.ts", "components/Shell.ts", "main.ts"]
 }

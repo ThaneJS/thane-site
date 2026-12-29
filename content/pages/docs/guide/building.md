@@ -59,7 +59,7 @@ dist/
   tickets/index.html
   main-dygdfj4s.js
   main-sgqfh7px.js
-  home.page-kyk00vpd.js
+  Home-kyk00vpd.js
 ```
 
 There is one HTML file for each route without parameters, with [its own title and description](/docs/guide/head-and-seo). The scripts are the entry, one file for each page that is loaded on demand, and one for what they share. Beside them stand the contents of `public` and of `src/assets`.

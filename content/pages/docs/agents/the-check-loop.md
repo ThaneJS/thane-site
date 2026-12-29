@@ -28,7 +28,7 @@ The check writes no bundle, so it can run after every change and beside a `thane
 ## Reading a diagnostic {#reading}
 
 ```text
-src/tea-basket.component.ts:8:28 - error THANE417: `count` was read once from `teas()` in setup and will not update.
+src/components/TeaBasket.ts:8:28 - error THANE417: `count` was read once from `teas()` in setup and will not update.
   fix: Read `teas().length` in the template, make `count` a `computed`, or `untrack()` the read if once is meant.
   docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane417
 Check failed with 1 error.
@@ -48,7 +48,7 @@ A warning is printed and does not fail the check. The line before the last one c
 {
   "code": "THANE417",
   "severity": "error",
-  "file": "src/tea-basket.component.ts",
+  "file": "src/components/TeaBasket.ts",
   "line": 8,
   "column": 28,
   "message": "`count` was read once from `teas()` in setup and will not update.",

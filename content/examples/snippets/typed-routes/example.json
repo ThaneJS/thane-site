@@ -3,5 +3,5 @@
   "summary": "A link, a button and a list of places, each held to the routes of the app by the type check.",
   "frame": true,
   "height": 250,
-  "files": ["rooms.pages.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Rooms.ts", "routes.ts", "main.ts"]
 }

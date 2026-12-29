@@ -1,5 +1,5 @@
 import { css, mount, registerGlobalStyles } from 'thane';
-import { Departures } from './departures.component.js';
+import { Departures } from './components/Departures.js';
 
 registerGlobalStyles(css`
   ::view-transition-group(*) {

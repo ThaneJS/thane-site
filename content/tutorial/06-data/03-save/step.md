@@ -2,7 +2,7 @@
 title: Place the order
 description: Send the basket away, and show what the server says when it will not have it.
 learned: "An `action()` saves a change. It knows whether it is running, `pending()`, and what went wrong, `error()`."
-open: app.component.ts
+open: components/App.ts
 startFails: THANE421
 ---
 

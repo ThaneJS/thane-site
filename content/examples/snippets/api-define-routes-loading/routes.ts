@@ -11,7 +11,7 @@ const NotFound = defineComponent(() => html`<p>The archive has no such thing.</p
 
 export default defineRoutes({
   '/': { component: Desk },
-  '/maps/:year': { component: () => import('./pages/archive.page.js').then((m) => m.MapPage) },
+  '/maps/:year': { component: () => import('./pages/Archive.js').then((m) => m.MapPage) },
   'notFound': { component: NotFound },
   'loading': { color: 'tomato', height: '6px', label: 'Fetching from the cellar', delay: 100 },
 });

@@ -13,9 +13,9 @@ bun run build    # dist/, ready for any static host, with a page's content in it
 bun run sizes    # what the build weighs
 ```
 
-There is no server. `src/app/backend/server.ts` answers the requests from a JSON file, in the page, and keeps the basket
+There is no server. `src/app/backend/Server.ts` answers the requests from a JSON file, in the page, and keeps the basket
 and the orders in the device's storage. The **Network** button at the top of the page makes it slow, or makes it fail.
-In a shop of your own, `src/app/backend/request.ts` is `fetch()`, and the basket needs another way to hear of a second tab
+In a shop of your own, `src/app/backend/Request.ts` is `fetch()`, and the basket needs another way to hear of a second tab
 than the device's storage.
 
 ## Reading order
@@ -24,9 +24,10 @@ than the device's storage.
 | ---------------------------------- | ----------------------------------------------------------------------------------------- |
 | `src/main.ts`, `src/app/routes.ts` | The start, the addresses, and what the head of each page says                             |
 | `src/app/models/`                  | The types, and the rules that need no framework: prices, deliveries, lines                |
-| `src/app/services/`                | The state: the products, the basket, the orders, the checkout form, preferences, messages |
-| `src/app/ui/`                      | The parts: modal, dropdown, toasts, field, stepper, cards, the 10,000 rows                |
-| `src/app/views/`                   | The pages                                                                                 |
+| `src/app/stores/`                  | The state: the products, the basket, the orders, the checkout form, preferences, messages |
+| `src/app/services/`                | What the state uses: prices as text, keys, and the device's storage                       |
+| `src/app/components/`              | The parts: modal, dropdown, toasts, field, stepper, cards, the 10,000 rows                |
+| `src/app/pages/`                   | The pages                                                                                 |
 | `src/app/backend/`                 | The mock server                                                                           |
 | `tests/`                           | Unit tests of the state, for `bun test`                                                   |
 

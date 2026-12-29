@@ -5,14 +5,14 @@ learned: "`defineRoutes()` says which page an address shows, and `<router-outlet
 open: routes.ts
 ---
 
-The app was one long component. It has been taken apart for you, with nothing new in it: `teas.page.ts` has the list,
-`basket.page.ts` the basket, and `shell.component.ts` what stands around them. The shell still shows both pages, one below
+The app was one long component. It has been taken apart for you, with nothing new in it: `pages/Teas.ts` has the list,
+`pages/Basket.ts` the basket, and `components/Shell.ts` what stands around them. The shell still shows both pages, one below
 the other.
 
 Three changes give each its own address. In `routes.ts`, put the basket beside the teas:
 
 ```ts unchecked="a part of the answer"
-'/basket': { component: () => import('./basket.page.js').then((m) => m.BasketPage) },
+'/basket': { component: () => import('./pages/Basket.js').then((m) => m.BasketPage) },
 ```
 
 In the shell, the two calls inside `<main>` become the place where the page of the moment goes, and the header gets two

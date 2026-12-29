@@ -2,7 +2,7 @@
   "title": "An invoice in Thane and in React",
   "summary": "Lines are added with a form and taken away with a button, and the total is worked out from them.",
   "height": 300,
-  "files": ["invoice.component.ts", "Invoice.tsx"],
+  "files": ["components/Invoice.ts", "Invoice.tsx"],
   "component": "Invoice",
   "unchecked": "This site does not install React. The file was type-checked, built and run with React 19.3.1 on 26 December 2026."
 }

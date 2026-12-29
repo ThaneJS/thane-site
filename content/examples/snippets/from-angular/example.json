@@ -3,9 +3,9 @@
   "summary": "The tickets live in their own module. One component shows a ticket, another lists the open ones.",
   "height": 210,
   "files": [
-    "ticket-list.component.ts",
-    "ticket-row.component.ts",
-    "tickets.store.ts",
+    "components/TicketList.ts",
+    "components/TicketRow.ts",
+    "stores/Tickets.ts",
     "ticket-list.ts",
     "ticket-row.ts",
     "tickets.ts"

@@ -2,5 +2,5 @@
   "title": "A book, while it loads and when it fails",
   "summary": "The third book is missing on the server. The failure takes the place of the book, with a way to try again.",
   "height": 160,
-  "files": ["book-page.component.ts", "api.ts"]
+  "files": ["components/BookPage.ts", "services/Api.ts"]
 }

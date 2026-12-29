@@ -3,5 +3,5 @@
   "summary": "An unknown address and a missing book show one page, and a load that fails shows the other.",
   "frame": true,
   "height": 280,
-  "files": ["routes.ts", "pages/book.page.ts", "pages/fallbacks.page.ts", "api.ts", "shell.component.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Book.ts", "pages/Fallbacks.ts", "services/Api.ts", "components/Shell.ts", "main.ts"]
 }

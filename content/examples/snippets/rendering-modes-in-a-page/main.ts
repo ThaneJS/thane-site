@@ -1,5 +1,5 @@
 import { mount } from 'thane';
-import { StockCheck } from './stock-check.component.js';
+import { StockCheck } from './components/StockCheck.js';
 
 // The markup of the page. On a real site the server sends it, and this file starts at `mount()`
 document.body.innerHTML = `

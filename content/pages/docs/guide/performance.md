@@ -64,7 +64,7 @@ Without the batch the effect also runs for 480 by 480, a size that the picture n
 An app that is one file makes a visitor of the home page wait for the code of the settings. In the route table, write each page as a function that imports it:
 
 ```ts unchecked="one line out of a route table"
-'/settings': { component: () => import('./pages/settings.page.js').then((m) => m.SettingsPage) },
+'/settings': { component: () => import('./pages/Settings.js').then((m) => m.SettingsPage) },
 ```
 
 The build makes a file for each page, and puts what several pages use into a file that they share. Nothing else has to be configured.

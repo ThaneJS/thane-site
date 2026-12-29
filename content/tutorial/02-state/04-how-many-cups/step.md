@@ -3,7 +3,7 @@ title: How many cups?
 description: Tell the customer how much tea it is, and how many cups it makes.
 learned: "A `computed()` can read another one. Each says its own sum once, and they stay in step."
 challenge: true
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 A packet holds 100 g, and a cup takes 2.5 g. Add a line under the total that reads like this for three packets:

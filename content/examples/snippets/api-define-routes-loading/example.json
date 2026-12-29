@@ -3,5 +3,5 @@
   "summary": "The slow page takes two seconds. The bar shows after 100 ms, and the page on screen stays until the next one is there.",
   "frame": true,
   "height": 200,
-  "files": ["routes.ts", "pages/archive.page.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Archive.ts", "main.ts"]
 }

@@ -1,5 +1,5 @@
 /** The pages of the site as they are written: a Markdown file with front matter, or one a generator makes */
-import type { LessonData, PageKind, Status } from '../../src/app/models/page.model.js';
+import type { LessonData, PageKind, Status } from '../../src/app/models/Page.js';
 import { FRAMEWORKS, site, type Framework } from '../../site.config.js';
 import { SITE, read } from './paths.js';
 

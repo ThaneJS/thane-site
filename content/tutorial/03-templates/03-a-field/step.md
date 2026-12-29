@@ -2,7 +2,7 @@
 title: A field and its signal
 description: Add the search field, and see each letter arrive.
 learned: "`bind:value=${search}` ties a field to a signal: typing writes the signal, and writing the signal changes the field."
-open: app.component.ts
+open: components/App.ts
 ---
 
 The next chapter fills the shop with teas, and then a customer has to find one. Give `App` a field for that. It needs a

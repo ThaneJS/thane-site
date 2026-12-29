@@ -24,7 +24,7 @@ A custom element is a tag that somebody has taught the browser. To Thane it is a
 
 ## How it works {#how-it-works}
 
-**An import makes the tag known.** `import './brew-timer.element.js'` runs the file, and the file calls `customElements.define()`. For a package it is the same line with the package's name.
+**An import makes the tag known.** `import './elements/BrewTimer.js'` runs the file, and the file calls `customElements.define()`. For a package it is the same line with the package's name.
 
 **Attributes are bound as usual.** `seconds=${seconds()}` writes the attribute each time the signal changes, and the element hears of it in its `attributeChangedCallback()`.
 
@@ -46,7 +46,7 @@ The page around it is a Thane component here, but it could be plain HTML or anot
 - **An event goes out.** The component calls `onPick`, as it would with any parent. The class sends a `CustomEvent` with `bubbles: true`, so that a page can listen further up.
 - **`unmount()` ends the component** when the element is removed. Effects stop and `onCleanup()` runs.
 
-Build it as a script of its own with `thane build --prod --entry ./src/tea-rating.element.ts --no-hash-file-names`, and a page needs a `<script type="module">` and the tag.
+Build it as a script of its own with `thane build --prod --entry ./src/elements/TeaRating.ts --no-hash-file-names`, and a page needs a `<script type="module">` and the tag.
 
 ### An object for an element {#properties}
 
@@ -62,7 +62,7 @@ onMount: () => {
 
 ## Pitfalls {#pitfalls}
 
-- **An import of a class alone disappears.** `import { BrewTimer } from './brew-timer.element.js'` that is used only as a type is taken out by the build. Then nothing defines the tag, and it stays empty without an error. Write the import without names.
+- **An import of a class alone disappears.** `import { BrewTimer } from './elements/BrewTimer.js'` that is used only as a type is taken out by the build. Then nothing defines the tag, and it stays empty without an error. Write the import without names.
 - **`define()` works once for each name.** Two builds on one page that both define `tea-rating` make the second one throw. Ask `customElements.get('tea-rating')` first.
 - **There is no shadow DOM in a Thane component.** Styles of the page reach what your tag contains. If that must not happen, call `this.attachShadow()` in the class and mount into an element inside it. The component's styles are then in the document and not in the shadow root, so they have to be brought there too.
 

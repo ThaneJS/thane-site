@@ -2,6 +2,6 @@
   "title": "A load written by hand",
   "summary": "Written in `.then()`, the signal takes whichever answer comes last, and no failure.",
   "code": "THANE423",
-  "files": ["score.component.ts", "api.ts"],
+  "files": ["components/Score.ts", "services/Api.ts"],
   "height": 50
 }

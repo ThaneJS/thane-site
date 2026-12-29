@@ -2,6 +2,6 @@
   "title": "A tip that names a button with a sign",
   "summary": "The tip shows on hover and on focus, goes on Escape, and is part of what a screen reader says.",
   "height": 170,
-  "files": ["tip-button.component.ts", "letter.component.ts"],
+  "files": ["components/TipButton.ts", "components/Letter.ts"],
   "component": "Letter"
 }

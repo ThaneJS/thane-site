@@ -1,6 +1,6 @@
 /** All of the site's content, read, generated and checked: what the build writes out and what `check` reports on */
 import { existsSync, readFileSync } from 'node:fs';
-import type { NavSection, PageData, PageLink } from '../../src/app/models/page.model.js';
+import type { NavSection, PageData, PageLink } from '../../src/app/models/Page.js';
 import { site } from '../../site.config.js';
 import { apiEntries, type ApiEntry } from './api.js';
 import { writtenPages, type Page } from './content.js';

@@ -2,5 +2,5 @@
   "title": "A signal that two components share",
   "summary": "The signal is in a module. One component writes it, another reads it, and neither knows of the other.",
   "height": 180,
-  "files": ["tea-shop.component.ts", "basket.store.ts"]
+  "files": ["components/TeaShop.ts", "stores/Basket.ts"]
 }

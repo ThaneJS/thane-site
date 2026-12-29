@@ -2,7 +2,7 @@
  * Highlighted code as static HTML: one `<span class="line">` a line, and short classes for the pieces, so that a
  * page's markup stays small and both themes colour it from `src/styles/4-code.css`. The editor uses the same reader.
  */
-import { pieces, type Kind } from '../../src/app/editor/highlight.js';
+import { pieces, type Kind } from '../../src/app/editor/services/Highlight.js';
 import { escapeHtml } from './paths.js';
 
 /** The names a code block is written with: how it is read, and what a reader is told */

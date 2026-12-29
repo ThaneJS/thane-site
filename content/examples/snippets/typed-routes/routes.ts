@@ -1,5 +1,5 @@
 import { defineRoutes, searchOneOf } from 'thane/router';
-import { NotFound, RoomPage, RoomsPage } from './rooms.pages.js';
+import { NotFound, RoomPage, RoomsPage } from './pages/Rooms.js';
 
 export default defineRoutes({
   '/': { component: RoomsPage },

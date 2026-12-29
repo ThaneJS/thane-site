@@ -58,7 +58,7 @@ Without `untrack()`, moving a slider of the panel would load the products again.
 
 Every filter is a signal, and `filters()` is the object of them that an address would have. The products follow:
 
-```ts file=src/app/services/products.store.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/Products.ts unchecked="part of the example app, which is built and tested as a whole"
 export const products = computed(async (signal) =>
   api<Product[]>(`/products${href('/', filters()).slice(1)}`, { signal }),
 );
@@ -70,7 +70,7 @@ On the page, `when()` is given the computed itself and shows the state it is in.
 
 A failure has two forms, and the page shows both. A search that fails has nothing to show, and that is what the `failed` template is for. When the same products are read again and that fails, those on the page are still the latest known, and stay. `products.error()` is set in both cases, so the message and its "Try again" button stand outside:
 
-```ts file=src/app/views/products.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Products.ts unchecked="part of the example app, which is built and tested as a whole"
 (error) => html`
   <p class="failed" role="alert">
     ${error.message}. <button class="quiet" @click=${products.reload()}>Try again</button>
@@ -95,7 +95,7 @@ search: {
 
 The page then needs two lines. The first takes the filters from the address as the page opens, and the second writes them back whenever one changes:
 
-```ts file=src/app/views/products.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Products.ts unchecked="part of the example app, which is built and tested as a whole"
 applyFilters(route.search);
 effect(() => history.replaceState(history.state, '', href('/', filters())));
 ```
@@ -104,7 +104,7 @@ effect(() => history.replaceState(history.state, '', href('/', filters())));
 
 Thane has no debounce of its own. The search field holds its text in a `linked()` signal, `typed`, that starts from the search. An effect with a timer passes it on when the typing pauses:
 
-```ts file=src/app/ui/filter-bar.component.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/components/FilterBar.ts unchecked="part of the example app, which is built and tested as a whole"
 effect(() => {
   const text = typed();
   const timer = setTimeout(() => query(text), 250);
@@ -118,7 +118,7 @@ Each key runs the effect again, and `onCleanup()` clears the timer of the key be
 
 A change to the basket is these two lines, in an `action()`:
 
-```ts file=src/app/services/basket.store.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 basket.optimistic((shown) => withQuantity(shown, product, quantity), { key: product.id });
 await send('PUT', `/basket/${product.id}`, { quantity });
 ```
@@ -137,7 +137,7 @@ What the rows cost is the first render. A change afterwards costs what it touche
 
 That took a decision. The server answers with new objects each time, so a list that was given them directly would write every row again. Here each row is a signal of its own, and is written only when the row has something else to show:
 
-```ts file=src/app/ui/numbered-list.component.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/components/NumberedList.ts unchecked="part of the example app, which is built and tested as a whole"
 const shown = untrack(() => row());
 if (shown.inBasket !== inBasket || shown.product.price !== product.price) row({ product, inBasket });
 return row;
@@ -164,9 +164,9 @@ A product's page also sets its own head: title, description, preview picture, pr
 
 ## The checkout {#checkout}
 
-Thane has no form library, and the form is a file without a page: `services/checkout.form.ts`. Each field is a signal, and what is wrong with them is one computed. The rest is a question of manners: when to say it.
+Thane has no form library, and the form is a file without a page: `stores/CheckoutForm.ts`. Each field is a signal, and what is wrong with them is one computed. The rest is a question of manners: when to say it.
 
-```ts file=src/app/services/checkout.form.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/CheckoutForm.ts unchecked="part of the example app, which is built and tested as a whole"
 shown: (field: Field): string | undefined => (left().includes(field) ? errors()[field] : undefined),
 ```
 
@@ -182,7 +182,7 @@ The browser's `<dialog>` does most of a modal: it keeps the focus inside, closes
 
 `confirm()` turns the modal into a question a handler can wait for:
 
-```ts file=src/app/views/basket.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 const yes = await confirm({
   title: 'Empty the basket?',
   text: `This takes out everything in it, for ${formatPrice(subtotal())}.`,
@@ -209,4 +209,4 @@ The build prerenders the pages it can, so the list arrives with its products in 
 
 The state is tested by `bun test`, without a browser: the form, the messages, the storage, and the mock server with its delays and failures. Playwright does what a visitor would, in Chrome: it searches, fails, undoes, checks out, and opens a second tab to see that the basket follows. Both are in [the repository](https://github.com/ThaneJS/thane-site/tree/master/content/examples/apps).
 
-::prompt what="Add a wish list to a shop built like Marl's advanced store" details="A heart on each product card puts a piece on the list and takes it off. Save it through the API with an action and optimistic(), so that it shows at once and rolls back when the save fails. Give it a page of its own at /wishes, a count in the header and a message in the live region. Follow the way services/basket.store.ts does it, and add a unit test and an end-to-end test."
+::prompt what="Add a wish list to a shop built like Marl's advanced store" details="A heart on each product card puts a piece on the list and takes it off. Save it through the API with an action and optimistic(), so that it shows at once and rolls back when the save fails. Give it a page of its own at /wishes, a count in the header and a message in the live region. Follow the way stores/Basket.ts does it, and add a unit test and an end-to-end test."

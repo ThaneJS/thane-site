@@ -1,6 +1,6 @@
 import { defineComponent, html } from 'thane';
 import { defineRoutes } from 'thane/router';
-import { Stops } from './stops.component.js';
+import { Stops } from './components/Stops.js';
 
 const Bakery = defineComponent(() => html`<h1>Bakery</h1><p>Rolls until eleven.</p>`);
 const Pool = defineComponent(() => html`<h1>Pool</h1><p>Lanes from seven.</p>`);

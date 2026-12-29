@@ -2,6 +2,6 @@
   "title": "A refresh that fails unseen",
   "summary": "When a refresh fails the old time stays, so the error shows beside it.",
   "code": "THANE420",
-  "files": ["train-board.component.ts", "api.ts"],
+  "files": ["components/TrainBoard.ts", "services/Api.ts"],
   "height": 130
 }

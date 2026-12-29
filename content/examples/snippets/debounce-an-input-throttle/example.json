@@ -2,5 +2,5 @@
   "title": "Pointer moves, ten a second at most",
   "summary": "The dot follows every move. The position that would go to the others is sent less often, and always ends right.",
   "height": 240,
-  "files": ["shared-map.component.ts", "throttle.ts"]
+  "files": ["components/SharedMap.ts", "services/Throttle.ts"]
 }

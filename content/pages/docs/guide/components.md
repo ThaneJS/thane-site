@@ -53,7 +53,7 @@ A setup that has only markup returns the template. One that has more returns an 
 
 ::live components-offer-card
 
-The two files show the usual split. `offer-card.component.ts` exports the component, and the page imports it and calls it with [its props](/docs/guide/props). A component that needs no props is called with nothing: `${Footer()}`.
+The two files show the usual split. `components/OfferCard.ts` exports the component, and the page imports it and calls it with [its props](/docs/guide/props). A component that needs no props is called with nothing: `${Footer()}`.
 
 ## The name makes the element {#the-element}
 

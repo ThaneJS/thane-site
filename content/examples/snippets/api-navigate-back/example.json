@@ -3,5 +3,5 @@
   "summary": "Scroll down, open a bird and press Back: the list is at the place where you left it.",
   "frame": true,
   "height": 240,
-  "files": ["pages/birds.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Birds.ts", "routes.ts", "main.ts"]
 }

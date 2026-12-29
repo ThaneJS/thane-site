@@ -3,5 +3,5 @@
   "summary": "Two stylesheets for the whole document, registered before the app is mounted, and a component that reads their variables.",
   "frame": true,
   "height": 230,
-  "files": ["main.ts", "global-styles.ts", "menu-board.component.ts"]
+  "files": ["main.ts", "services/GlobalStyles.ts", "components/MenuBoard.ts"]
 }

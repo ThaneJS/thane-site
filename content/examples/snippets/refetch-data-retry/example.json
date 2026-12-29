@@ -1,6 +1,6 @@
 {
   "title": "A load that tries three times",
   "summary": "The first two requests fail, as the log says, and the page shows the third.",
-  "files": ["tide.component.ts", "retry.ts", "api.ts"],
+  "files": ["components/Tide.ts", "services/Retry.ts", "services/Api.ts"],
   "height": 120
 }

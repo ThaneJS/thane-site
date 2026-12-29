@@ -57,7 +57,7 @@ The pictures are data too. Each piece has an outline, a glaze and the height the
 
 This file is the heart of the app. All state is one signal, a record of how many there are of each product:
 
-```ts file=src/app/services/basket.store.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 const quantities = signal(load());
 
 export const lines = computed(() =>
@@ -75,7 +75,7 @@ The lines, the count and the three amounts are not stored. Each `computed()` wor
 
 `quantities` itself is not exported. Other files change it through two functions, and each writes a new object:
 
-```ts file=src/app/services/basket.store.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 export const setQuantity = (id: string, quantity: number) => {
   quantities({ ...quantities(), [id]: Math.max(0, quantity) });
 };
@@ -84,7 +84,7 @@ export const add = (id: string) => setQuantity(id, quantityOf(id) + 1);
 
 An `effect()` saves the basket. It reads the signal, so it runs again after every change, wherever the change came from:
 
-```ts file=src/app/services/basket.store.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/stores/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 effect(() => {
   const text = JSON.stringify(quantities());
   try {
@@ -99,9 +99,9 @@ The `try` is needed. A browser with storage switched off throws when it is touch
 
 ## The shell {#shell}
 
-`src/app/ui/shell.component.ts` is what stays on screen while the pages change: the name, the links, the footer, and a `<router-outlet>` that the router puts each page into. The number beside "Basket" is there only when there is something to count:
+`src/app/components/Shell.ts` is what stays on screen while the pages change: the name, the links, the footer, and a `<router-outlet>` that the router puts each page into. The number beside "Basket" is there only when there is something to count:
 
-```ts file=src/app/ui/shell.component.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/components/Shell.ts unchecked="part of the example app, which is built and tested as a whole"
 <a href="/basket">Basket ${when(count() > 0, html`<b class="count">${count()}</b>`)}</a>
 ```
 
@@ -111,7 +111,7 @@ The links are ordinary links. The router handles a click on one that leads to a 
 
 The first page is a heading and a list:
 
-```ts file=src/app/views/products.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Products.ts unchecked="part of the example app, which is built and tested as a whole"
 <ul>
   ${repeat(products, (product) => html`<li>${ProductCard({ product })}</li>`, { key: 'id' })}
 </ul>
@@ -119,7 +119,7 @@ The first page is a heading and a list:
 
 Each card is a component with one prop. It reads the basket for itself, so the page above it neither knows nor passes on how many are in there:
 
-```ts file=src/app/ui/product-card.component.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/components/ProductCard.ts unchecked="part of the example app, which is built and tested as a whole"
 <button aria-label="Add to basket: ${props.product.name}" @click=${add(props.product.id)}>Add to basket</button>
 ${when(quantityOf(props.product.id) > 0, html`<span class="held">${quantityOf(props.product.id)} in basket</span>`)}
 ```
@@ -130,7 +130,7 @@ A page with twelve buttons that all say "Add to basket" is no help to somebody w
 
 `definePage()` names the address the page is for, and that is where the type of `route.params.id` comes from:
 
-```ts file=src/app/views/product.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Product.ts unchecked="part of the example app, which is built and tested as a whole"
 export const ProductPage = definePage('/products/:id', ({ route }) => {
   const product = products.find((one) => one.id === route.params.id);
 ```
@@ -141,7 +141,7 @@ Anybody can type an address, so `product` may be missing. In the template, `when
 
 The longest template of the app is one condition with a list in it. Each line has its buttons, and its handlers call the store:
 
-```ts file=src/app/views/basket.page.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=src/app/pages/Basket.ts unchecked="part of the example app, which is built and tested as a whole"
 <button aria-label="One less" @click=${setQuantity(line.id, line.quantity - 1)}>−</button>
 <output>${line.quantity}</output>
 <button aria-label="One more" @click=${setQuantity(line.id, line.quantity + 1)}>+</button>
@@ -159,7 +159,7 @@ Colours are CSS variables in `src/styles.css`, each with a light and a dark valu
 
 State in a plain file is tested as one, without a browser and without the compiler:
 
-```ts file=tests/basket.store.test.ts unchecked="part of the example app, which is built and tested as a whole"
+```ts file=tests/Basket.test.ts unchecked="part of the example app, which is built and tested as a whole"
 test('delivery is free from £60', () => {
   add('espresso-cup');
   expect([subtotal(), delivery(), total()]).toEqual([1400, 450, 1850]);
@@ -180,4 +180,4 @@ test('delivery is free from £60', () => {
 - Sort the list by price, with a signal for the order and a `computed()` for the sorted products.
 - Read the [advanced store](/examples/advanced-store), which is this shop with loading, saving, filters and a checkout.
 
-::prompt what="Build a small shop like Marl" details="Use the structure of the basic store: src/app/models for types, src/app/services for state in plain files, src/app/ui for components and src/app/views for pages. Keep one signal for the basket and derive the lines and the totals from it. Save it on the device, and keep working when storage is switched off. Ask me what the shop sells before you start."
+::prompt what="Build a small shop like Marl" details="Use the structure of the basic store: src/app/models for types, src/app/stores for state in plain files, src/app/components for components and src/app/pages for pages. Keep one signal for the basket and derive the lines and the totals from it. Save it on the device, and keep working when storage is switched off. Ask me what the shop sells before you start."

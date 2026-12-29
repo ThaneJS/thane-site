@@ -2,6 +2,6 @@
   "title": "A catch that only writes to the console",
   "summary": "Nobody at the page reads the console, so the `catch` writes to a signal.",
   "code": "THANE421",
-  "files": ["newsletter-form.component.ts", "api.ts"],
+  "files": ["components/NewsletterForm.ts", "services/Api.ts"],
   "height": 140
 }

@@ -2,5 +2,5 @@
   "title": "Markup from an editor, cleaned first",
   "summary": "Change the markup on top. Only the elements of a short list reach the page, and no script does.",
   "height": 320,
-  "files": ["rich-text.component.ts", "sanitise.ts"]
+  "files": ["components/RichText.ts", "services/Sanitise.ts"]
 }

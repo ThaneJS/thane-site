@@ -1,5 +1,5 @@
 import { defineComponent, html, mount } from 'thane';
-import { HeadView } from './head-view.component.js';
+import { HeadView } from './components/HeadView.js';
 import routes from './routes.js';
 
 const Shell = defineComponent(

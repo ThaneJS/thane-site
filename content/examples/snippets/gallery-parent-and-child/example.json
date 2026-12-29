@@ -1,6 +1,6 @@
 {
   "title": "A parent and a child that pass data",
   "summary": "A value goes down as a prop, and a change comes back up through a function.",
-  "files": ["bill.component.ts", "tip-buttons.component.ts"],
+  "files": ["components/Bill.ts", "components/TipButtons.ts"],
   "height": 160
 }

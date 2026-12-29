@@ -1,7 +1,7 @@
 {
   "title": "State that two components share",
   "summary": "A signal in a file of its own. The search writes it, the count and the list read it.",
-  "files": ["birds.component.ts", "bird-search.component.ts", "birds.store.ts"],
+  "files": ["components/Birds.ts", "components/BirdSearch.ts", "stores/Birds.ts"],
   "component": "Birds",
   "height": 220
 }

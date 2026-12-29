@@ -3,5 +3,5 @@
   "summary": "One function around the write: what goes fades out, what comes fades in, and what stays moves.",
   "frame": true,
   "height": 250,
-  "files": ["departures.component.ts", "main.ts"]
+  "files": ["components/Departures.ts", "main.ts"]
 }

@@ -2,6 +2,6 @@
   "title": "A load in onMount with then()",
   "summary": "The menu is an async `computed()`, which knows that it loads or has failed.",
   "code": "THANE423",
-  "files": ["lunch-menu.component.ts", "api.ts"],
+  "files": ["components/LunchMenu.ts", "services/Api.ts"],
   "height": 110
 }

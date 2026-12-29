@@ -1,6 +1,6 @@
 /** What each page's file says of itself before a script runs: its title, its preview card, its structured data */
 import { site } from '../../../site.config.js';
-import type { PageData } from '../../../src/app/models/page.model.js';
+import type { PageData } from '../../../src/app/models/Page.js';
 import { datasets } from '../data.js';
 import { escapeHtml, thanePackage } from '../paths.js';
 import type { BuiltPage } from '../site.js';

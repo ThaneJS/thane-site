@@ -2,6 +2,6 @@
   "title": "A save that writes when it is done",
   "summary": "An `action()` may write after its `await`, and has `pending()` and `error()`.",
   "code": "THANE423",
-  "files": ["shelf-label.component.ts", "api.ts"],
+  "files": ["components/ShelfLabel.ts", "services/Api.ts"],
   "height": 130
 }

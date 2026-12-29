@@ -27,7 +27,7 @@ The amounts in a recipe are three components below the page, and the switch betw
 
 ### One module holds the state {#one-module}
 
-`units.store.ts` makes the signal and exports it. A module runs once, so every file that imports it gets the same signal. That is all a [store](/docs/guide/shared-state#stores) is.
+`stores/Units.ts` makes the signal and exports it. A module runs once, so every file that imports it gets the same signal. That is all a [store](/docs/guide/shared-state#stores) is.
 
 ### Functions of the store read it for you {#functions}
 

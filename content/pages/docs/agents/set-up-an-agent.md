@@ -23,7 +23,7 @@ This writes the guide to `AGENTS.md` at the root, under a line that names the Th
 
 Then say what you want built. A prompt that works from an empty folder:
 
-::prompt what="a page that lists our teas, filters them by origin and remembers the basket" details="Keep the state in src/app/basket.store.ts, and the teas in a JSON file."
+::prompt what="a page that lists our teas, filters them by origin and remembers the basket" details="Keep the state in src/app/stores/Basket.ts, and the teas in a JSON file."
 
 ## A project you have {#existing-project}
 
@@ -54,8 +54,8 @@ Use one of these ways and not all of them. The text is the same each time, and r
 The guide says how Thane works. It cannot know how your app works. Lines that help are the ones an agent would otherwise have to guess:
 
 ```text file=AGENTS.md
-Where things are: pages in src/app/pages, shared components in src/app/ui, one store for each subject in src/app/stores.
-The API is described in docs/api.yaml. Requests go through send() in src/app/api.ts, which throws on an error status.
+Where things are: pages in src/app/pages, components in src/app/components, one store for each subject in src/app/stores.
+The API is described in docs/api.yaml. Requests go through send() in src/app/services/Api.ts, which throws on an error status.
 Text is in English, prices are in pence, and dates come as ISO strings.
 Run `bun run test` before you finish. Do not change thane.config.json.
 ```

@@ -3,5 +3,5 @@
   "summary": "The feed is the site's default and is in every head. The link to the next chapter is there when there is one.",
   "frame": true,
   "height": 230,
-  "files": ["routes.ts", "pages/chapters.page.ts", "main.ts", "head-view.component.ts"]
+  "files": ["routes.ts", "pages/Chapters.ts", "main.ts", "components/HeadView.ts"]
 }

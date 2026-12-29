@@ -3,5 +3,5 @@
   "summary": "The route gives a title for every recipe. The page replaces it once it knows which recipe it is.",
   "frame": true,
   "height": 260,
-  "files": ["pages/recipe.page.ts", "head-view.component.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Recipe.ts", "components/HeadView.ts", "routes.ts", "main.ts"]
 }

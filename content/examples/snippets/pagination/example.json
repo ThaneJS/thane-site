@@ -2,5 +2,5 @@
   "title": "A library list, five books at a time",
   "summary": "The page number is a signal that the load reads. The rows stay until the next ones are in.",
   "height": 220,
-  "files": ["library.component.ts", "api.ts"]
+  "files": ["components/Library.ts", "services/Api.ts"]
 }

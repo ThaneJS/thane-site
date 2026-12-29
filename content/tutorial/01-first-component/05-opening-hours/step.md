@@ -3,10 +3,10 @@ title: Opening hours
 description: Write a component of your own, and place it between the tea and the footer.
 learned: A new part of a page is a file with one component, an import, and a call where it goes.
 challenge: true
-open: opening-hours.component.ts
+open: components/OpeningHours.ts
 ---
 
-Customers ask when they can come by. The two hours are in `opening-hours.component.ts`, and the component there shows
+Customers ask when they can come by. The two hours are in `components/OpeningHours.ts`, and the component there shows
 neither of them.
 
 Make it say this, and have it stand between the card and the footer:

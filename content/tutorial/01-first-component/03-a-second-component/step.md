@@ -2,17 +2,17 @@
 title: Make a component of it
 description: Move the tea into a component of its own, and call it from the app.
 learned: A template shows another component by calling it, `${TeaCard()}`, and the component stands in an element of its own name.
-open: app.component.ts
+open: components/App.ts
 ---
 
 The shop will show many teas, so the markup of one belongs in a place of its own. There is a second file now,
-`tea-card.component.ts`, with a component that says nothing yet.
+`components/TeaCard.ts`, with a component that says nothing yet.
 
-Move `const tea` and the whole `<article>` there. Then import the component in `app.component.ts` and call it where the
+Move `const tea` and the whole `<article>` there. Then import the component in `components/App.ts` and call it where the
 article was:
 
 ```ts unchecked="a part of the answer"
-import { TeaCard } from './tea-card.component.js';
+import { TeaCard } from './TeaCard.js';
 ```
 
 ```ts unchecked="a part of the answer"

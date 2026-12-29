@@ -135,4 +135,4 @@ A page is written for one pattern, so moving it to another is a change in two fi
 
 ::error api-define-page-other-pattern
 
-`import('./walks.page.js')` gives a module, and a route wants a page. The type error says how to pick it: `.then((m) => m.WalkPage)`. An import that renames `defineRoutes` is `THANE413`.
+`import('./pages/Walks.js')` gives a module, and a route wants a page. The type error says how to pick it: `.then((m) => m.WalkPage)`. An import that renames `defineRoutes` is `THANE413`.

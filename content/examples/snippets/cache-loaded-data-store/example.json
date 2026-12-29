@@ -2,5 +2,5 @@
   "title": "Two components, one request",
   "summary": "Both read the store's countries. The console shows that the server was asked once.",
   "height": 110,
-  "files": ["checkout.component.ts", "countries.store.ts"]
+  "files": ["components/Checkout.ts", "stores/Countries.ts"]
 }

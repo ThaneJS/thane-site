@@ -1,4 +1,4 @@
 import { mount } from 'thane';
-import { Allotment } from './allotment.component.js';
+import { Allotment } from './components/Allotment.js';
 
 mount(Allotment);

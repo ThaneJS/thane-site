@@ -2,7 +2,7 @@
 title: Write a new list, not into the old one
 description: Raise the packets of a tea that is in the basket already, in a way the page can see.
 learned: "A signal notices another value, not a change inside the one it has. So write a new array, with a new object for what changed."
-open: basket.store.ts
+open: stores/Basket.ts
 startFails: THANE434
 ---
 

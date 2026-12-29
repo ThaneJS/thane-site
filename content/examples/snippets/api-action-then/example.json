@@ -2,5 +2,5 @@
   "title": "The next line of a shopping list",
   "summary": "When an item is saved the field is empty and has the focus again. When it is not, the text stays.",
   "height": 220,
-  "files": ["shopping-list.component.ts", "api.ts"]
+  "files": ["components/ShoppingList.ts", "services/Api.ts"]
 }

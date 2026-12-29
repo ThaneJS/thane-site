@@ -38,7 +38,7 @@ An event of your own is a call in the handler of the click. A sentence about wha
 
 `sendBeacon()` hands the data to the browser, which delivers it also when the user leaves the page at that moment:
 
-```ts file=src/app/analytics.store.ts unchecked="it talks to the reader's own server"
+```ts file=src/app/stores/Analytics.ts unchecked="it talks to the reader's own server"
 export const track = (name: string, details: string) =>
   navigator.sendBeacon('/api/analytics', JSON.stringify({ name, details }));
 ```

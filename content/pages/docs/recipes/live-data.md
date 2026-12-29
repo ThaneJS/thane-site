@@ -22,7 +22,7 @@ An auction, with bids as they come in. After six of them the line drops. Wait a 
 
 ::live live-data
 
-The example has no server. `fake-socket.ts` has a small class with the constructor, the three handlers and the `close()` of the browser's `WebSocket`. In your app write `new WebSocket(…)` and leave that file out.
+The example has no server. `services/FakeSocket.ts` has a small class with the constructor, the three handlers and the `close()` of the browser's `WebSocket`. In your app write `new WebSocket(…)` and leave that file out.
 
 ## How it works {#how-it-works}
 

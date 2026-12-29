@@ -5,6 +5,6 @@ const NotFound = defineComponent(() => html`<p>That boat is not ours. <a href="/
 
 export default defineRoutes({
   '/': { redirectTo: '/boats/wren' },
-  '/boats/:id': { component: () => import('./pages/boat.page.js').then((m) => m.BoatPage) },
+  '/boats/:id': { component: () => import('./pages/Boat.js').then((m) => m.BoatPage) },
   'notFound': { component: NotFound },
 });

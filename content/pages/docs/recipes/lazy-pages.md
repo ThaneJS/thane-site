@@ -27,7 +27,7 @@ The route has a function instead of a component:
 
 ```js file=src/routes.ts unchecked="two lines of the example, side by side"
 '/': { component: HomePage },
-'/fares': { component: () => import('./pages/fares.page.js').then((m) => m.FaresPage) },
+'/fares': { component: () => import('./pages/Fares.js').then((m) => m.FaresPage) },
 ```
 
 The build sees the `import()` and puts that module in a file of its own, with whatever only it uses. What several pages share goes into a common file. The name of the file has a hash of its content, so it can be cached for a year.
@@ -50,7 +50,7 @@ It is the same `import()` as in the table, so the browser fetches the script onc
 
 ### Fetch the rest when nothing else is going on {#fetch-when-idle}
 
-In the shell's `onMount`, `requestIdleCallback(() => import('./pages/fares.page.js'))` brings in a page that most people open next. Safari has no `requestIdleCallback`, so fall back to a `setTimeout`.
+In the shell's `onMount`, `requestIdleCallback(() => import('./pages/Fares.js'))` brings in a page that most people open next. Safari has no `requestIdleCallback`, so fall back to a `setTimeout`.
 
 ### Do not split at all {#do-not-split}
 
@@ -58,7 +58,7 @@ Import the page at the top and write `component: FaresPage`. It is then part of 
 
 ## Pitfalls {#pitfalls}
 
-**Importing the page elsewhere as well.** One ordinary `import` of `fares.page.js` in the shell, for a constant perhaps, pulls the whole page into the main file. Keep what is shared in a file of its own. [Analyse the bundle](/docs/recipes/analyse-the-bundle) shows where a module ended up.
+**Importing the page elsewhere as well.** One ordinary `import` of `pages/Fares.js` in the shell, for a constant perhaps, pulls the whole page into the main file. Keep what is shared in a file of its own. [Analyse the bundle](/docs/recipes/analyse-the-bundle) shows where a module ended up.
 
 **A file that is gone after a deploy.** Someone has the site open, you publish, and the old file is not there any more. The import fails, and the browser remembers that until the page is reloaded. The `error` route is where you offer it: see [not-found and error pages](/docs/recipes/not-found-and-error-pages).
 

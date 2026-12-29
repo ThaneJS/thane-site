@@ -2,5 +2,5 @@
   "title": "One part of a page with several",
   "summary": "The entry exports a function that starts the part. The rest of the page is somebody else's.",
   "kind": "static",
-  "files": ["index.ts", "order-list.component.ts", "kept-names.ts"]
+  "files": ["index.ts", "components/OrderList.ts", "services/KeptNames.ts"]
 }

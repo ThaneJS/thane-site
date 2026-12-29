@@ -2,7 +2,7 @@
 title: Check before you ship
 description: Three people changed the shop today. Find out from the check what each of them broke.
 learned: "`thane check` reads the whole project and lists every mistake at once, with its place and what to write."
-open: shell.component.ts
+open: components/Shell.ts
 startFails: THANE417
 ---
 

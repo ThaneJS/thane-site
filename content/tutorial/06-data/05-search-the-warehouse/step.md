@@ -3,7 +3,7 @@ title: Search the warehouse
 description: Ask the server for each search, and never show an answer that comes too late.
 learned: "An async `computed()` runs again when a signal it read changes, and drops the answer of the run before."
 challenge: true
-open: app.component.ts
+open: components/App.ts
 ---
 
 The warehouse has far more teas than the page should load, so the server does the searching. `searchTeas(text, signal)`

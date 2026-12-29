@@ -2,6 +2,6 @@
   "title": "A load in an action",
   "summary": "The app starts this load itself, so it is a value that an async computed loads.",
   "code": "THANE436",
-  "files": ["exhibition.component.ts", "api.ts"],
+  "files": ["components/Exhibition.ts", "services/Api.ts"],
   "height": 110
 }

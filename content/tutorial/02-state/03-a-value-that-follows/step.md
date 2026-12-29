@@ -2,7 +2,7 @@
 title: A value that follows
 description: Show the price of all the packets, and keep it right when the count changes.
 learned: "What can be worked out from a signal is a `computed()`. It is never written, so it cannot be out of date."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 startFails: THANE417
 ---
 
@@ -23,5 +23,5 @@ const total = computed(() => packets() * tea.price);
 
 A `computed()` is read like a signal, so the template needs `total()`. Press "One more" and watch both numbers move.
 
-`format-price.ts` is new as well. The card shows two prices now, so the sum with the pence became a function: a plain
+`services/FormatPrice.ts` is new as well. The card shows two prices now, so the sum with the pence became a function: a plain
 one, with nothing of Thane in it.

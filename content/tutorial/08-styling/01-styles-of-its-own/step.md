@@ -2,7 +2,7 @@
 title: Styles of its own
 description: Draw the card, without touching a heading or a link anywhere else.
 learned: "The `styles` of a component apply inside it alone. `:host` is the element that the component stands in."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 The shop has worn the plain look of this page until now. Give the card a frame.

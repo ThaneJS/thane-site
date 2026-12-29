@@ -4,5 +4,5 @@
   "code": "TS2345",
   "frame": true,
   "height": 160,
-  "files": ["seasons.component.ts", "routes.ts", "main.ts"]
+  "files": ["components/Seasons.ts", "routes.ts", "main.ts"]
 }

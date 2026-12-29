@@ -3,5 +3,5 @@
   "summary": "The route states each fact once. The tags for search engines and for link previews come from them.",
   "frame": true,
   "height": 510,
-  "files": ["routes.ts", "main.ts", "head-view.component.ts"]
+  "files": ["routes.ts", "main.ts", "components/HeadView.ts"]
 }

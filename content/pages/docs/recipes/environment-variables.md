@@ -67,7 +67,7 @@ One build that is deployed to five customers cannot have five addresses in it. L
 <meta name="api" content="https://api.example.com" />
 ```
 
-```ts file=src/app/api.ts unchecked="it needs the page of the reader's own server"
+```ts file=src/app/services/Api.ts unchecked="it needs the page of the reader's own server"
 export const api = document.querySelector<HTMLMetaElement>('meta[name="api"]')?.content ?? '/api';
 ```
 

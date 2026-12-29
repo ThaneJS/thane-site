@@ -1,5 +1,5 @@
 import { defineRoutes, metaName } from 'thane/router';
-import { HarvestPage, NotFound, TidesPage } from './pages/newsletter.page.js';
+import { HarvestPage, NotFound, TidesPage } from './pages/Newsletter.js';
 
 export default defineRoutes(
   {

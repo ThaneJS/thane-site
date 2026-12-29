@@ -2,7 +2,7 @@
   "title": "Two components called Row",
   "summary": "Orders and returns each have a `Row`, and a name belongs to one component.",
   "code": "THANE013",
-  "files": ["returns.component.ts", "orders.component.ts", "main.ts"],
+  "files": ["components/Returns.ts", "components/Orders.ts", "main.ts"],
   "component": "OrderDesk",
   "height": 170
 }

@@ -1,5 +1,5 @@
 import { mount, signal, unmount } from 'thane';
-import { StarRating } from './star-rating.component.js';
+import { StarRating } from './components/StarRating.js';
 
 export type RatingOptions = { label: string; stars: number; onPick: (stars: number) => void };
 

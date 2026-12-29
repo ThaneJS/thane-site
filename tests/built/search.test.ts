@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { nearestPages, search } from '../../src/app/services/search.service.js';
+import { nearestPages, search } from '../../src/app/services/Search.js';
 import { DIST } from '../../scripts/lib/paths.js';
 
 /** What a reader types, and the page that has to come first, or among the first. Runs over the index in `dist/` */
@@ -27,7 +27,7 @@ const FIRST: [asked: string, page: string][] = [
   // An error, by its code and by its message
   ['THANE414', '/errors/thane414'],
   ['thane 414', '/errors/thane414'],
-  ['src/app.component.ts:9:20 error THANE417: `props.start` is read once', '/errors/thane417'],
+  ['src/components/App.ts:9:20 error THANE417: `props.start` is read once', '/errors/thane417'],
   // Typing errors, and words apart
   ['signl', '/docs/guide/signals'],
   ['debouce', '/docs/recipes/debounce-an-input'],

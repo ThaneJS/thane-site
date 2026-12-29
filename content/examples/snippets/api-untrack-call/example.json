@@ -2,5 +2,5 @@
   "title": "A call whose reads are left out",
   "summary": "The effect runs when the page changes. A new visitor name changes nothing until the next page.",
   "height": 130,
-  "files": ["guide-book.component.ts", "visits.ts"]
+  "files": ["components/GuideBook.ts", "stores/Visits.ts"]
 }

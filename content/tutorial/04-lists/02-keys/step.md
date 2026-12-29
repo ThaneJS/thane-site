@@ -2,7 +2,7 @@
 title: Tell the rows apart
 description: See a tick end up beside the wrong tea, and give the rows a key.
 learned: "A `key` says which item a row belongs to, so a row that moves takes what is in it along."
-open: app.component.ts
+open: components/App.ts
 ---
 
 Two things are new: a box to tick for each tea you have tasted, and a button that sorts the list by price.

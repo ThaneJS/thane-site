@@ -1,6 +1,6 @@
 /** What the site serves to agents, crawlers and feed readers: Markdown, JSON and XML beside the pages */
 import { site } from '../../../site.config.js';
-import type { PageData } from '../../../src/app/models/page.model.js';
+import type { PageData } from '../../../src/app/models/Page.js';
 import { csv, datasets } from '../data.js';
 import { projectOf } from '../examples.js';
 import { PUBLIC, THANE, escapeHtml, read, thanePackage, write } from '../paths.js';

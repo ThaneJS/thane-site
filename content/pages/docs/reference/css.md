@@ -67,7 +67,7 @@ Fonts, colours and resets belong to nobody. `registerGlobalStyles()` takes them 
 - **`@keyframes` belong to the component.** The build puts the component's name before `spin`, there and in each `animation` of the same styles. Two components can each have a `spin` of their own.
 - **`@import` is taken out,** with a warning, as browsers ignore it in a stylesheet that a script adds. Put a `<link>` in `index.html`. `@charset` means nothing there, and goes without one.
 - **A page has no element of its own.** In the styles of a `definePage()`, `:host` is the `<router-outlet>` it stands in.
-- **A longer sheet can be a file.** Write `import styles from './card.component.css'` and return `styles`. The text is scoped in the same way.
+- **A longer sheet can be a file.** Write `import styles from './Card.css'` and return `styles`. The text is scoped in the same way.
 
 ## Common mistakes {#common-mistakes}
 

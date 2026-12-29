@@ -3,7 +3,7 @@ title: Say what was missing
 description: Name the address on the page for addresses that lead nowhere.
 learned: "The page of `notFound` is a page like the others: `definePage('notFound', ({ route }) => …)` knows what was asked for."
 challenge: true
-open: not-found.page.ts
+open: pages/NotFound.ts
 ---
 
 The header has a link to a coffee, which this shop will never sell. Follow it: "There is no page here" is true, and not

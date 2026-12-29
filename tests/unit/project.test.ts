@@ -7,7 +7,7 @@ import { join } from 'node:path';
 beforeAll(() => {
   Object.assign(globalThis, { location: new URL('https://site.invalid/playground') });
 });
-const project = () => import('../../src/app/playground/project.service.js');
+const project = () => import('../../src/app/playground/services/Project.js');
 
 test('a shared link holds the whole project', async () => {
   const { shareLink, loadProject } = await project();
@@ -27,13 +27,13 @@ test('a link that holds something else is refused', async () => {
 
 test('names of files', async () => {
   const { nameProblem } = await project();
-  expect(nameProblem('src/app/cart.store.ts')).toBe('');
+  expect(nameProblem('src/app/stores/Cart.ts')).toBe('');
   for (const wrong of ['', 'a b.ts', '/src/a.ts', 'src/../a.ts', 'src//a.ts', 'src/a', 'src/a.exe'])
     expect(nameProblem(wrong)).not.toBe('');
 });
 
 test('a zip that other programs open', async () => {
-  const { zip } = await import('../../src/app/services/zip.service.js');
+  const { zip } = await import('../../src/app/services/Zip.js');
   const folder = mkdtempSync(join(tmpdir(), 'zip-'));
   try {
     const picture = Uint8Array.from({ length: 300 }, (_, index) => index % 256);

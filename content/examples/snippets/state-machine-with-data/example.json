@@ -2,5 +2,5 @@
   "title": "States that carry what belongs to them",
   "summary": "A reason exists when the payment failed, and a receipt when it went through. The first attempt fails here.",
   "height": 150,
-  "files": ["payment.component.ts", "api.ts"]
+  "files": ["components/Payment.ts", "services/Api.ts"]
 }

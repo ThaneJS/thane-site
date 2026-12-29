@@ -3,5 +3,5 @@
   "summary": "The page has its own markup. Two components go into two of its elements and share a store.",
   "frame": true,
   "height": 240,
-  "files": ["main.ts", "basket.component.ts", "old-page.ts"]
+  "files": ["main.ts", "components/Basket.ts", "old-page.ts"]
 }

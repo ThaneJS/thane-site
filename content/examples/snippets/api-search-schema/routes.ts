@@ -11,6 +11,6 @@ const list = {
 
 export default defineRoutes({
   '/': { redirectTo: '/bikes' },
-  '/bikes': { component: () => import('./pages/bikes.page.js').then((m) => m.BikesPage), search: list },
+  '/bikes': { component: () => import('./pages/Bikes.js').then((m) => m.BikesPage), search: list },
   'notFound': { component: NotFound },
 });

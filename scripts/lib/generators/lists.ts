@@ -1,6 +1,6 @@
 /** Directives that list what the site has: the exports, the error codes, the recipes, the pages of an area */
 import { existsSync } from 'node:fs';
-import type { NavSection } from '../../../src/app/models/page.model.js';
+import type { NavSection } from '../../../src/app/models/Page.js';
 import type { ApiEntry } from '../api.js';
 import type { Page } from '../content.js';
 import type { Example } from '../examples.js';

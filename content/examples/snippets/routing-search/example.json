@@ -3,5 +3,5 @@
   "summary": "The page reads typed values from its address. The last link asks for an order that does not exist and gets the default.",
   "frame": true,
   "height": 260,
-  "files": ["routes.ts", "pages/ferries.page.ts", "shell.component.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Ferries.ts", "components/Shell.ts", "main.ts"]
 }

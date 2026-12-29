@@ -1,5 +1,5 @@
 import { css, mount, registerGlobalStyles } from 'thane';
-import { Letter } from './letter.component.js';
+import { Letter } from './components/Letter.js';
 
 const tokens = css`
   :root {

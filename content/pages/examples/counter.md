@@ -63,7 +63,7 @@ To start it, an app calls `mount()` once, in `src/main.ts`:
 
 ```ts file=src/main.ts unchecked="the entry of an app, where the example above is a component on a page"
 import { mount } from 'thane';
-import { Counter } from './counter.component.js';
+import { Counter } from './components/Counter.js';
 
 mount(Counter);
 ```

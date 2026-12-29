@@ -50,7 +50,7 @@ Your templates are in the bundle as text, without their comments and the layout 
 ## What makes it bigger {#what-makes-it-bigger}
 
 - **Packages.** One date library can weigh more than everything Thane brings. See what you have with `thane build --prod --analyze`: [bundle analysis](/docs/recipes/analyse-the-bundle).
-- **Pages that are not lazy.** A route with `component: () => import('./tea.page.js')…` is a file of its own. A page that is imported at the top of the route table is in the first download of everyone.
+- **Pages that are not lazy.** A route with `component: () => import('./pages/Tea.js')…` is a file of its own. A page that is imported at the top of the route table is in the first download of everyone.
 - **A stylesheet put together as the app runs.** The build cannot scope a `css` text with a `${…}` in it. The app then carries the code that does. Use a CSS variable for the value that changes.
 
 ## What is not sent {#what-is-not-sent}

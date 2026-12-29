@@ -1,5 +1,5 @@
 /** The parts of an article that hold code, as the HTML the site's components start from */
-import type { CodeSide, CodeWindowData, ShellData } from '../../src/app/models/code.model.js';
+import type { CodeSide, CodeWindowData, ShellData } from '../../src/app/models/Code.js';
 import { highlight, languageLabel, type HighlightOptions } from './highlight.js';
 import { escapeHtml } from './paths.js';
 

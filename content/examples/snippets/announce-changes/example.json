@@ -2,6 +2,6 @@
   "title": "A list whose moves are said aloud",
   "summary": "A store holds the sentence, and one region of the page says it. Here you can read the region too.",
   "height": 250,
-  "files": ["announcer.ts", "brew-order.component.ts"],
+  "files": ["components/Announcer.ts", "components/BrewOrder.ts"],
   "component": "BrewOrder"
 }

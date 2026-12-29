@@ -2,7 +2,7 @@
 title: Change your mind
 description: Let a customer change the packets of a line, and take the line out.
 learned: "One function that sets a value does for more, for fewer and for none. The page only says which."
-open: basket.store.ts
+open: stores/Basket.ts
 ---
 
 What is in the basket has to come out again. Give the store one function for it:

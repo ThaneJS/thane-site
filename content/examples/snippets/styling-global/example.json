@@ -3,5 +3,5 @@
   "summary": "The entry registers the variables and the base styles once, and any component reads the variables.",
   "frame": true,
   "height": 170,
-  "files": ["main.ts", "letter.component.ts"]
+  "files": ["main.ts", "components/Letter.ts"]
 }

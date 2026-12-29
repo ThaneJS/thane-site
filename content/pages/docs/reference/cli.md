@@ -182,14 +182,16 @@ dlx thane init tea-shop
 
 ## thane generate component {#generate}
 
-Creates a component in a folder of its own name, under the folder you are in.
+Creates a component and its stylesheet, in a `components` folder.
 
 ```sh
-thane generate component user-card
-thane generate component ui/user-card
+thane generate component UserCard
+thane generate component src/app/UserCard
 ```
 
-The second line writes `ui/user-card/user-card.component.ts` and `user-card.component.css`, and the component is exported as `UserCard`. Names are lowercase words joined by hyphens. Nothing is written over, and there are no flags. `component` is the only thing it generates.
+The first line writes `components/UserCard.ts` and `components/UserCard.css` under the folder you are in, the second the same two under `src/app`. A path that names the `components` folder itself gives the same files. The name is written as the component is exported, and `user-card` is refused. Nothing is written over, and there are no flags. `component` is the only thing it generates.
+
+Before 0.5.0 the name was `user-card`, and the files were `user-card/user-card.component.ts` and `.css`.
 
 ## Flags of every command {#general-flags}
 

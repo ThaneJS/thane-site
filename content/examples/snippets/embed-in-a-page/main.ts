@@ -1,6 +1,6 @@
 import { mount } from 'thane';
 import './server-page.js';
-import { Reviews } from './reviews.component.js';
+import { Reviews } from './components/Reviews.js';
 
 // One component for each place the page has for it
 for (const place of document.querySelectorAll<HTMLElement>('[data-reviews]')) {

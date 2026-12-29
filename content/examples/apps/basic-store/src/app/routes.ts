@@ -1,8 +1,8 @@
 import { defineRoutes } from 'thane/router';
-import { BasketPage } from './views/basket.page.js';
-import { NotFoundPage } from './views/not-found.page.js';
-import { ProductPage } from './views/product.page.js';
-import { ProductsPage } from './views/products.page.js';
+import { BasketPage } from './pages/Basket.js';
+import { NotFoundPage } from './pages/NotFound.js';
+import { ProductPage } from './pages/Product.js';
+import { ProductsPage } from './pages/Products.js';
 
 export default defineRoutes({
   '/': { component: ProductsPage, meta: { title: 'Marl, a small pottery shop' } },

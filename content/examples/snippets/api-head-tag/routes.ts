@@ -1,6 +1,6 @@
 import { defineRoutes } from 'thane/router';
-import { languages } from './languages.js';
-import { NotFound, TimesPage, WeatherPage } from './pages/ferry.page.js';
+import { languages } from './services/Languages.js';
+import { NotFound, TimesPage, WeatherPage } from './pages/Ferry.js';
 
 export default defineRoutes(
   {

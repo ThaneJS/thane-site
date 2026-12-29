@@ -123,7 +123,7 @@ const inOrder = (files: Files, order: string[] | undefined): Files => {
       100 +
       (name === 'main.ts'
         ? 50
-        : name.endsWith('.component.ts')
+        : /(?:^|\/)components\/[^/]+\.ts$/.test(name)
           ? 0
           : name.endsWith('.ts')
             ? 10
@@ -403,6 +403,12 @@ export const loadExample = async (id: string): Promise<Example> => {
     if (Object.keys(files).length === 0) throw new Error(`content/examples/snippets/${id} has no files`);
     sides.push(await makeSide(id, 'example', files, meta, kind === 'live'));
   }
+
+  const missing = (written.files ?? []).filter((name) => !sides.some(({ files }) => name in files));
+  if (missing.length > 0)
+    throw new Error(
+      `content/examples/snippets/${id}/example.json lists ${missing.join(', ')}, and there is no such file`,
+    );
 
   if (kind === 'error') {
     const found = sides[0]!.diagnostics.map(({ code }) => code);

@@ -1,5 +1,5 @@
 import { mount, registerGlobalStyles } from 'thane';
-import { Settings } from './settings.component.js';
+import { Settings } from './components/Settings.js';
 import theme from './theme.css';
 
 registerGlobalStyles(theme);

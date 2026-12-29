@@ -34,9 +34,9 @@ It takes the text and an abort signal, returns the teas, and throws when the ans
 
 `spyOn` stands in for `fetch`, so the address and the failure are tested without a network:
 
-```ts file=src/app/teas.api.test.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=src/app/services/Teas.test.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { afterEach, expect, spyOn, test } from 'bun:test';
-import { searchTeas } from './teas.api.js';
+import { searchTeas } from './Teas.js';
 
 const fetching = spyOn(globalThis, 'fetch');
 afterEach(() => void fetching.mockReset());
@@ -58,7 +58,7 @@ test('an answer that is not ok is an error', async () => {
 
 `page.route()` of Playwright catches the request before it leaves. The handler answers when the test says so, which makes the loading state something you can look at:
 
-```ts file=tests/tea-search.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=tests/TeaSearch.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { expect, test, type Route } from '@playwright/test';
 
 const teas = [
@@ -99,7 +99,7 @@ test('a failure can be tried again', async ({ page }) => {
 
 Somebody types `a`, and then the rest of `sencha`. If the first request is the slower one, its answer must not replace the second. An [async computed](/docs/guide/loading-data) cancels the first, and this test holds it to that:
 
-```ts file=tests/tea-search.spec.ts unchecked="a part of a test file: teas and answer are declared above it"
+```ts file=tests/TeaSearch.spec.ts unchecked="a part of a test file: teas and answer are declared above it"
 test('an older answer that arrives late changes nothing', async ({ page }) => {
   const { promise: later, resolve } = Promise.withResolvers<void>();
   await page.route('/api/teas*', async (route) => {

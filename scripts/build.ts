@@ -65,16 +65,16 @@ const scripts = readScripts();
 const plain = plainPage();
 const shell = scripts.startOf(plain);
 const ISLAND_CHUNKS: Record<string, string> = {
-  code: 'code-window.component',
-  shell: 'shell-block.component',
-  chart: 'chart.component',
-  stat: 'stat-tile.component',
-  race: 'replay-race.component',
-  device: 'device-run.component',
-  prompt: 'copy-prompt.component',
-  filter: 'list-filter.component',
-  app: 'app-window.component',
-  tutorial: 'tutorial.component',
+  code: 'CodeWindow',
+  shell: 'ShellBlock',
+  chart: 'Chart',
+  stat: 'StatTile',
+  race: 'ReplayRace',
+  device: 'DeviceRun',
+  prompt: 'CopyPrompt',
+  filter: 'ListFilter',
+  app: 'AppWindow',
+  tutorial: 'Tutorial',
 };
 const cards = images ? await cardsOf(built, loaded) : undefined;
 const modules = new Map<string, number>();

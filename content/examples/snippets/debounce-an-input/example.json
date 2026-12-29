@@ -2,5 +2,5 @@
   "title": "A search that waits for the typing to stop",
   "summary": "Type quickly: the console has one line for each request, and there are fewer than letters.",
   "height": 170,
-  "files": ["tea-search.component.ts", "api.ts"]
+  "files": ["components/TeaSearch.ts", "services/Api.ts"]
 }

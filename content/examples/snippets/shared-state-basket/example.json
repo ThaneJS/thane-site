@@ -1,6 +1,6 @@
 {
   "title": "Two components and one basket",
   "summary": "The menu writes to the store and the summary reads from it. Neither knows of the other.",
-  "files": ["shop.component.ts", "basket.store.ts", "menu.component.ts", "summary.component.ts"],
+  "files": ["components/Shop.ts", "stores/Basket.ts", "components/Menu.ts", "components/Summary.ts"],
   "height": 190
 }

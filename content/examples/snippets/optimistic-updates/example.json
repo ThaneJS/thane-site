@@ -2,5 +2,5 @@
   "title": "A packing list that does not wait",
   "summary": "Each tick shows at once. The tent cannot be saved, so its tick is taken back.",
   "height": 220,
-  "files": ["packing-list.component.ts", "api.ts"]
+  "files": ["components/PackingList.ts", "services/Api.ts"]
 }

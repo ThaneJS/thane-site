@@ -3,5 +3,5 @@
   "summary": "The function returns the app's head fields, its own among them, and both pages of a talk use it.",
   "frame": true,
   "height": 250,
-  "files": ["pages/talk.page.ts", "routes.ts", "main.ts", "head-view.component.ts"]
+  "files": ["pages/Talk.ts", "routes.ts", "main.ts", "components/HeadView.ts"]
 }

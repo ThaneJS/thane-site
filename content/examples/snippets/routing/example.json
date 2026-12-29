@@ -3,5 +3,5 @@
   "summary": "A shell with links, a page with a parameter, and the page for an address that no route has.",
   "frame": true,
   "height": 260,
-  "files": ["main.ts", "routes.ts", "shell.component.ts", "pages/teas.page.ts"]
+  "files": ["main.ts", "routes.ts", "components/Shell.ts", "pages/Teas.ts"]
 }

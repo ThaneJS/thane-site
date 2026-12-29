@@ -3,7 +3,7 @@ title: Friday afternoon
 description: Four mistakes in one file, some of them new to you, and nothing but the messages to go by.
 learned: A code you have never seen reads like the ones you know. The place, the reason and the fix are enough to go on.
 challenge: true
-open: app.component.ts
+open: components/App.ts
 startFails: THANE423
 ---
 

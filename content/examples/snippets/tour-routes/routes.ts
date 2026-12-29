@@ -1,6 +1,6 @@
 import { defineRoutes } from 'thane/router';
-import { NotFound } from './shell.component.js';
-import { TeaPage, TeasPage } from './teas.page.js';
+import { NotFound } from './components/Shell.js';
+import { TeaPage, TeasPage } from './pages/Teas.js';
 
 export default defineRoutes({
   '/': { component: TeasPage, meta: { title: 'All teas' } },

@@ -2,5 +2,5 @@
   "title": "Bids that arrive over a socket",
   "summary": "Pick another lot and the old connection closes. The line drops after a while, and is opened again.",
   "height": 220,
-  "files": ["auction.component.ts", "fake-socket.ts"]
+  "files": ["components/Auction.ts", "services/FakeSocket.ts"]
 }

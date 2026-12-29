@@ -3,5 +3,5 @@
   "summary": "Two quick clicks both read 0 and both write 1. The fix reads the signal in the write.",
   "code": "THANE422",
   "height": 90,
-  "files": ["vote.component.ts", "api.ts"]
+  "files": ["components/Vote.ts", "services/Api.ts"]
 }

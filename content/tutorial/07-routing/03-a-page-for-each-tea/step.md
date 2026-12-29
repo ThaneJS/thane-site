@@ -2,7 +2,7 @@
 title: A page for each tea
 description: Load the tea that the address names, before its page shows.
 learned: "`definePage(pattern, load, setup)` is a page about one thing. The page shows when its load is done, and `null` means there is no such thing."
-open: tea.page.ts
+open: pages/Tea.ts
 ---
 
 The names on the cards are links now, made by `href('/teas/:id', { id: props.tea.id })`. One route takes them all:

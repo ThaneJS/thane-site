@@ -2,6 +2,6 @@
   "title": "A shop with two pages",
   "summary": "A list, a page for each tea, and a page for an address that does not exist.",
   "frame": true,
-  "files": ["routes.ts", "main.ts", "shell.component.ts", "teas.page.ts"],
+  "files": ["routes.ts", "main.ts", "components/Shell.ts", "pages/Teas.ts"],
   "height": 240
 }

@@ -1,6 +1,6 @@
 import { defineComponent, html } from 'thane';
 import { defineRoutes } from 'thane/router';
-import { SongPage } from './song.page.js';
+import { SongPage } from './pages/Song.js';
 
 const Album = defineComponent(
   () =>

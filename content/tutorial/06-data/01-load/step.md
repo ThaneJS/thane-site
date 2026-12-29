@@ -2,10 +2,10 @@
 title: Load the teas
 description: Fetch the range instead of having it in the code, and show something until it is there.
 learned: "`computed(async (signal) => …)` loads a value, and `when()` shows its three states: loading, there, failed."
-open: teas.store.ts
+open: stores/Teas.ts
 ---
 
-A real shop asks a server for its range. There is none here, so `api.ts` stands in for one: `fetchTeas()` answers after a
+A real shop asks a server for its range. There is none here, so `services/Api.ts` stands in for one: `fetchTeas()` answers after a
 moment, as a server would.
 
 Make `teas` a value that is loaded. It is a `computed()` with an `async` function:

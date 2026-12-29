@@ -3,5 +3,5 @@
   "summary": "The function that makes the file is a script of its own, fetched when the button is pressed.",
   "frame": true,
   "height": 330,
-  "files": ["invoices.component.ts", "to-csv.ts", "fetched-scripts.component.ts", "main.ts"]
+  "files": ["components/Invoices.ts", "services/ToCsv.ts", "components/FetchedScripts.ts", "main.ts"]
 }

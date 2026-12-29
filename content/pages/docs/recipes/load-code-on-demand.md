@@ -25,7 +25,7 @@ A page of its own is split in the [route table](/docs/recipes/lazy-pages). This 
 
 ## How it works {#how-it-works}
 
-**`import()` makes the file.** The build sees it, and puts `seat-map.component.ts` and what only that needs into a script of its own. The path has to be written out, or the build does not know what to put there.
+**`import()` makes the file.** The build sees it, and puts `components/SeatMap.ts` and what only that needs into a script of its own. The path has to be written out, or the build does not know what to put there.
 
 **An `action()` keeps track.** `showMap.pending()` changes the text of the button while the script is under way, and `showMap.error()` has the reason if it does not come. A second click in the meantime cannot start it twice, as the button is disabled.
 
@@ -45,7 +45,7 @@ The library stays out of the first download, also when a dozen pages can export.
 
 ### Before the click {#before-the-click}
 
-`@pointerenter=${() => void import('./seat-map.component.js')}` on the button starts the download when the pointer arrives. It is the same `import()`, and the browser fetches the file once.
+`@pointerenter=${() => void import('./SeatMap.js')}` on the button starts the download when the pointer arrives. It is the same `import()`, and the browser fetches the file once.
 
 ### When it scrolls into view {#when-visible}
 

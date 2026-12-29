@@ -91,7 +91,7 @@ A service worker needs HTTPS. `localhost` is the exception.
 
 ### The page {#the-page}
 
-`navigator.onLine` and its two events are written into a signal by `connection.store.ts`, and every component can read `online()`.
+`navigator.onLine` and its two events are written into a signal by `stores/Connection.ts`, and every component can read `online()`.
 
 ## Variations {#variations}
 

@@ -1,6 +1,6 @@
 {
   "title": "Pieces of a template",
   "summary": "One fragment of another file, used twice, and one of this component. Both follow the signals they read.",
-  "files": ["departures.component.ts", "pieces.ts"],
+  "files": ["components/Departures.ts", "components/Pieces.ts"],
   "height": 170
 }

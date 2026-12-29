@@ -2,7 +2,7 @@
 title: A shelf for the cards
 description: The page lays its cards out in a grid, and one of its rules matches nothing. Find out why.
 learned: "A parent styles a child by the name of its element, `tea-card { … }`, and the child styles itself by `:host`."
-open: teas.page.ts
+open: pages/Teas.ts
 startFails: THANE438
 ---
 

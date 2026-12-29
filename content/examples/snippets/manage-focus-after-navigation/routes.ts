@@ -1,5 +1,5 @@
 import { defineRoutes } from 'thane/router';
-import { CataloguePage, HoursPage, LoansPage, NotFound } from './library.pages.js';
+import { CataloguePage, HoursPage, LoansPage, NotFound } from './pages/Library.js';
 
 export default defineRoutes({
   '/': { component: CataloguePage, meta: { title: 'Catalogue' } },

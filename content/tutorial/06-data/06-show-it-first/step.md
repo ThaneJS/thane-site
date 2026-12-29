@@ -3,7 +3,7 @@ title: Show it before it is saved
 description: Count a customer's vote at once, and take it back when the server says no.
 learned: "`optimistic()` shows the value a save is expected to give, and takes it away again when the save fails."
 challenge: true
-open: votes.store.ts
+open: stores/Votes.ts
 ---
 
 Customers vote for the tea of the month. It works, and it feels broken: the number moves a second and a half after the

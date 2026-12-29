@@ -7,7 +7,7 @@ export default defineRoutes(
   {
     '/': { redirectTo: '/recipes/parkin' },
     '/recipes/:id': {
-      component: () => import('./pages/recipe.page.js').then((m) => m.RecipePage),
+      component: () => import('./pages/Recipe.js').then((m) => m.RecipePage),
       meta: { title: 'A recipe' },
     },
     'notFound': { component: NotFound },

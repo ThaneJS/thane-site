@@ -2,6 +2,6 @@
   "title": "A load that says nothing when it fails",
   "summary": "The first load fails here on purpose, and a `failed` template offers another try.",
   "code": "THANE420",
-  "files": ["kitchen-orders.component.ts", "api.ts"],
+  "files": ["components/KitchenOrders.ts", "services/Api.ts"],
   "height": 100
 }

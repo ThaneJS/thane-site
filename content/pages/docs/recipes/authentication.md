@@ -20,7 +20,7 @@ Who is signed in is a question for the server. The page asks it once, keeps the 
 
 ::live authentication
 
-Try a wrong password first. `auth.api.ts` stands in for the server, and each of its functions is one request in a real app.
+Try a wrong password first. `services/Auth.ts` stands in for the server, and each of its functions is one request in a real app.
 
 ## How it works {#how-it-works}
 
@@ -30,7 +30,7 @@ Try a wrong password first. `auth.api.ts` stands in for the server, and each of 
 
 **No token is in the page.** The server answers a sign-in with a cookie that is `HttpOnly`, `Secure` and `SameSite=Lax`. The browser sends it with each request to your own site, and no script can read it. In the API file that takes nothing more than an ordinary `fetch`:
 
-```ts file=src/app/auth.api.ts unchecked="it talks to the reader's own server"
+```ts file=src/app/services/Auth.ts unchecked="it talks to the reader's own server"
 export const signIn = async (email: string, password: string): Promise<void> => {
   const response = await fetch('/api/session', {
     method: 'POST',
@@ -55,7 +55,7 @@ With OAuth, signing in is a page of somebody else. Send the browser there with a
 A cookie runs out while a tab is open. The next request answers `401`, and the app still shows a name. Handle that where all requests pass:
 
 ```ts file=src/app/request.ts unchecked="it talks to the reader's own server"
-import { session } from './session.store.js';
+import { session } from './stores/Session.js';
 
 export const request = async (address: string, init?: RequestInit): Promise<Response> => {
   const response = await fetch(address, init);

@@ -4,11 +4,11 @@
   "frame": true,
   "height": 330,
   "files": [
-    "shell.component.ts",
+    "components/Shell.ts",
     "routes.ts",
-    "pages/timetable.page.ts",
-    "pages/fares.page.ts",
-    "fetched-scripts.component.ts",
+    "pages/Timetable.ts",
+    "pages/Fares.ts",
+    "components/FetchedScripts.ts",
     "main.ts"
   ],
   "mark": "4-6"

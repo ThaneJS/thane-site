@@ -30,14 +30,14 @@ Click the button a few times and leave the page open. Then give the store a `res
 
 Save both files. The new button is there, and the count is still what you had clicked it up to. An edit replaces the changed component in the open page and hands its signals their old values. You do not have to click your way back after each one.
 
-`count` lives in `app.store.ts` because a store is where shared state goes: any component can import it. State that belongs to one component goes [in its setup](/docs/guide/signals).
+`count` lives in `stores/Counter.ts` because a store is where shared state goes: any component can import it. State that belongs to one component goes [in its setup](/docs/guide/signals).
 
 ## Make a mistake on purpose {#make-a-mistake}
 
 Take the call away in the template, so that `${count()}` is `${count}`, and save. The terminal says:
 
 ```text
-src/app/app.component.ts:8:43 - error THANE414: `${count}` is the signal `count` itself, a function, and not its value.
+src/app/components/App.ts:8:43 - error THANE414: `${count}` is the signal `count` itself, a function, and not its value.
   fix: Call it: `${count()}`.
 ```
 

@@ -9,7 +9,7 @@ open: routes.ts
 Open Keemun. Its load throws, and the shop shows its header, its footer and nothing in between. A page that a visitor
 cannot get, because the network is gone or a file was replaced, ends the same way.
 
-`error.page.ts` has a page for it, and no route leads there.
+`pages/Error.ts` has a page for it, and no route leads there.
 
 - Give the route table an `error` beside `notFound`, with that page.
 - Make the page say what went wrong. It is a `definePage('error', …)`, and `route.error` is whatever was thrown.

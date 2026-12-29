@@ -8,9 +8,9 @@ import {
   searchOneOf,
   searchString,
 } from 'thane/router';
-import { basket } from './services/basket.store.js';
-import { SORTS } from './services/products.store.js';
-import { CATEGORIES } from './models/product.model.js';
+import { basket } from './stores/Basket.js';
+import { SORTS } from './stores/Products.js';
+import { CATEGORIES } from './models/Product.js';
 
 export default defineRoutes(
   {
@@ -18,7 +18,7 @@ export default defineRoutes(
     // covers: Routing: lazy-loaded pages [defineRoutes]
     // covers: Delivery: code splitting, a file for each page [defineRoutes]
     '/': {
-      component: () => import('./views/products.page.js').then((m) => m.ProductsPage),
+      component: () => import('./pages/Products.js').then((m) => m.ProductsPage),
       // covers: Search and filters: held in the URL, and typed [searchString, searchOneOf, searchNumber, searchFlag]
       search: {
         q: searchString(),
@@ -29,13 +29,13 @@ export default defineRoutes(
         numbered: searchFlag(),
       },
     },
-    '/products/:id': { component: () => import('./views/product.page.js').then((m) => m.ProductPage) },
+    '/products/:id': { component: () => import('./pages/Product.js').then((m) => m.ProductPage) },
     '/basket': {
-      component: () => import('./views/basket.page.js').then((m) => m.BasketPage),
+      component: () => import('./pages/Basket.js').then((m) => m.BasketPage),
       meta: { title: 'Basket', robots: 'noindex' },
     },
     '/checkout': {
-      component: () => import('./views/checkout.page.js').then((m) => m.CheckoutPage),
+      component: () => import('./pages/Checkout.js').then((m) => m.CheckoutPage),
       meta: { title: 'Checkout', robots: 'noindex' },
       // There is nothing to check out in an empty basket. load() waits for the basket, or fails with it, and the
       // error route shows then
@@ -43,16 +43,16 @@ export default defineRoutes(
       canEnter: async () => (await basket.load()).length > 0 || '/basket',
     },
     '/orders/:number': {
-      component: () => import('./views/order.page.js').then((m) => m.OrderPage),
+      component: () => import('./pages/Order.js').then((m) => m.OrderPage),
       meta: (route) => ({ title: `Order ${route.params['number']}`, robots: 'noindex' }),
     },
     '/cart': { redirectTo: '/basket' },
     'notFound': {
-      component: () => import('./views/not-found.page.js').then((m) => m.NotFoundPage),
+      component: () => import('./pages/NotFound.js').then((m) => m.NotFoundPage),
       meta: { title: 'Not found', robots: 'noindex' },
     },
     'error': {
-      component: () => import('./views/error.page.js').then((m) => m.ErrorPage),
+      component: () => import('./pages/Error.js').then((m) => m.ErrorPage),
       meta: { title: 'Something went wrong', robots: 'noindex' },
     },
     'loading': { color: 'var(--accent-text)' },

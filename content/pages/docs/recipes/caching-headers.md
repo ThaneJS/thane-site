@@ -71,6 +71,6 @@ The build copies these without a hash. When a font never changes, put a version 
 ## Pitfalls {#pitfalls}
 
 - **Never cache a page for long.** An `index.html` with `max-age=86400` shows yesterday's app for a day, and refers to scripts that your deployment may have deleted.
-- **A script of yours in `public` has no hash.** The rule `/*.js` covers it as well, and a changed `/workers/primes.worker.js` would not arrive for a year. Put a version in its name.
+- **A script of yours in `public` has no hash.** The rule `/*.js` covers it as well, and a changed `/workers/Primes.js` would not arrive for a year. Put a version in its name.
 - **`--no-hash-file-names` takes the reason away.** It is meant for a script that [another page embeds](/docs/recipes/embed-in-a-page) by its address. Send that script with `no-cache`.
 - **An open page can outlive its files.** Someone who left a tab open asks for a page of the app whose script is gone, and gets the `error` route. Keep the scripts of the last deployment for a while if the host allows it, or offer a reload there.

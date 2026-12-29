@@ -4,5 +4,5 @@
   "code": "TS2561",
   "frame": true,
   "height": 150,
-  "files": ["song.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Song.ts", "routes.ts", "main.ts"]
 }

@@ -3,7 +3,7 @@ title: Gift wrap
 description: Tie a checkbox and a select to two signals, and count them into the price.
 learned: "`bind:checked` ties a checkbox to a signal of true or false, and `bind:value` works on a select too."
 challenge: true
-open: gift-wrap.component.ts
+open: components/GiftWrap.ts
 ---
 
 Wrapping costs £2.50, and the customer chooses the ribbon. The markup is ready:

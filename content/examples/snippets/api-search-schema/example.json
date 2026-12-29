@@ -3,5 +3,5 @@
   "summary": "The order, the filter and the page of the list are in the query. Each link gives the present values with one of them changed.",
   "frame": true,
   "height": 300,
-  "files": ["routes.ts", "pages/bikes.page.ts", "bikes.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Bikes.ts", "models/Bikes.ts", "main.ts"]
 }

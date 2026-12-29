@@ -28,7 +28,7 @@ In a project from `thane init` that is `thane build --prod`, and the folder is `
 dist/index.html
 dist/basket/index.html
 dist/main-pch9j8mi.js
-dist/shop.page-j1hyv1kf.js
+dist/Shop-j1hyv1kf.js
 dist/assets/teas/assam.webp
 dist/robots.txt
 ```

@@ -10,7 +10,7 @@ Run it again when a guide, `llms.txt` or the version of Thane changes.
 1. Build the site and start it: `bun run build`, then `bun run serve`. Stop any older server first. The first run was
    spoilt in part by a server that had been running since before `/AGENTS.md` had a rule of its own.
 2. Make an empty folder outside this repository, with the brief below and a `products.json`, which holds the list in
-   `content/examples/apps/basic-store/src/app/services/products.ts`. The agent may not read this repository or the source of Thane.
+   `content/examples/apps/basic-store/src/app/services/Products.ts`. The agent may not read this repository or the source of Thane.
 3. Tell it that the documentation is at `http://localhost:4321/llms.txt`, and that `bun run check` and `bun run build`
    have to pass. Ask it to write down what it looked for and did not find.
 4. Run the tests of the store against its app:

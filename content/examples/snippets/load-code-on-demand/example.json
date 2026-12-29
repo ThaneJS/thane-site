@@ -3,5 +3,5 @@
   "summary": "The first click fetches the component's script and mounts it. The list below has the scripts so far.",
   "frame": true,
   "height": 400,
-  "files": ["booking.component.ts", "seat-map.component.ts", "fetched-scripts.component.ts", "main.ts"]
+  "files": ["components/Booking.ts", "components/SeatMap.ts", "components/FetchedScripts.ts", "main.ts"]
 }

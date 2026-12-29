@@ -3,5 +3,5 @@
   "summary": "The shell shows the menu for every address under one path, so a change of page leaves it as it is.",
   "frame": true,
   "height": 290,
-  "files": ["shell.component.ts", "reports-menu.component.ts", "pages/reports.page.ts", "routes.ts", "main.ts"]
+  "files": ["components/Shell.ts", "components/ReportsMenu.ts", "pages/Reports.ts", "routes.ts", "main.ts"]
 }

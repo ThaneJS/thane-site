@@ -16,7 +16,7 @@ comingFrom:
 related: [/docs/guide/testing, /docs/guide/shared-state, /docs/recipes/test-loaded-data, /docs/recipes/run-checks-in-ci]
 ---
 
-`basket.store.ts` holds the rules of a basket: the same tea twice is one line of two, and the total follows the lines. Those rules are worth a test, and a test of them needs none of the page.
+`stores/Basket.ts` holds the rules of a basket: the same tea twice is one line of two, and the total follows the lines. Those rules are worth a test, and a test of them needs none of the page.
 
 ::live test-state
 
@@ -24,9 +24,9 @@ related: [/docs/guide/testing, /docs/guide/shared-state, /docs/recipes/test-load
 
 Signals, computeds and effects are functions of the `thane` package. They run in any JavaScript runtime, and the test runner that comes with Bun is enough. The test file sits beside the store:
 
-```ts file=src/app/basket.store.test.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=src/app/stores/Basket.test.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { beforeEach, expect, test } from 'bun:test';
-import { add, clear, lines, total } from './basket.store.js';
+import { add, clear, lines, total } from './Basket.js';
 
 const assam = { id: 'assam', name: 'Assam', pence: 450 };
 const sencha = { id: 'sencha', name: 'Sencha', pence: 620 };
@@ -80,9 +80,9 @@ This store has an `action()`. The request is in a file of its own, and a form ca
 
 The call of an action returns a promise of `true` or `false`, which is what the test waits for:
 
-```ts file=src/app/profile.store.test.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=src/app/stores/Profile.test.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { expect, test } from 'bun:test';
-import { save, savedName } from './profile.store.js';
+import { save, savedName } from './Profile.js';
 
 test('a name is saved', async () => {
   const saving = save('Ada ');
@@ -99,7 +99,7 @@ test('an empty name is refused, and the error is kept', async () => {
 
 ### Another test runner {#another-runner}
 
-Nothing in a store asks for Bun. A runner that understands TypeScript and finds `./basket.store.js` in `basket.store.ts` can run the same test with its own import line.
+Nothing in a store asks for Bun. A runner that understands TypeScript and finds `./Basket.js` in `stores/Basket.ts` can run the same test with its own import line.
 
 ## Pitfalls {#pitfalls}
 

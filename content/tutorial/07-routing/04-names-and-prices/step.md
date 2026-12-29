@@ -2,7 +2,7 @@
 title: Names and prices in the basket
 description: Make rows with names and prices out of the ids in the basket, and add them up.
 learned: "A `computed()` can join two stores. Each fact stays in one place, and what combines them is worked out."
-open: basket.store.ts
+open: stores/Basket.ts
 ---
 
 The basket page says "2 × assam", because an id is all a line has. That was on purpose. A price that is copied into the

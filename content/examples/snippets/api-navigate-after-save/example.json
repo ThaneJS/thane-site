@@ -3,5 +3,5 @@
   "summary": "The action answers true when the save worked, and only then does the page change. Leave the name empty to see one fail.",
   "frame": true,
   "height": 230,
-  "files": ["pages/new-bed.page.ts", "beds.store.ts", "routes.ts", "main.ts"]
+  "files": ["pages/NewBed.ts", "stores/Beds.ts", "routes.ts", "main.ts"]
 }

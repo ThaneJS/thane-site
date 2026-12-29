@@ -4,5 +4,5 @@
   "code": "THANE417",
   "frame": true,
   "height": 170,
-  "files": ["shell.component.ts", "routes.ts", "main.ts"]
+  "files": ["components/Shell.ts", "routes.ts", "main.ts"]
 }

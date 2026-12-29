@@ -4,5 +4,5 @@
   "code": "TS2345",
   "frame": true,
   "height": 170,
-  "files": ["routes.ts", "mushrooms.page.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Mushrooms.ts", "main.ts"]
 }

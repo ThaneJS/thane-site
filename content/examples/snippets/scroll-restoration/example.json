@@ -3,5 +3,5 @@
   "summary": "Scroll down, open a train, and go back: the list is where you left it.",
   "frame": true,
   "height": 280,
-  "files": ["trains.pages.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Trains.ts", "routes.ts", "main.ts"]
 }

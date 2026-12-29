@@ -1,7 +1,7 @@
 ---
 title: Import with path aliases
 heading: Use path aliases in Thane
-description: Write @ui/button instead of four folders up. One entry under paths in tsconfig.json, which the editor, the check and the build all read.
+description: Write @components/Button instead of four folders up. One entry under paths in tsconfig.json, which the editor, the check and the build all read.
 group: Tooling
 order: 1730
 status: built-in
@@ -16,24 +16,24 @@ comingFrom:
 related: [/docs/start/project-layout, /docs/start/editor-setup, /docs/reference/configuration, /docs/guide/styling]
 ---
 
-`import { Badge } from '../../../../ui/badge.component.js'` breaks when either file moves, and tells a reader little. With an alias it is `@ui/badge.component.js` from everywhere.
+`import { Badge } from '../../../../components/Badge.js'` breaks when either file moves, and tells a reader little. With an alias it is `@components/Badge.js` from everywhere.
 
 ```json file=tsconfig.json
 {
   "extends": "thane/tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@ui/*": ["./src/app/ui/*"],
-      "@services/*": ["./src/app/services/*"]
+      "@components/*": ["./src/app/components/*"],
+      "@stores/*": ["./src/app/stores/*"]
     }
   }
 }
 ```
 
-```ts file=src/app/pages/orders/orders.page.ts unchecked="the alias is in the tsconfig.json of the reader's project"
+```ts file=src/app/pages/Orders.ts unchecked="the alias is in the tsconfig.json of the reader's project"
 import { defineComponent, html } from 'thane';
-import { orders } from '@services/orders.store.js';
-import { Badge } from '@ui/badge.component.js';
+import { orders } from '@stores/Orders.js';
+import { Badge } from '@components/Badge.js';
 
 export const OrdersPage = defineComponent(
   () => html`
@@ -59,10 +59,10 @@ An alias may point outside `src`, to a package that is kept beside the app. Its 
 
 ### One file {#one-file}
 
-Without a star an alias stands for one module: `"@session": ["./src/app/services/session.store.ts"]`.
+Without a star an alias stands for one module: `"@session": ["./src/app/stores/Session.ts"]`.
 
 ## Pitfalls {#pitfalls}
 
-- **Import stylesheets by a relative path.** `import styles from './badge.css'` is given its scope while the app is built. Through an alias the same file still works, but the page does that work itself as it starts, and the bundle carries the code for it.
+- **Import stylesheets by a relative path.** `import styles from './Badge.css'` is given its scope while the app is built. Through an alias the same file still works, but the page does that work itself as it starts, and the bundle carries the code for it.
 - **`baseUrl` is gone.** Older instructions set it next to `paths`. TypeScript 7 removed the option, and the check reports it.
-- **One alias for each kind of thing is enough.** `@ui` and `@services` say something about what is behind them. An `@` for all of `src` saves the dots and says nothing.
+- **One alias for each kind of thing is enough.** `@components` and `@stores` say something about what is behind them. An `@` for all of `src` saves the dots and says nothing.

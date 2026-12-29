@@ -7,7 +7,7 @@ export interface Scripts {
   all: string[];
   /** The gzipped size of some files with everything they import, in bytes */
   weigh: (files: Iterable<string>) => number;
-  /** The file of a module that is loaded on demand, by the start of its name: `chart.component` */
+  /** The file of a module that is loaded on demand, by the start of its name: `Chart` */
   chunk: (name: string) => string;
   /** What a page's HTML starts with */
   startOf: (html: string) => string[];

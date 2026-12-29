@@ -1,5 +1,5 @@
 /** What each `::name` line of a page becomes: its part of the article, and its part of the Markdown twin */
-import type { CodeWindowData } from '../../src/app/models/code.model.js';
+import type { CodeWindowData } from '../../src/app/models/Code.js';
 import { FRAMEWORK_NAMES, type Framework } from '../../site.config.js';
 import { compiledOutput } from './compiled.js';
 import { chartOf, datasets, race, statOf } from './data.js';

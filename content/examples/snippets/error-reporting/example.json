@@ -1,6 +1,6 @@
 {
   "title": "Three kinds of failure, each reported",
   "summary": "One is thrown by a click, one ends a save and one ends a load. The list shows what would be sent.",
-  "files": ["report.ts", "orders.component.ts"],
+  "files": ["services/Report.ts", "components/Orders.ts"],
   "height": 330
 }

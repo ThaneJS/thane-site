@@ -3,5 +3,5 @@
   "summary": "Each page is a link, so it can be opened, shared and gone back to. The route reads the number.",
   "frame": true,
   "height": 260,
-  "files": ["trips.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Trips.ts", "routes.ts", "main.ts"]
 }

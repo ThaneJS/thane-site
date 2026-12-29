@@ -1,6 +1,6 @@
 import { mount } from 'thane';
-import { StationClock } from './station-clock.component.js';
-import { Timetable } from './timetable.component.js';
+import { StationClock } from './components/StationClock.js';
+import { Timetable } from './components/Timetable.js';
 
 const aside = document.body.appendChild(document.createElement('aside'));
 

@@ -45,11 +45,11 @@ The first costs nothing to write, and takes over part of what tests are for else
 
 ## State {#state}
 
-The meter's prices are in a store, `parking.store.ts`. A test imports it as any code does:
+The meter's prices are in a store, `stores/Parking.ts`. A test imports it as any code does:
 
-```ts file=src/parking.store.test.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=src/stores/Parking.test.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { beforeEach, expect, test } from 'bun:test';
-import { cents, hours, paidUntil, pay } from './parking.store.js';
+import { cents, hours, paidUntil, pay } from './Parking.js';
 
 beforeEach(() => {
   hours(1);
@@ -89,7 +89,7 @@ Before you do, look at what the test would be about. If it is a rule, move the r
 
 A browser test opens the app that you will publish and does what a visitor does:
 
-```ts file=e2e/parking-meter.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=e2e/ParkingMeter.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { expect, test } from '@playwright/test';
 
 test('pays for three hours', async ({ page }) => {

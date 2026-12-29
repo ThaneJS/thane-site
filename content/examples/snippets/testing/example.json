@@ -2,5 +2,5 @@
   "title": "A parking meter",
   "summary": "The prices are in a store, and the buttons in a component. More than ten euros is refused.",
   "height": 140,
-  "files": ["parking-meter.component.ts", "parking.store.ts", "api.ts"]
+  "files": ["components/ParkingMeter.ts", "stores/Parking.ts", "services/Api.ts"]
 }

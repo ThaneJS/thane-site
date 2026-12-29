@@ -1,5 +1,5 @@
 import { defineRoutes } from 'thane/router';
-import { NotFound, TastingPage, TastingsPage } from './tastings.pages.js';
+import { NotFound, TastingPage, TastingsPage } from './pages/Tastings.js';
 
 export default defineRoutes(
   {

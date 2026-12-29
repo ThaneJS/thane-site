@@ -42,7 +42,7 @@ test('every step of the tutorial can be solved, and its answer builds', async ()
 test('TypeScript answers at each letter that is typed', async () => {
   const { files } = readJson<{ files: Record<string, string> }>(`${at}/counter.json`);
   await build(files);
-  const name = 'src/counter.component.ts';
+  const name = 'src/components/Counter.ts';
   const source = files[name]!;
   const end = source.indexOf('\n', source.indexOf('const doubled'));
   const typed = '\nconst text = count().toFixed(doub';
@@ -58,13 +58,13 @@ test('TypeScript answers at each letter that is typed', async () => {
 
 test('a file that is added, renamed or removed is found, or missed, at the next build', async () => {
   const { files } = readJson<{ files: Record<string, string> }>(`${at}/counter.json`);
-  const name = 'src/counter.component.ts';
+  const name = 'src/components/Counter.ts';
   const codes = async (changes: Record<string, string>): Promise<string[]> => {
     const result = await compile({ ...files, ...changes }, { entry: 'src/main.ts', hot: true });
     return result.diagnostics.filter(({ severity }) => severity === 'error').map(({ code }) => code);
   };
   const using = (module: string): string =>
-    files[name]!.replace("from 'thane';", `from 'thane';\nimport { tea } from './${module}.js';`).replace(
+    files[name]!.replace("from 'thane';", `from 'thane';\nimport { tea } from '../${module}.js';`).replace(
       'Clicked',
       '${tea}: clicked',
     );

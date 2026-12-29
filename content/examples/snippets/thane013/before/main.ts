@@ -1,4 +1,4 @@
 import { mount } from 'thane';
-import { OrderDesk } from './orders.component.js';
+import { OrderDesk } from './components/Orders.js';
 
 mount(OrderDesk);

@@ -22,7 +22,7 @@ Click a few squares of the quilt, then take the last ones back. <kbd>Ctrl</kbd> 
 
 ::live undo-and-redo
 
-`history.ts` knows nothing of quilts. Copy it, and give it any value.
+`stores/History.ts` knows nothing of quilts. Copy it, and give it any value.
 
 ## How it works {#how-it-works}
 

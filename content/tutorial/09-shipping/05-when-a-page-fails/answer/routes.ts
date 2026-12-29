@@ -1,13 +1,13 @@
 import { defineRoutes } from 'thane/router';
-import { ErrorPage } from './error.page.js';
-import { NotFound } from './not-found.page.js';
+import { ErrorPage } from './pages/Error.js';
+import { NotFound } from './pages/NotFound.js';
 
 export default defineRoutes(
   {
-    '/': { component: () => import('./teas.page.js').then((m) => m.TeasPage), meta: { title: 'Our teas' } },
-    '/teas/:id': { component: () => import('./tea.page.js').then((m) => m.TeaPage) },
+    '/': { component: () => import('./pages/Teas.js').then((m) => m.TeasPage), meta: { title: 'Our teas' } },
+    '/teas/:id': { component: () => import('./pages/Tea.js').then((m) => m.TeaPage) },
     '/basket': {
-      component: () => import('./basket.page.js').then((m) => m.BasketPage),
+      component: () => import('./pages/Basket.js').then((m) => m.BasketPage),
       meta: { title: 'Your basket' },
     },
     'notFound': { component: NotFound, meta: { title: 'No such page', robots: 'noindex' } },

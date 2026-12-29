@@ -28,8 +28,8 @@ Type `0` into the field, or 12. The stage shows what the parent was told, and th
 
 ```ts file=src/testing/stages.ts unchecked="a part of a test: it imports files of the reader's app"
 import { mount } from 'thane';
-import { Basket } from '../app/basket.component.js';
-import { QuantityFieldStage } from './quantity-field.stage.js';
+import { Basket } from '../app/components/Basket.js';
+import { QuantityFieldStage } from './components/QuantityFieldStage.js';
 
 const stages = { basket: Basket, 'quantity-field': QuantityFieldStage };
 
@@ -63,7 +63,7 @@ export default defineConfig({
 
 **The test does what a person does.** It finds the field by its label, types, leaves, and looks:
 
-```ts file=tests/quantity-field.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
+```ts file=tests/QuantityField.spec.ts unchecked="a test file: it runs under a test runner and not in the page"
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(({ page }) => page.goto('/?stage=quantity-field'));

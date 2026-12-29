@@ -2,5 +2,5 @@
   "title": "A room in three steps",
   "summary": "Go back and forth: what was filled in stays, and a step that is not finished does not let you on.",
   "height": 240,
-  "files": ["room-booking.component.ts", "steps.component.ts", "stay.ts"]
+  "files": ["components/RoomBooking.ts", "components/Steps.ts", "stores/Stay.ts"]
 }

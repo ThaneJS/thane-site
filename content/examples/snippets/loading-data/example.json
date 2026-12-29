@@ -2,5 +2,5 @@
   "title": "A tea that is loaded",
   "summary": "The computed loads again when the number changes. The fourth tea does not exist, so its load fails.",
   "height": 150,
-  "files": ["tea-card.component.ts", "api.ts"]
+  "files": ["components/TeaCard.ts", "services/Api.ts"]
 }

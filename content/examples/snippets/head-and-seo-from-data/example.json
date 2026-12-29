@@ -3,5 +3,5 @@
   "summary": "The page's load finds the recipe, and its setup gives the head the recipe's own title and description.",
   "frame": true,
   "height": 180,
-  "files": ["pages/recipes.page.ts", "routes.ts", "shell.component.ts", "main.ts"]
+  "files": ["pages/Recipes.ts", "routes.ts", "components/Shell.ts", "main.ts"]
 }

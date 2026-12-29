@@ -1,6 +1,6 @@
 import { defineRoutes, searchFlag, searchNumber, searchOneOf } from 'thane/router';
-import { FerriesPage, FerryPage } from './pages/ferries.page.js';
-import { NotFound } from './shell.component.js';
+import { FerriesPage, FerryPage } from './pages/Ferries.js';
+import { NotFound } from './components/Shell.js';
 
 export default defineRoutes({
   '/': {

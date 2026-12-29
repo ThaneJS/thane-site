@@ -3,7 +3,7 @@ title: Almost gone
 description: Let a card show how much of its tea is left, by a class and a line of text.
 learned: "`class:name=${…}` says when, and the component's stylesheet says how it looks."
 challenge: true
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 A sold-out tea looks like any other until you read its card. Two things should show at a glance:

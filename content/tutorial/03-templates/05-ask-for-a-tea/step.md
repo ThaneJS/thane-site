@@ -3,7 +3,7 @@ title: Ask for a tea
 description: Make a small form work, with a thank-you and an empty field after it.
 learned: "A form's work is on its `submit` event, so a press of Enter counts too, and `.prevent` keeps the page where it is."
 challenge: true
-open: ask-for-tea.component.ts
+open: components/AskForTea.ts
 ---
 
 Customers may ask for a tea the shop does not have. The form is there, and it does nothing good yet: send it, and the

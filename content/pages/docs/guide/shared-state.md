@@ -36,7 +36,7 @@ Look at the files. `Menu` calls `add()`, `Summary` reads `basket()`, and `Shop` 
 
 A signal does not need a component. Create one at the top level of a file and it exists once for the whole app, from the first import until the page is closed. That file is the store. Nothing has to be registered, installed or wrapped around the app.
 
-A name such as `basket.store.ts` says what the file is. That is a convention, which the `app.store.ts` of a new project follows, and the compiler reads nothing into it.
+A path such as `stores/Basket.ts` says what the file is. That is a convention, which the `stores/Counter.ts` of a new project follows, and the compiler reads nothing into it.
 
 What a store exports is usually three kinds of things: state to read, values worked out from it, and functions that change it. Components call the functions by the names your users would use, `add` or `empty`. How the lines are kept is known in one place.
 
@@ -44,7 +44,7 @@ What a store exports is usually three kinds of things: state to read, values wor
 
 An exported `signal()` can be written by any file that imports it. In a small app that is fine. When it is not, export the same signal under a type that cannot be written, as the basket does:
 
-| In `basket.store.ts` | Who can use it |
+| In `stores/Basket.ts` | Who can use it |
 | --- | --- |
 | `const lines = signal<Tea[]>([])` | This file, to read and to write |
 | `export const basket: ReadonlySignal<Tea[]> = lines` | Everyone, to read |

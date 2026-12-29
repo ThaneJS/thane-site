@@ -2,5 +2,5 @@
   "title": "Photos of a parcel, with previews",
   "summary": "Choose pictures or drop them on the box. Nothing leaves your computer here: the upload is a stand-in.",
   "height": 190,
-  "files": ["parcel-photos.component.ts", "api.ts"]
+  "files": ["components/ParcelPhotos.ts", "services/Api.ts"]
 }

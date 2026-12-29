@@ -1,7 +1,7 @@
 import { mount, registerGlobalStyles } from 'thane';
 import { markActiveLinks, viewTransition } from 'thane/router';
 import routes from './app/routes.js';
-import { Shell } from './app/ui/shell.component.js';
+import { Shell } from './app/components/Shell.js';
 import base from './styles/base.css';
 import tokens from './styles/tokens.css';
 

@@ -2,7 +2,7 @@
 title: Let a value change
 description: Count the packets a customer wants, and add one at each press of a button.
 learned: "A signal holds a value that changes: `packets()` reads it, `packets(3)` writes it, and the page follows."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 The page has not moved so far. A value that changes while the page is open is a `signal()`, and the card gets its first

@@ -2,5 +2,5 @@
   "title": "A helper that cleans up after itself",
   "summary": "The component calls every() and has nothing to undo: the interval ends with it.",
   "height": 70,
-  "files": ["platform-clock.component.ts", "every.ts"]
+  "files": ["components/PlatformClock.ts", "services/Every.ts"]
 }

@@ -3,7 +3,7 @@ title: A shop in autumn
 description: Repaint the whole shop from one button in the header, without touching a component below it.
 learned: "A CSS variable can be set again on any element, and everything inside that element follows."
 challenge: true
-open: shell.component.ts
+open: components/Shell.ts
 ---
 
 In October the shop turns orange. Put a button "Autumn" in the header that switches this on and off. The frames of the

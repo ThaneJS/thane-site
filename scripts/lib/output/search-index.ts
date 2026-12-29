@@ -1,5 +1,5 @@
 /** The files the site's search reads: all pages with their headings and words first, and their texts after them */
-import type { SearchIndex, SearchPage, SearchTexts } from '../../../src/app/models/search.model.js';
+import type { SearchIndex, SearchPage, SearchTexts } from '../../../src/app/models/Search.js';
 import { FRAMEWORK_NAMES, type Framework } from '../../../site.config.js';
 import type { ApiEntry } from '../api.js';
 import type { BuiltPage } from '../site.js';

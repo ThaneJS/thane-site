@@ -30,7 +30,7 @@ Then look at what the part needs from the page around it:
 
 Put everything that crosses the border into one store module. The components read its signals and never learn that there is older code. When that code is gone, you delete a few lines there and no component changes.
 
-Below, the header is the page's own script from years ago. It listens for `basket:changed` and sends `basket:emptied`. The button is a Thane component. Open `basket.store.ts` to see both directions:
+Below, the header is the page's own script from years ago. It listens for `basket:changed` and sends `basket:emptied`. The button is a Thane component. Open `stores/Basket.ts` to see both directions:
 
 ::live into-an-existing-page
 
@@ -48,7 +48,7 @@ The other framework writes `<shop-delivery-cost kilos="3">` and needs no package
 
 Without `unmount()` a removed component would go on working: its timers run, its effects follow their signals, and its listeners stay on `document`.
 
-The two builds stay apart. Thane's templates are compiled by `thane build`, so a `.component.ts` file cannot be imported by the other app's bundler. What that app loads is the finished script.
+The two builds stay apart. Thane's templates are compiled by `thane build`, so a component's file cannot be imported by the other app's bundler. What that app loads is the finished script.
 
 ## Set up the build {#set-up-the-build}
 

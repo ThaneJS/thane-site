@@ -22,7 +22,7 @@ for the whole site, as a second argument after the routes:
 Then for a page of its own, `meta: { title: 'Your basket' }` goes beside its `component`. The template makes "Your basket |
 Kettle Lane" of it.
 
-The page of a tea knows its title when the tea is loaded. In `tea.page.ts`, the function that gets `data` can say it before
+The page of a tea knows its title when the tea is loaded. In `pages/Tea.ts`, the function that gets `data` can say it before
 it returns the template:
 
 ```ts unchecked="a part of the answer"

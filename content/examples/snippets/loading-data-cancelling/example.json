@@ -2,5 +2,5 @@
   "title": "Two questions, one after the other",
   "summary": "Press Lisbon and then Porto within three seconds: the first request is cancelled, and Porto shows.",
   "height": 220,
-  "files": ["forecast.component.ts", "api.ts"]
+  "files": ["components/Forecast.ts", "services/Api.ts"]
 }

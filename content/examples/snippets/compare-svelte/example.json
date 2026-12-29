@@ -2,6 +2,6 @@
   "title": "A seed list in Thane and in Svelte",
   "summary": "It loads five packets of seeds, filters them by name and adds up the prices of the ones that show.",
   "height": 300,
-  "files": ["seed-list.component.ts", "SeedList.svelte", "api.ts"],
+  "files": ["components/SeedList.ts", "services/Api.ts", "SeedList.svelte", "api.ts"],
   "unchecked": "This site does not install Svelte. The file was type-checked, built and run with Svelte 5.63.0 on 26 December 2026."
 }

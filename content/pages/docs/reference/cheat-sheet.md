@@ -85,7 +85,7 @@ Everything a template can hold is in [template syntax](/docs/reference/template-
 
 | Form | It is |
 | --- | --- |
-| `'/teas/:id': { component: () => import('./tea.page.js').then((m) => m.TeaPage) }` | A page in a chunk of its own |
+| `'/teas/:id': { component: () => import('./pages/Tea.js').then((m) => m.TeaPage) }` | A page in a chunk of its own |
 | `definePage('/teas/:id', ({ route }) => …)` | A page that reads `route.params.id` |
 | `definePage('/teas/:id', load, ({ data }) => …)` | A page that shows once `load` is done |
 | `meta: { title: 'Teas', description: '…' }` | The page's head |

@@ -3,7 +3,7 @@ title: A search you can share
 description: Keep the search in the address, so that going back and sending the link both find it again.
 learned: "A route's `search` says which values its address can hold, and the page reads them, typed, from `route.search`."
 challenge: true
-open: teas.page.ts
+open: pages/Teas.ts
 ---
 
 Search for "sen", open Sencha, and press the new "Back" button. The search is gone, because it lived in a signal of a page

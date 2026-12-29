@@ -1,5 +1,5 @@
 import { css, mount, registerGlobalStyles } from 'thane';
-import { ReadingLamp } from './reading-lamp.component.js';
+import { ReadingLamp } from './components/ReadingLamp.js';
 
 registerGlobalStyles(css`
   :root {

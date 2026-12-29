@@ -2,13 +2,13 @@
 title: A basket for the whole shop
 description: Move the basket out of the app and into a file that every component can import.
 learned: "A store is a module with signals and the functions that change them. Whoever imports it shares them."
-open: app.component.ts
+open: components/App.ts
 ---
 
 Soon the basket is needed in the header, on a page of its own and in every card. Handing it down through all of them is
 a chore, and signals do not ask for it: they work outside a component too.
 
-`basket.store.ts` is there. Read it: `lines` says which tea and how many packets, `count` is worked out from it, and
+`stores/Basket.ts` is there. Read it: `lines` says which tea and how many packets, `count` is worked out from it, and
 `addToBasket()` puts a line at the end. There is no class to make and nothing to register.
 
 - In the card, `props.onAdd(packets())` becomes `addToBasket(props.tea.id, packets())`. The prop `onAdd` can go.

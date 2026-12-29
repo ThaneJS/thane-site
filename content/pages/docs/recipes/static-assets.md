@@ -39,7 +39,7 @@ In CSS it is the same address in `url()`, whether the styles are in a `.css` fil
 
 A JSON file is the exception that can be imported. It becomes part of the script and has its types:
 
-```ts file=src/app/teas.store.ts unchecked="it imports a JSON file, which an example here cannot have"
+```ts file=src/app/stores/Teas.ts unchecked="it imports a JSON file, which an example here cannot have"
 import teas from './teas.json';
 
 export const cheapest = Math.min(...teas.map((tea) => tea.pence));

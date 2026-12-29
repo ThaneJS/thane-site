@@ -1,6 +1,6 @@
 {
   "title": "A page that knows about the network",
   "summary": "Reading goes on without a connection, and ordering waits for one.",
-  "files": ["connection.store.ts", "order-form.component.ts"],
+  "files": ["stores/Connection.ts", "components/OrderForm.ts"],
   "height": 190
 }

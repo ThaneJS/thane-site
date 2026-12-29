@@ -1,5 +1,5 @@
 import { defineRoutes } from 'thane/router';
-import { Essay, NotFound } from './shell.component.js';
+import { Essay, NotFound } from './components/Shell.js';
 
 export default defineRoutes({
   '/': { component: Essay, meta: { title: 'On walking slowly', author: 'Ruth Adeyemi' } },

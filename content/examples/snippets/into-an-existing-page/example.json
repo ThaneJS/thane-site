@@ -3,5 +3,5 @@
   "summary": "The header is the page's own script and the button is Thane. A store tells the one what the other did.",
   "frame": true,
   "height": 240,
-  "files": ["main.ts", "add-to-basket.component.ts", "basket.store.ts", "old-shop.ts"]
+  "files": ["main.ts", "components/AddToBasket.ts", "stores/Basket.ts", "old-shop.ts"]
 }

@@ -2,7 +2,7 @@
 title: A class that comes and goes
 description: Fold the description away behind a button that shows whether it is open.
 learned: "`class:quiet=${…}` adds one class while its condition is true, and leaves the element's other classes alone."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 The card says something about the tea now, and it says it all the time. Put a button before that paragraph, with a

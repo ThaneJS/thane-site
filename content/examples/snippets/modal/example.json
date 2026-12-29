@@ -2,6 +2,6 @@
   "title": "A dialog that asks before it cancels a room",
   "summary": "The browser's own dialog element in a component, mounted while there is a booking to ask about.",
   "height": 190,
-  "files": ["modal-dialog.component.ts", "bookings.component.ts"],
+  "files": ["components/ModalDialog.ts", "components/Bookings.ts"],
   "component": "Bookings"
 }

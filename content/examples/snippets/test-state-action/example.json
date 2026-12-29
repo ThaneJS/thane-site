@@ -1,5 +1,5 @@
 {
   "title": "A save that refuses an empty name",
   "summary": "The action is in a store: the form calls it, and a test can call it and wait for it.",
-  "files": ["profile.store.ts", "profile.api.ts", "profile-name.component.ts"]
+  "files": ["stores/Profile.ts", "services/Profile.ts", "components/ProfileName.ts"]
 }

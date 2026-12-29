@@ -1,6 +1,6 @@
 import { defineComponent, html } from 'thane';
 import { defineRoutes } from 'thane/router';
-import { TeaPage } from './tea.page.js';
+import { TeaPage } from './pages/Tea.js';
 
 const TeasPage = defineComponent(
   () => html`

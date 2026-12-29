@@ -2,7 +2,7 @@
 title: One or the other
 description: Sell what is in stock, and say that the rest is sold out.
 learned: "`when(condition, one, other)` chooses between templates. A `? :` chooses between texts."
-open: app.component.ts
+open: components/App.ts
 startFails: THANE404
 ---
 

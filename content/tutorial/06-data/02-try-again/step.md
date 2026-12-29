@@ -2,10 +2,10 @@
 title: Let them try again
 description: The first request fails now. Say why, and offer a second try.
 learned: "`teas.error()` is what went wrong, and `teas.reload()` asks again."
-open: app.component.ts
+open: components/App.ts
 ---
 
-`api.ts` has a bad day: the first request fails, and the page says so. Then it is stuck, and the only way out is to load
+`services/Api.ts` has a bad day: the first request fails, and the page says so. Then it is stuck, and the only way out is to load
 the whole page again.
 
 You have a box for this. Put a `Message` in the place of the paragraph, with the reason and a button in its body:

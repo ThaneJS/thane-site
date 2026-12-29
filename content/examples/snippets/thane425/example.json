@@ -2,6 +2,6 @@
   "title": "An optimistic value in a handler",
   "summary": "The new name shows at once, and an `action()` takes it back if the save fails.",
   "code": "THANE425",
-  "files": ["booking-name.component.ts", "api.ts"],
+  "files": ["components/BookingName.ts", "services/Api.ts"],
   "height": 110
 }

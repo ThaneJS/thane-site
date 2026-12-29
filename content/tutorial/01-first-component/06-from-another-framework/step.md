@@ -4,7 +4,7 @@ description: Three habits of other frameworks are in this card. Mend them from t
 learned: The names and brackets of other frameworks are build errors, and each message has the form to write here.
 challenge: true
 startFails: THANE006
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 This card came out of a React project, and three things in it are still written the way React wants them. Each has a

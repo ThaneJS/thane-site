@@ -3,6 +3,6 @@
   "summary": "Two apps in the `<body>` would collide, so the clock gets an element of its own.",
   "code": "THANE411",
   "frame": true,
-  "files": ["main.ts", "timetable.component.ts", "station-clock.component.ts"],
+  "files": ["main.ts", "components/Timetable.ts", "components/StationClock.ts"],
   "height": 170
 }

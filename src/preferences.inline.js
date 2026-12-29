@@ -19,7 +19,7 @@
   }
   root.dataset.script = '';
   // A button of an article, of a running example or of the playground's choice that is pressed before its script is there: `pressAgain()` in
-  // early-press.service.ts presses it again. The script may come while the mouse is held down, and then there is no click
+  // services/EarlyPress.ts presses it again. The script may come while the mouse is held down, and then there is no click
   let held = false;
   const press = (event) => {
     const button = event.composedPath()[0].closest?.('button');

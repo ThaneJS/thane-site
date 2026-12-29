@@ -2,6 +2,6 @@
   "title": "A computed that does not wait",
   "summary": "`load()` waits for the parcel, whose courier would be `undefined` until then.",
   "code": "THANE427",
-  "files": ["parcel-courier.component.ts", "api.ts"],
+  "files": ["components/ParcelCourier.ts", "services/Api.ts"],
   "height": 90
 }

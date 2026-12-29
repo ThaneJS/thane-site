@@ -1,5 +1,5 @@
 import { defineRoutes } from 'thane/router';
-import { CoastPage, NotFound, WalksPage } from './pages/walks.page.js';
+import { CoastPage, NotFound, WalksPage } from './pages/Walks.js';
 
 export default defineRoutes(
   {

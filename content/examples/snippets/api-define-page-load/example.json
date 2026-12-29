@@ -3,5 +3,5 @@
   "summary": "The board stays until the train is there. One train is cancelled, and one cannot be read: each has a page that says so.",
   "frame": true,
   "height": 260,
-  "files": ["pages/train.page.ts", "pages/board.page.ts", "trains.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Train.ts", "pages/Board.ts", "services/Trains.ts", "routes.ts", "main.ts"]
 }

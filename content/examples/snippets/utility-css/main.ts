@@ -1,5 +1,5 @@
 import { mount, registerGlobalStyles } from 'thane';
-import { TicketCard } from './ticket-card.component.js';
+import { TicketCard } from './components/TicketCard.js';
 import utilities from './utilities.css';
 
 registerGlobalStyles(utilities);

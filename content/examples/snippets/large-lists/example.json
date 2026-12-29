@@ -2,5 +2,5 @@
   "title": "Ten thousand invoices, twenty in the page",
   "summary": "The list has the height of all its rows, and the page holds the ones in view and a few around them.",
   "height": 400,
-  "files": ["windowed-invoices.component.ts", "invoices.ts"]
+  "files": ["components/WindowedInvoices.ts", "models/Invoices.ts"]
 }

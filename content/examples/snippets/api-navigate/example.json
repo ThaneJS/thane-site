@@ -3,5 +3,5 @@
   "summary": "The form fills the parameter of a route and goes there. Try 7001, and then a number that no parcel has.",
   "frame": true,
   "height": 260,
-  "files": ["parcels.component.ts", "routes.ts", "main.ts"]
+  "files": ["components/Parcels.ts", "routes.ts", "main.ts"]
 }

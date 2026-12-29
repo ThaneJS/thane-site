@@ -2,7 +2,7 @@
 title: Find a tea
 description: Let the search field decide what the list shows, and say so when it shows nothing.
 learned: "A list that is filtered is a `computed()` of the whole one. What to show for no rows is the `empty` option."
-open: app.component.ts
+open: components/App.ts
 ---
 
 The field and the list are on the same page and do not know each other. The boxes have done their work and are gone.

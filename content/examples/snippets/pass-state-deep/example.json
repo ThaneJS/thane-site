@@ -2,5 +2,5 @@
   "title": "Units that the whole page follows",
   "summary": "The switch and the amounts import one signal. The recipe and its list pass nothing on.",
   "height": 200,
-  "files": ["recipe.component.ts", "units.store.ts"]
+  "files": ["components/Recipe.ts", "stores/Units.ts"]
 }

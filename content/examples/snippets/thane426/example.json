@@ -2,6 +2,6 @@
   "title": "A stream in an async computed",
   "summary": "An effect listens and writes each price to a signal, and a cleanup stops it.",
   "code": "THANE426",
-  "files": ["coffee-price.component.ts", "exchange.ts"],
+  "files": ["components/CoffeePrice.ts", "services/Exchange.ts"],
   "height": 100
 }

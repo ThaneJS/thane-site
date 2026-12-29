@@ -3,5 +3,5 @@
   "summary": "The function takes the route of either page, and the type says which parameters it may read.",
   "frame": true,
   "height": 200,
-  "files": ["pages/library.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Library.ts", "routes.ts", "main.ts"]
 }

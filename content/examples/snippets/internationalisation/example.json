@@ -1,6 +1,6 @@
 {
   "title": "A reading list in three languages",
   "summary": "Each text is read from the words of the chosen language, so a click changes them all.",
-  "files": ["reading-list.component.ts", "words.store.ts"],
+  "files": ["components/ReadingList.ts", "stores/Words.ts"],
   "height": 200
 }

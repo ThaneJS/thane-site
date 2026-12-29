@@ -3,6 +3,6 @@
   "summary": "The link goes to `/opening-hours`, and the route is called `/hours`.",
   "code": "THANE437",
   "frame": true,
-  "files": ["shell.component.ts", "routes.ts", "museum.page.ts", "main.ts"],
+  "files": ["components/Shell.ts", "routes.ts", "pages/Museum.ts", "main.ts"],
   "height": 200
 }

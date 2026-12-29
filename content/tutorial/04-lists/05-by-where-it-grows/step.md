@@ -3,7 +3,7 @@ title: By where it grows
 description: Show the teas under a heading for each country, with one list inside another.
 learned: "A row can hold a `repeat()` of its own, which reads the row's item like any other variable."
 challenge: true
-open: app.component.ts
+open: components/App.ts
 ---
 
 The printed catalogue sorts the teas by country, and the page should do the same. Give each country a heading, in the

@@ -2,7 +2,7 @@
 title: Links that lead somewhere
 description: Two links go to addresses the shop does not have. Find them without clicking.
 learned: "A link is an `<a href>`, and the build compares its path with the routes: one that no route has stops it."
-open: shell.component.ts
+open: components/Shell.ts
 startFails: THANE437
 ---
 

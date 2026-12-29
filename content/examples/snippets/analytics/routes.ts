@@ -1,9 +1,9 @@
 import { defineRoutes } from 'thane/router';
-import { NotFound } from './shell.component.js';
+import { NotFound } from './components/Shell.js';
 
 export default defineRoutes({
-  '/': { component: () => import('./shop.page.js').then((m) => m.TeasPage) },
-  '/about': { component: () => import('./shop.page.js').then((m) => m.AboutPage) },
-  '/visit': { component: () => import('./shop.page.js').then((m) => m.VisitPage) },
+  '/': { component: () => import('./pages/Shop.js').then((m) => m.TeasPage) },
+  '/about': { component: () => import('./pages/Shop.js').then((m) => m.AboutPage) },
+  '/visit': { component: () => import('./pages/Shop.js').then((m) => m.VisitPage) },
   'notFound': { component: NotFound },
 });

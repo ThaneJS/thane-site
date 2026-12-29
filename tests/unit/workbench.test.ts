@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { sourceLine } from '../../src/app/playground/lines.js';
+import { sourceLine } from '../../src/app/playground/services/Lines.js';
 
 const SOURCE = `import { signal } from 'thane';
 

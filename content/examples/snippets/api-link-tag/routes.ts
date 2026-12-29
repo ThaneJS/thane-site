@@ -1,5 +1,5 @@
 import { defineRoutes, linkTag } from 'thane/router';
-import { ChapterOne, ChapterTwo, NotFound } from './pages/chapters.page.js';
+import { ChapterOne, ChapterTwo, NotFound } from './pages/Chapters.js';
 
 export default defineRoutes(
   {

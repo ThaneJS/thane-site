@@ -2,5 +2,5 @@
   "title": "An app whose routes start with /shop",
   "summary": "The prefix is in the patterns, and in the links of the navigation.",
   "kind": "static",
-  "files": ["routes.ts", "shell.component.ts", "shop.page.ts", "basket.store.ts"]
+  "files": ["routes.ts", "components/Shell.ts", "pages/Shop.ts", "stores/Basket.ts"]
 }

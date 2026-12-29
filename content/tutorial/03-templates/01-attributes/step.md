@@ -2,7 +2,7 @@
 title: Switch a button off
 description: Let the customer take a packet away again, but not the last one.
 learned: "An attribute takes a value like text does. `disabled`, `checked` and `hidden` take true or false."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 "Back to one" is a blunt tool. Replace it with a button that takes one packet away, and put it before the other:

@@ -40,7 +40,7 @@ Add books until the number passes one, and change the language. Everything follo
 
 In an app of your own, set the language on the `<html>` element. Browsers hyphenate and offer translations by it, and screen readers choose the voice:
 
-```ts file=src/app/words.store.ts unchecked="one line of a store, which would change the page you are reading"
+```ts file=src/app/stores/Words.ts unchecked="one line of a store, which would change the page you are reading"
 effect(() => {
   document.documentElement.lang = language();
 });

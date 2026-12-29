@@ -3,5 +3,5 @@
   "summary": "The component and its props are parameters with one type between them, so the wrong props are a type error at the call.",
   "frame": true,
   "height": 260,
-  "files": ["in-dialog.ts", "allotment.component.ts", "main.ts"]
+  "files": ["services/InDialog.ts", "components/Allotment.ts", "main.ts"]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Place the order",
   "summary": "Order five boxes or fewer and it is saved. Order more and the server says no.",
-  "files": ["checkout.component.ts", "api.ts"],
+  "files": ["components/Checkout.ts", "services/Api.ts"],
   "height": 130
 }

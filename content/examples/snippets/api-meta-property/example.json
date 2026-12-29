@@ -3,5 +3,5 @@
   "summary": "One property has the same value on every page and is the site's. The other is the day an article came out.",
   "frame": true,
   "height": 230,
-  "files": ["routes.ts", "pages/gazette.page.ts", "main.ts", "head-view.component.ts"]
+  "files": ["routes.ts", "pages/Gazette.ts", "main.ts", "components/HeadView.ts"]
 }

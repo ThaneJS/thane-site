@@ -81,7 +81,8 @@ export const loadTutorial = (): TutorialChapter[] =>
             learned: extra.learned,
             challenge: extra.challenge ?? false,
             startFails: extra.startFails,
-            open: extra.open ?? Object.keys(start).find((one) => one.endsWith('.component.ts')) ?? 'main.ts',
+            open:
+              extra.open ?? Object.keys(start).find((one) => /(?:^|\/)components\/[^/]+\.ts$/.test(one)) ?? 'main.ts',
             body,
             start,
             answer,

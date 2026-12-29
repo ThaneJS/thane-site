@@ -3,5 +3,5 @@
   "summary": "Two pages, a load that runs before the page shows, and the page for an address that no route has.",
   "frame": true,
   "height": 240,
-  "files": ["routes.ts", "trains.page.ts", "shell.component.ts", "main.ts"]
+  "files": ["routes.ts", "pages/Trains.ts", "components/Shell.ts", "main.ts"]
 }

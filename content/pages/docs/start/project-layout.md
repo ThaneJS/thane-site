@@ -18,12 +18,14 @@ my-app/
   src/
     main.ts               the entry: mounts the app
     app/
-      app.component.ts    a component
-      app.component.css   its styles
-      app.store.ts        the state it shows
+      components/
+        App.ts            a component
+        App.css           its styles
+      stores/
+        Counter.ts        the state it shows
 ```
 
-You will delete the contents of `src/app/` on your first day. The shape is what you keep: a component, the styles beside it, and the state in a module of its own.
+You will delete the contents of `src/app/` on your first day. The shape is what you keep: a folder for each kind of file, the styles beside their component, and the state in a module of its own.
 
 ## What the build looks for {#what-the-build-looks-for}
 
@@ -51,59 +53,66 @@ Neither belongs in version control, and the `.gitignore` above leaves both out.
 
 ## Names {#names}
 
-These are the names that `thane init` and `thane generate` use, and that these docs keep to. The build does not check them. They tell you what a file holds before you open it.
+A file has the name of what it holds, written as its export is, and its folder says what kind of thing that is. `thane init` and `thane generate` write these names, and these docs keep to them. The build does not check them.
 
 | File | Holds |
 | --- | --- |
-| `user-card.component.ts` | `export const UserCard`, and any small components that only it uses |
-| `user-card.component.css` | The styles of that component, imported as a string |
-| `basket.store.ts` | Signals and the functions that change them |
-| `teas.page.ts` | The pages of a part of the site, made with `definePage()` |
+| `components/UserCard.ts` | `export const UserCard`, and any small components that only it uses |
+| `components/UserCard.css` | The styles of that component, imported as a string |
+| `stores/Basket.ts` | Signals and the functions that change them |
+| `pages/Teas.ts` | The pages of a part of the site, made with `definePage()` |
 | `routes.ts` | The route table |
 
-To make a component in a folder of its own, with its stylesheet:
+The folder is `models/` for types, and `services/` for what is neither state nor markup, such as a function that saves to the device. `main.ts` and `routes.ts` exist once, and stand outside.
+
+To make a component with its stylesheet:
 
 ```pm
-exec thane generate component src/app/user-card
+exec thane generate component src/app/UserCard
 ```
 
-Imports of your own files end in `.js`, as in `./app.store.js`, although the file on disk is `app.store.ts`. That is how an ES module names what it will load. TypeScript and the build both resolve it to the `.ts` file.
+Imports of your own files end in `.js`, as in `../stores/Counter.js`, although the file on disk is `Counter.ts`. That is how an ES module names what it will load. TypeScript and the build both resolve it to the `.ts` file.
 
 ## A layout that grows {#a-layout-that-grows}
 
-A small app needs no folders below `src/app`. Once it has several pages, group files by the part of the app they belong to. Files that change together are then side by side:
+A small app needs one folder for each kind of file. Once it has several pages, group files by the part of the app they belong to, and give each part folders of its own. Files that change together are then close together:
 
 ```text
 src/
   main.ts
   app/
     routes.ts
-    shell.component.ts
-    shell.component.css
-    session.store.ts
-    api.ts
-    ui/
-      dialog/
-        dialog.component.ts
-        dialog.component.css
-      field/
-        field.component.ts
+    components/
+      Dialog.ts
+      Dialog.css
+      Field.ts
+      Shell.ts
+      Shell.css
+    services/
+      Api.ts
+    stores/
+      Session.ts
     teas/
-      teas.page.ts
-      tea-card.component.ts
-      teas.store.ts
+      components/
+        TeaCard.ts
+      pages/
+        Teas.ts
+      stores/
+        Teas.ts
     basket/
-      basket.page.ts
-      basket.store.ts
-      basket-line.component.ts
+      components/
+        BasketLine.ts
+      pages/
+        Basket.ts
+      stores/
+        Basket.ts
 public/
   favicon.svg
   robots.txt
 ```
 
-- `ui/` has components that know nothing of the app. They get everything as [props](/docs/guide/props).
 - `teas/` and `basket/` are parts of the app: a page or two, the components only they use, and a store.
-- What every part needs is at the top of `app/`: the shell, the session, the function that talks to the server.
+- What every part needs is at the top of `app/`: the shell, the session, the function that talks to the server, and components such as a dialog. Those know nothing of the app, and get everything as [props](/docs/guide/props).
 
 A useful test is to delete a part. When `basket/` can go with a line in `routes.ts` and a link in the shell, the lines are drawn well. When six other folders import its store, that store belongs one level up.
 

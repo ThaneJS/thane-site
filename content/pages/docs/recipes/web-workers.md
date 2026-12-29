@@ -36,7 +36,7 @@ Move the slider quickly. The page keeps up, because each new number ends the cou
 
 Real work often needs a library. Then the worker is a file, and it has to be bundled by itself. Bun does that in one command, and the result goes into `public`:
 
-```ts file=src/workers/primes.worker.ts unchecked="a worker: it is built by itself, and has no page"
+```ts file=src/workers/Primes.ts unchecked="a worker: it is built by itself, and has no page"
 import { count } from '../app/count.js';
 
 onmessage = (event: MessageEvent<number>) => postMessage(count(event.data));
@@ -45,7 +45,7 @@ onmessage = (event: MessageEvent<number>) => postMessage(count(event.data));
 ```json file=package.json
 {
   "scripts": {
-    "workers": "bun build ./src/workers/primes.worker.ts --outdir ./public/workers --target browser --minify",
+    "workers": "bun build ./src/workers/Primes.ts --outdir ./public/workers --target browser --minify",
     "build": "bun run workers && thane build --prod"
   }
 }
@@ -54,7 +54,7 @@ onmessage = (event: MessageEvent<number>) => postMessage(count(event.data));
 The app starts it by its address:
 
 ```ts unchecked="it starts a file that the reader's own build makes"
-const worker = new Worker('/workers/primes.worker.js', { type: 'module' });
+const worker = new Worker('/workers/Primes.js', { type: 'module' });
 ```
 
 ### One worker for many questions {#one-for-many}
@@ -67,7 +67,7 @@ Starting a thread takes a moment. For many short jobs, keep one worker and give 
 
 ## Pitfalls {#pitfalls}
 
-- **`new Worker(new URL('./primes.worker.ts', import.meta.url))` does not work here.** Other build tools recognise that line and bundle the file. Thane's build leaves it as it is and says nothing, and the browser finds no such file.
+- **`new Worker(new URL('./workers/Primes.ts', import.meta.url))` does not work here.** Other build tools recognise that line and bundle the file. Thane's build leaves it as it is and says nothing, and the browser finds no such file.
 - **A worker has no page.** `document` and `window` are not there, and neither are your signals. Send values in, and write the result to a signal outside.
 - **A policy may forbid it.** With a [Content-Security-Policy](/docs/recipes/content-security-policy), a worker from a `Blob` needs `worker-src blob:`.
 - **Measure first.** Something that takes a few milliseconds is over before a worker has started.

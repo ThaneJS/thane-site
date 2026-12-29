@@ -3,5 +3,5 @@
   "summary": "The text starts from the query. As you type, the page replaces its own address and stays as it is.",
   "frame": true,
   "height": 270,
-  "files": ["pages/plants.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Plants.ts", "routes.ts", "main.ts"]
 }

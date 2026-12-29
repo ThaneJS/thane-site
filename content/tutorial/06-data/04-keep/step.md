@@ -2,7 +2,7 @@
 title: Keep the basket
 description: Write the basket to the browser's storage, and start from what is there.
 learned: "An `effect()` runs now, and again when a signal that it read changes. It is for what happens outside the page."
-open: basket.store.ts
+open: stores/Basket.ts
 ---
 
 Fill the basket, reload the result, and it is empty. The browser can remember it in `localStorage`, which holds text.

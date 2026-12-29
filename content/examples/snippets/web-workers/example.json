@@ -1,6 +1,6 @@
 {
   "title": "Counting primes beside the page",
   "summary": "Each run has a worker of its own, and moving the slider ends the run that is under way.",
-  "files": ["primes.component.ts", "primes.worker-call.ts"],
+  "files": ["components/Primes.ts", "services/Primes.ts"],
   "height": 160
 }

@@ -1,5 +1,5 @@
 import { css, mount, registerGlobalStyles } from 'thane';
-import { App } from './app/app.component.js';
+import { App } from './app/components/App.js';
 
 registerGlobalStyles(css`
   :root {

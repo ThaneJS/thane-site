@@ -6,7 +6,7 @@ import type { Example } from '../examples.js';
 import { appIds } from '../apps.js';
 import { appOf } from '../generators/apps.js';
 import { iconStyles } from '../icons.js';
-import { zip } from '../../../src/app/services/zip.service.js';
+import { zip } from '../../../src/app/services/Zip.js';
 import { PUBLIC, SITE, WORK, hash, read, write } from '../paths.js';
 
 const minifyCss = async (name: string, css: string): Promise<string> => {

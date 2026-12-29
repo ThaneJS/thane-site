@@ -1,5 +1,5 @@
 import { defineRoutes, type CustomMetaField } from 'thane/router';
-import { LemonPage, NotFound, SloePage } from './pages/ices.page.js';
+import { LemonPage, NotFound, SloePage } from './pages/Ices.js';
 
 const barColour = (({ light, dark }: { light: string; dark: string }) => [
   { meta: { name: 'theme-color', media: '(prefers-color-scheme: light)', content: light } },

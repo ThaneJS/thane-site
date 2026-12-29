@@ -3,7 +3,7 @@
  * record and never a number: a record that is missing or not whole fails the build.
  */
 import { existsSync } from 'node:fs';
-import type { ChartData, ChartRow, RaceData, StatData } from '../../src/app/models/chart.model.js';
+import type { ChartData, ChartRow, RaceData, StatData } from '../../src/app/models/Chart.js';
 import { SITE, readJson } from './paths.js';
 
 export interface DataRecord {

@@ -1,5 +1,5 @@
 import { defineRoutes, searchFlag, searchOneOf, searchString } from 'thane/router';
-import { BooksPage, NotFound } from './books.page.js';
+import { BooksPage, NotFound } from './pages/Books.js';
 
 export default defineRoutes({
   '/': { redirectTo: '/books' },

@@ -1,6 +1,6 @@
 {
   "title": "A component for a page that exists",
   "summary": "The entry finds its place in the page and mounts there.",
-  "files": ["main.ts", "app/newsletter.component.ts"],
+  "files": ["main.ts", "app/components/Newsletter.ts"],
   "kind": "static"
 }

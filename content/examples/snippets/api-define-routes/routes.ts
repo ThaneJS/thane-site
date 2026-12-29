@@ -1,10 +1,10 @@
 import { defineRoutes } from 'thane/router';
-import { NotFound } from './shell.component.js';
+import { NotFound } from './components/Shell.js';
 
 export default defineRoutes({
-  '/': { component: () => import('./pages/walks.page.js').then((m) => m.WalksPage), meta: { title: 'Walks' } },
+  '/': { component: () => import('./pages/Walks.js').then((m) => m.WalksPage), meta: { title: 'Walks' } },
   '/walks/:id': {
-    component: () => import('./pages/walks.page.js').then((m) => m.WalkPage),
+    component: () => import('./pages/Walks.js').then((m) => m.WalkPage),
     meta: (route) => ({ title: `Walk ${route.params.id}` }),
   },
   '/hikes/:id': { redirectTo: (route) => `/walks/${route.params.id}` },

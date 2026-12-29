@@ -28,8 +28,8 @@ import {
   withRanges,
   withText,
   type CodeState,
-} from '../../src/app/editor/code-state.js';
-import { linesOf, rowsOf, type Mark, type Row } from '../../src/app/editor/code-lines.js';
+} from '../../src/app/editor/models/CodeState.js';
+import { linesOf, rowsOf, type Mark, type Row } from '../../src/app/editor/services/CodeLines.js';
 import {
   foldsAt,
   fromShown,
@@ -38,8 +38,8 @@ import {
   shownText,
   structureOf,
   toShown,
-} from '../../src/app/editor/code-structure.js';
-import { languageAt, pieces } from '../../src/app/editor/highlight.js';
+} from '../../src/app/editor/services/CodeStructure.js';
+import { languageAt, pieces } from '../../src/app/editor/services/Highlight.js';
 
 /** `a|b` has a cursor, and `a[b|]` a selection whose cursor is at its end. The last one is the main one */
 const read = (written: string): CodeState => {

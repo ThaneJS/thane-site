@@ -20,7 +20,7 @@ Charts, maps, code editors and date pickers from the last fifteen years have one
 
 ::live use-a-dom-library
 
-`bar-chart.ts` stands in for the library, with a canvas that it adds, sizes and removes by itself. Hide the chart and it is destroyed, together with the observer that watched its size.
+`services/BarChart.ts` stands in for the library, with a canvas that it adds, sizes and removes by itself. Hide the chart and it is destroyed, together with the observer that watched its size.
 
 ## How it works {#how-it-works}
 

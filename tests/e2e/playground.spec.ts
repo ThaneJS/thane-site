@@ -65,8 +65,8 @@ test('the files: a new one, another name, and none', async ({ page }) => {
   await expect(page.locator('.tabs').getByRole('button', { name: 'tea.ts', exact: true })).toBeVisible();
   await editorOf(page).click();
   await page.keyboard.type("export const tea = 'Ceylon';");
-  await page.locator('.tabs').getByRole('button', { name: 'counter.component.ts', exact: true }).click();
-  await change(page, "from 'thane';", "from 'thane';\nimport { tea } from './tea.js';");
+  await page.locator('.tabs').getByRole('button', { name: 'components/Counter.ts', exact: true }).click();
+  await change(page, "from 'thane';", "from 'thane';\nimport { tea } from '../tea.js';");
   await change(page, 'Clicked', '${tea}: clicked');
   await expect(button(page, /^Ceylon: clicked/)).toBeVisible();
 });

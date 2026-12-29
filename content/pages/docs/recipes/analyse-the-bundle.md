@@ -26,11 +26,11 @@ exec thane build --prod --gzip --analyze
 ```text file=The end of what it prints
 main-g982hjzk.js  Size: 6.65 KB (gzip: 2.98 KB, br: 2.63 KB)
 main-9h9efx78.js  Size: 2.34 KB (gzip: 1.28 KB, br: 1.14 KB)
-teas.page-cr6nrayf.js  Size: 0.21 KB (gzip: 0.18 KB, br: 0.15 KB)
-tea.page-009qjnqr.js  Size: 0.05 KB (gzip: 0.07 KB, br: 0.06 KB)
+Teas-cr6nrayf.js  Size: 0.21 KB (gzip: 0.18 KB, br: 0.15 KB)
+Tea-009qjnqr.js  Size: 0.05 KB (gzip: 0.07 KB, br: 0.06 KB)
 ```
 
-`tea.page` has 0.05 KB. A page with a template cannot be that small, so its code went somewhere else.
+`Tea` has 0.05 KB. A page with a template cannot be that small, so its code went somewhere else.
 
 ## How it works {#how-it-works}
 
@@ -66,11 +66,11 @@ dist/main-g982hjzk.js  6805 bytes  (src/main.ts)
 dist/main-9h9efx78.js  2395 bytes
     1023  node_modules/thane/dist/runtime/signal.js
      885  node_modules/thane/dist/runtime/component.js
-     461  src/tea.page.ts
+     461  src/pages/Tea.ts
        0  node_modules/thane/dist/runtime/internal.js
 ```
 
-There it is: `src/tea.page.ts`, with 461 bytes, in the file that everybody downloads.
+There it is: `src/pages/Tea.ts`, with 461 bytes, in the file that everybody downloads.
 
 ### Who asked for it {#who-asked}
 
@@ -85,7 +85,7 @@ for (const [file, { imports }] of Object.entries(inputs)) {
 }
 ```
 
-```text file=bun tools/why.js src/tea.page.ts
+```text file=bun tools/why.js src/pages/Tea.ts
 src/main.ts  import-statement
 ```
 

@@ -3,5 +3,5 @@
   "summary": "The batch ends at the first await. Load first, then batch the writes.",
   "code": "THANE423",
   "height": 130,
-  "files": ["tide-table.component.ts", "api.ts"]
+  "files": ["components/TideTable.ts", "services/Api.ts"]
 }

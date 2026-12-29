@@ -1,4 +1,4 @@
 import { mount } from 'thane';
-import { Invoices } from './invoices.component.js';
+import { Invoices } from './components/Invoices.js';
 
 mount(Invoices);

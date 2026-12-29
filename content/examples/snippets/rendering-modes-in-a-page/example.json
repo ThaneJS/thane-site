@@ -3,5 +3,5 @@
   "summary": "The page is HTML from elsewhere, and Thane takes one element of it.",
   "frame": true,
   "height": 210,
-  "files": ["main.ts", "stock-check.component.ts"]
+  "files": ["main.ts", "components/StockCheck.ts"]
 }

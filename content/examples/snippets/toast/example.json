@@ -3,5 +3,5 @@
   "summary": "A store that any part of the app calls, and one component in the shell that shows what is in it.",
   "frame": true,
   "height": 330,
-  "files": ["toasts.store.ts", "toaster.component.ts", "shop.component.ts", "main.ts"]
+  "files": ["stores/Toasts.ts", "components/Toaster.ts", "components/Shop.ts", "main.ts"]
 }

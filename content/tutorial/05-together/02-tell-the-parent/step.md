@@ -2,7 +2,7 @@
 title: Tell the parent
 description: Add as many packets as the card says, from a button inside the card.
 learned: "A child tells its parent something by calling a function it was given as a prop."
-open: tea-card.component.ts
+open: components/TeaCard.ts
 ---
 
 Choose three packets, press "Add to basket", and the basket says one. The button is in the list, and the number is in

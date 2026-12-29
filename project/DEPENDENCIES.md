@@ -36,7 +36,7 @@ The code editor is the site's own, in `src/app/editor/`.
 | `axe-core` | The accessibility tests. They run its one file in the page | Reading each page by hand |
 | `@types/bun` | The types of Bun, for the scripts | Scripts without a type check |
 
-Markdown is read by Bun (`Bun.markdown`), and code is coloured by `src/app/editor/highlight.ts`, which the editor uses
+Markdown is read by Bun (`Bun.markdown`), and code is coloured by `src/app/editor/services/Highlight.ts`, which the editor uses
 too.
 
 ## Rules

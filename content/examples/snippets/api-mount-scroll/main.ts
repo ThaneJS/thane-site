@@ -1,6 +1,6 @@
 import { mount } from 'thane';
 import { markActiveLinks } from 'thane/router';
-import { Cottage } from './cottage.component.js';
+import { Cottage } from './components/Cottage.js';
 import routes from './routes.js';
 
 markActiveLinks();

@@ -30,8 +30,8 @@ The new totals are finished, and the shop owner wants to see them before everybo
 
 ```ts file=src/main.ts unchecked="it asks the reader's own server"
 import { mount } from 'thane';
-import { Shop } from './app/shop.component.js';
-import { flags } from './app/flags.store.js';
+import { Shop } from './app/components/Shop.js';
+import { flags } from './app/stores/Flags.js';
 
 const response = await fetch('/api/flags').catch(() => undefined);
 if (response?.ok) flags({ ...flags(), ...(await response.json()) });

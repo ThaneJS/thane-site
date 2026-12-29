@@ -1,7 +1,7 @@
 import { mount } from 'thane';
-import { countVisits } from './analytics.store.js';
+import { countVisits } from './stores/Analytics.js';
 import routes from './routes.js';
-import { Shell } from './shell.component.js';
+import { Shell } from './components/Shell.js';
 
 countVisits();
 mount(Shell, { routes });

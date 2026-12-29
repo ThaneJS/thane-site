@@ -1,9 +1,9 @@
 import { createBrowserRouter } from 'react-router';
-import { Shell } from './ui/shell';
-import { BasketPage } from './views/basket.page';
-import { NotFoundPage } from './views/not-found.page';
-import { ProductPage } from './views/product.page';
-import { ProductsPage } from './views/products.page';
+import { Shell } from './components/Shell';
+import { BasketPage } from './pages/Basket';
+import { NotFoundPage } from './pages/NotFound';
+import { ProductPage } from './pages/Product';
+import { ProductsPage } from './pages/Products';
 
 export const router = createBrowserRouter([
   {

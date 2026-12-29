@@ -2,7 +2,7 @@
 title: Take it home
 description: Let the shop load real data, and run, check and build it on your own machine.
 learned: "`thane dev` while you work, `thane check` before you share, `thane build --prod` for `dist/`, which any host for files can serve."
-open: api.ts
+open: services/Api.ts
 ---
 
 One thing still ties the shop to this page: its teas come out of a file in the code. Let the build say where they are.

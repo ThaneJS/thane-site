@@ -62,7 +62,7 @@ of the playground's page, is now 30. It looks and works the same, down to the ke
 
 ## One reader for colours
 
-`src/app/editor/highlight.ts` colours the code of the pages when the site is built, and the code in the editor as someone types.
+`src/app/editor/services/Highlight.ts` colours the code of the pages when the site is built, and the code in the editor as someone types.
 It knows the languages that the site shows. Shiki, which it replaced, brought 45 packages. A language that a page needs and it
 does not know is a list of patterns there.
 

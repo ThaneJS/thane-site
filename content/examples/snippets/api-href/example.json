@@ -3,5 +3,5 @@
   "summary": "The slash, the space and the ampersand of a name are encoded in the address, and the page reads them back as they were.",
   "frame": true,
   "height": 240,
-  "files": ["pages/records.page.ts", "routes.ts", "main.ts"]
+  "files": ["pages/Records.ts", "routes.ts", "main.ts"]
 }

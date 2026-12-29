@@ -3,5 +3,5 @@
   "summary": "The link to the work is marked on its own page and on every page below it.",
   "frame": true,
   "height": 200,
-  "files": ["studio.component.ts", "routes.ts", "main.ts"]
+  "files": ["components/Studio.ts", "routes.ts", "main.ts"]
 }

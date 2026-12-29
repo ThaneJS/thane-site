@@ -2,7 +2,7 @@
 title: Call it to read it
 description: Two signals are missing their brackets. See what the build makes of them.
 learned: A signal is a function. Without its call you hold the function and not the value, and the build says so.
-open: tea-card.component.ts
+open: components/TeaCard.ts
 startFails: THANE414
 ---
 

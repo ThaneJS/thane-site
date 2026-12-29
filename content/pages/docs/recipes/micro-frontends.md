@@ -49,7 +49,7 @@ The script is `dist/index.js`, under the same address after every release.
 
 **Component names are kept.** This is the part that goes wrong silently. A production build shortens `order-list` to something like `a-a`, and uses it for the class that scopes the styles. The other team's build starts counting at `a-a` too. On one page, the menu's styles then apply to the orders.
 
-A name that stands in the code as text is not shortened, and `kept-names.ts` is that text. List every component of the part that has styles. The names of two parts have to differ, so a prefix for each team is worth agreeing on.
+A name that stands in the code as text is not shortened, and `services/KeptNames.ts` is that text. List every component of the part that has styles. The names of two parts have to differ, so a prefix for each team is worth agreeing on.
 
 ## Variations {#variations}
 
@@ -57,7 +57,7 @@ A name that stands in the code as text is not shortened, and `kept-names.ts` is 
 
 A route or a component can load a part when it is shown. The address is in a variable, so that the build leaves the import alone:
 
-```ts file=src/app/orders.component.ts unchecked="it loads a script of another build, which is not here"
+```ts file=src/app/components/Orders.ts unchecked="it loads a script of another build, which is not here"
 import { defineComponent, html, onCleanup, ref } from 'thane';
 
 type Part = { start: (target: HTMLElement, props: { customer: string }) => () => void };

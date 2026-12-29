@@ -1,5 +1,5 @@
 import { defineRoutes, metaProperty } from 'thane/router';
-import { FrontPage, NotFound, StormPage } from './pages/gazette.page.js';
+import { FrontPage, NotFound, StormPage } from './pages/Gazette.js';
 
 export default defineRoutes(
   {

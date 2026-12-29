@@ -1,7 +1,7 @@
 {
   "title": "Visits and one event, counted",
   "summary": "An effect that reads the path sends an entry for each page. A button sends one of its own.",
-  "files": ["analytics.store.ts", "main.ts", "shop.page.ts", "shell.component.ts", "routes.ts"],
+  "files": ["stores/Analytics.ts", "main.ts", "pages/Shop.ts", "components/Shell.ts", "routes.ts"],
   "frame": true,
   "height": 320
 }

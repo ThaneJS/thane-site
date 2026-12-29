@@ -1,6 +1,6 @@
 import { defineComponent, html } from 'thane';
 import { defineRoutes, searchOneOf } from 'thane/router';
-import { MushroomsPage } from './mushrooms.page.js';
+import { MushroomsPage } from './pages/Mushrooms.js';
 
 const NotFound = defineComponent(() => html`<p>Nothing grows here.</p>`);
 
