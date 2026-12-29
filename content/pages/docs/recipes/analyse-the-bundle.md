@@ -89,7 +89,7 @@ for (const [file, { imports }] of Object.entries(inputs)) {
 src/main.ts  import-statement
 ```
 
-`main.ts` imports a constant from the page, the number of teas, and the whole module came with it. With the constant in a file of its own, the next build has `tea.page` at 0.51 KB, and the shared file is that much smaller.
+`main.ts` imports a constant from the page, the number of teas, and the whole module came with it. With the constant in a file of its own, the next build has `Tea` at 0.51 KB, and the shared file is that much smaller.
 
 ## Variations {#variations}
 
