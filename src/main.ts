@@ -17,6 +17,10 @@ if (/^\/(apps|x)\//.test(window.name) && visit?.type === 'reload') {
   location.replace(`${window.name}?at=${encodeURIComponent(location.pathname + location.search + location.hash)}`);
 } else {
   window.name = '';
+  // Cloudflare writes the tag of its Web Analytics at the end of the page. The script reads its settings from the tag once
+  // it runs, and by then the app has the page's body for itself
+  const analytics = document.querySelector('script[data-cf-beacon]');
+  if (analytics) document.head.append(analytics);
   markActiveLinks();
   keepFocus();
   mount(SiteShell, isWebKit ? { routes } : { routes, transition: viewTransition });

@@ -19,11 +19,14 @@ const inlineScripts = (folder: string, framed: boolean): string => {
   return [...hashes].sort().join(' ');
 };
 
-/** The policy: scripts are the site's own files, and the few inline ones are named by their hashes */
+/** Cloudflare puts the script of its Web Analytics into each page. What it counts goes to the site's own address */
+const ANALYTICS = 'https://static.cloudflareinsights.com';
+
+/** The policy: scripts are the site's own files, that one, and the few inline ones, named by their hashes */
 export const contentPolicy = (folder: string): string =>
   [
     "default-src 'self'",
-    `script-src 'self' ${inlineScripts(folder, false)}`,
+    `script-src 'self' ${ANALYTICS} ${inlineScripts(folder, false)}`,
     // Styles are written into each page, and a chart gives each mark its place in a style attribute
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
@@ -48,6 +51,9 @@ const framedPolicy = (folder: string): string =>
     "frame-ancestors 'self'",
   ].join('; ');
 
+/** A frame is no page that somebody opened: `no-transform` keeps the script of Web Analytics out of it */
+const FRAME_CACHE = 'public, max-age=0, must-revalidate, no-transform';
+
 export const headersFile = (folder: string): string => {
   const policy = contentPolicy(folder);
   return `/*
@@ -67,7 +73,9 @@ ${['/x/*', '/apps/*']
   .map(
     (path) => `${path}
   ! Content-Security-Policy
-  Content-Security-Policy: ${framedPolicy(folder)}`,
+  Content-Security-Policy: ${framedPolicy(folder)}
+  ! Cache-Control
+  Cache-Control: ${FRAME_CACHE}`,
   )
   .join('\n')}
 
@@ -75,6 +83,8 @@ ${['/x/*', '/apps/*']
 /preview
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline' https:; img-src https: data: blob:; media-src https: data: blob:; font-src 'self' https: data:; connect-src https: data: blob:; form-action 'none'; frame-ancestors 'self' ${site.url}
+  ! Cache-Control
+  Cache-Control: ${FRAME_CACHE}
 /fonts/*
   Access-Control-Allow-Origin: *
 

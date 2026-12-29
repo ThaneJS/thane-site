@@ -58,6 +58,24 @@ test('what is pressed before its script is there still counts', async ({ page })
   await expect(button).toHaveText('Clicked 3 times');
 });
 
+test('the script that Cloudflare counts visits with finds its settings', async ({ page }) => {
+  const address = 'https://static.cloudflareinsights.com/beacon.min.js/v1';
+  await page.route(address, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'access-control-allow-origin': '*' },
+      body: "document.documentElement.dataset.found = document.querySelector('script[data-cf-beacon]')?.dataset.cfBeacon ?? 'no settings';",
+    }),
+  );
+  await page.route('**/community', async (route) => {
+    const response = await route.fetch();
+    const tag = `<script type="module" crossorigin src="${address}" data-cf-beacon="its settings"></script>`;
+    await route.fulfill({ response, body: (await response.text()).replace('</body>', `${tag}</body>`) });
+  });
+  await page.goto('/community');
+  await expect(page.locator('html')).toHaveAttribute('data-found', 'its settings');
+});
+
 test('a page with long lines of code opens from a page that is scrolled down', async ({ page }) => {
   await page.goto('/docs');
   await page.evaluate(() => scrollTo(0, 900));
