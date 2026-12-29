@@ -68,7 +68,6 @@ card before a deploy, the site on your machine is put at `https://share.thanejs.
 
 ```sh
 winget install Cloudflare.cloudflared   # on macOS: brew install cloudflared
-cloudflared tunnel login                # in the browser: choose thanejs.dev, and Authorize
 ```
 
 And each time:
@@ -77,6 +76,8 @@ And each time:
 bun run build
 bun run share
 ```
+
+The first time, Cloudflare opens in the browser: choose `thanejs.dev`, and Authorize.
 
 It prints a link of each kind of page. Send one to yourself, and the terminal shows which app asked for the page and its
 picture. The pages, headers and pictures are the ones a deploy sends, and they come from Cloudflare as well. Two things

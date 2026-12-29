@@ -20,7 +20,7 @@ import { serveSite } from './serve.js';
 const DOMAIN = new URL(site.url).host;
 const HOST = `share.${DOMAIN}`;
 export const ADDRESS = `https://${HOST}`;
-/** What the tunnel is called in the Cloudflare account. The first run makes it, and the DNS record of its address */
+/** What the tunnel is called in the Cloudflare account. The first run makes it */
 const TUNNEL = 'thanejs-share';
 
 /** A page with each kind of card */
@@ -77,21 +77,58 @@ const isKnown = async (servers: string[]): Promise<boolean> => {
   );
 };
 
+/** Where cloudflared is. A terminal that was open when it was installed does not know its folder yet */
+const findProgram = (): string => {
+  const usual = ['ProgramFiles(x86)', 'ProgramFiles'].map((name) => `${process.env[name]}/cloudflared/cloudflared.exe`);
+  const program = Bun.which('cloudflared') ?? usual.find((one) => existsSync(one));
+  if (program) return program;
+  throw new Error(
+    "Cloudflare's tunnel program is missing. On Windows `winget install Cloudflare.cloudflared` installs it, on macOS " +
+      '`brew install cloudflared`.',
+  );
+};
+
+/** Runs one of cloudflared's commands to its end, and gives what it prints */
+const ask = async (program: string, ...args: string[]): Promise<string> => {
+  const asked = Bun.spawn([program, 'tunnel', ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const [out, said, code] = await Promise.all([
+    new Response(asked.stdout).text(),
+    new Response(asked.stderr).text(),
+    asked.exited,
+  ]);
+  if (code !== 0) throw new Error(`cloudflared tunnel ${args.join(' ')} failed:\n${said.trim() || out.trim()}`);
+  return out;
+};
+
+/**
+ * Makes the tunnel and the DNS record of its address, unless they are there. Each has a command of its own: the one
+ * that does everything (`tunnel --name --hostname`) stops after the first step in cloudflared 2026.12.2.
+ */
+const prepare = async (program: string): Promise<void> => {
+  const folder = `${homedir()}/.cloudflared`;
+  if (!existsSync(process.env['TUNNEL_ORIGIN_CERT'] ?? `${folder}/cert.pem`)) {
+    console.log(`Cloudflare opens in the browser, this once: choose ${DOMAIN}, and Authorize.`);
+    const login = Bun.spawn([program, 'tunnel', 'login'], { stdio: ['ignore', 'inherit', 'inherit'] });
+    if ((await login.exited) !== 0) throw new Error('Cloudflare did not let this computer in.');
+  }
+  const tunnels = JSON.parse(await ask(program, 'list', '--name', TUNNEL, '--output', 'json')) as
+    { id: string }[] | null;
+  if (!tunnels?.[0]) await ask(program, 'create', '--output', 'json', TUNNEL);
+  else if (!existsSync(`${folder}/${tunnels[0].id}.json`)) {
+    throw new Error(
+      `Another computer made the tunnel ${TUNNEL}, and only that one can use it. To make it on this one, first run ` +
+        `\`cloudflared tunnel delete ${TUNNEL}\`.`,
+    );
+  }
+  // A record of a tunnel that was deleted is still there
+  await ask(program, 'route', 'dns', '--overwrite-dns', TUNNEL, HOST);
+};
+
 const share = async (): Promise<void> => {
   if (!existsSync(`${DIST}/index.html`)) throw new Error('There is no built site yet: `bun run build` makes it.');
-  const program = Bun.which('cloudflared');
-  if (!program) {
-    throw new Error(
-      "Cloudflare's tunnel program is missing. On Windows `winget install Cloudflare.cloudflared` installs it, on macOS " +
-        '`brew install cloudflared`. Open a new terminal afterwards.',
-    );
-  }
-  if (!existsSync(process.env['TUNNEL_ORIGIN_CERT'] ?? `${homedir()}/.cloudflared/cert.pem`)) {
-    throw new Error(
-      `This computer may not use ${DOMAIN} yet. Once, run \`cloudflared tunnel login\`: it opens Cloudflare in the ` +
-        `browser, where you choose ${DOMAIN} and Authorize.`,
-    );
-  }
+  const program = findProgram();
+  console.log(`Opening ${ADDRESS} …`);
+  await prepare(program);
   let arrived = false;
   let open = false;
   const server = serveSite(0, {
@@ -108,7 +145,7 @@ const share = async (): Promise<void> => {
   });
 
   const to = `http://127.0.0.1:${server.port}`;
-  const tunnel = Bun.spawn([program, 'tunnel', '--no-autoupdate', '--name', TUNNEL, '--hostname', HOST, '--url', to], {
+  const tunnel = Bun.spawn([program, 'tunnel', '--no-autoupdate', 'run', '--url', to, TUNNEL], {
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   const end = (): void => {
@@ -133,7 +170,6 @@ const share = async (): Promise<void> => {
       }
     }
   };
-  console.log(`Opening ${ADDRESS} …`);
   await until(() => said.includes('Registered tunnel connection'));
   const resolver = new Resolver();
   const [names = ''] = await resolver.resolveNs(DOMAIN);
