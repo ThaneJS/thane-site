@@ -14,7 +14,7 @@ import { Resolver } from 'node:dns/promises';
 import { existsSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { site } from '../site.config.js';
-import { DIST } from './lib/paths.js';
+import { DIST } from '../src/build/paths.js';
 import { serveSite } from './serve.js';
 
 const DOMAIN = new URL(site.url).host;

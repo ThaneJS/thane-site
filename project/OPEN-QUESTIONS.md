@@ -7,8 +7,8 @@ says what the default is and where to change it.
 
 | Question | What the site does now | Where to change it |
 | --- | --- | --- |
-| **Headlines** | Those that the data supports: see "Headlines the data supports today" in the spec. Frameworks are named in charts and tables | `content/pages/index.md`, `content/data/` |
-| **Top pages** | Nobody but their writers has read them | `content/pages/` |
+| **Headlines** | Those that the data supports: see "Headlines the data supports today" in the spec. Frameworks are named in charts and tables | `content/index.md`, `data/figures/` |
+| **Top pages** | Nobody but their writers has read them | `content/` |
 
 ## With a default that can stay
 

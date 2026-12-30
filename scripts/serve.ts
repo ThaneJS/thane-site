@@ -5,8 +5,8 @@
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { site } from '../site.config.js';
-import { applyHeaders, readHostRules, type HostRules } from './lib/output/host-rules.js';
-import { DIST } from './lib/paths.js';
+import { applyHeaders, readHostRules, type HostRules } from './after-build/host-rules.js';
+import { DIST } from '../src/build/paths.js';
 
 const isFile = (path: string): boolean => existsSync(path) && statSync(path).isFile();
 

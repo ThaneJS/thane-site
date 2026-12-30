@@ -1,3 +1,4 @@
-main {
-  padding: 8px;
+/* Of the page of the example, the window with its code */
+main > :not(h1, :has(.code-window)) {
+  display: none;
 }

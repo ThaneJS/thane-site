@@ -26,6 +26,6 @@ test('a step: its code, its answer and the way on', async ({ page }) => {
 
 test('the last step leads on', async ({ page }) => {
   await page.goto('/learn');
-  await page.locator('.chapters ol a').last().click();
+  await page.locator('main ol a').last().click();
   await expect(page.getByRole('link', { name: 'Finish' })).toBeVisible();
 });

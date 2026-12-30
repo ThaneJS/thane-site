@@ -6,8 +6,9 @@ import { closeSearch, searchStart } from '../stores/Search.js';
 import { strings } from '../services/Strings.js';
 import styles from './SearchDialog.css';
 import { SearchResults } from './SearchResults.js';
+import { site } from '../../../site.config.js';
 
-const DISCUSSIONS = `${import.meta.env.THANE_SITE_REPOSITORY ?? ''}/issues/new?title=`;
+const DISCUSSIONS = `${site.repository}/issues/new?title=`;
 
 /** The search over the page: a field, and results that the arrow keys move through */
 export const SearchDialog = defineComponent(() => {

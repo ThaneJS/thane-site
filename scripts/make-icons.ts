@@ -1,11 +1,11 @@
 /**
- * Makes the site's icons from the logo, `src/static/brand/thane-logo.svg`, and keeps them in `src/static/`. Run it again
+ * Makes the site's icons from the logo, `public/brand/thane-logo.svg`, and keeps them in `public/`. Run it again
  * when the logo changes. It needs an installed Chrome.   bun scripts/make-icons.ts
  */
 import { chromium } from '@playwright/test';
-import { read, SITE, write } from './lib/paths.js';
+import { read, SITE, write } from '../src/build/paths.js';
 
-const FOLDER = `${SITE}/src/static`;
+const FOLDER = `${SITE}/public`;
 /** Where the drawing is in the logo's 320 by 320: the room around it is for print, and an icon has none to give away */
 const DRAWING = '7.75 17 286 286';
 

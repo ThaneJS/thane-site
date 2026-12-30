@@ -6,9 +6,9 @@
  */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import products from '../content/examples/apps/advanced-store/src/app/backend/products.json';
+import products from '../data/examples/apps/advanced-store/src/app/backend/products.json';
 
-const folder = `${import.meta.dir}/../content/examples/apps/advanced-store/public/previews`;
+const folder = `${import.meta.dir}/../data/examples/apps/advanced-store/public/previews`;
 mkdirSync(folder, { recursive: true });
 
 const server = Bun.spawn(['bun', `${import.meta.dir}/../tests/apps/serve-app.ts`, 'advanced-store'], {

@@ -6,5 +6,12 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
     "paths": { "thane-compiler/*": ["../node_modules/thane/dist/compiler/*"] }
   },
-  "include": ["../site.config.ts", "**/*.ts", "../tests/**/*.ts", "../src/playground/**/*.ts"]
+  "include": [
+    "../site.config.ts",
+    "**/*.ts",
+    "../tests/**/*.ts",
+    "../src/build.ts",
+    "../src/build/**/*.ts",
+    "../src/playground/**/*.ts"
+  ]
 }

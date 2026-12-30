@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 import * as router from 'thane/router';
 import * as thane from 'thane';
 
-const app = resolve(import.meta.dir, '../content/examples/apps/advanced-store').replaceAll('\\', '/');
+const app = resolve(import.meta.dir, '../data/examples/apps/advanced-store').replaceAll('\\', '/');
 const target = `${app}/coverage.json`;
 
 const AREAS = [

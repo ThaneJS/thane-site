@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   testMatch: '*.spec.ts',
-  outputDir: '../../.build/test-results/apps',
+  outputDir: '../../.cache/test-results/apps',
   timeout: 30_000,
   expect: { timeout: 5_000 },
   // The tests of one file share a server, so a file stays in one worker

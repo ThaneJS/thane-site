@@ -34,7 +34,7 @@ test('from the home page to a guide, and back', async ({ page }) => {
 
 test('a list of pages that did not arrive is asked for again', async ({ page }) => {
   let asked = 0;
-  await page.route('**/_content/nav.json', (route) =>
+  await page.route('**/site.json', (route) =>
     ++asked === 1 ? route.fulfill({ status: 404, body: 'Not Found' }) : route.continue(),
   );
   await page.goto('/');
@@ -45,7 +45,7 @@ test('a list of pages that did not arrive is asked for again', async ({ page }) 
 });
 
 test('what is pressed before its script is there still counts', async ({ page }) => {
-  await page.route(/code-window/, async (route) => {
+  await page.route(/\/CodeWindow-/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 900));
     await route.continue();
   });
@@ -118,7 +118,7 @@ test('the package manager that is chosen stays chosen', async ({ page }) => {
   const pnpm = page.getByRole('button', { name: 'pnpm' }).first();
   await pnpm.click();
   await expect(pnpm).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('pre[data-pm="pnpm"]').first()).toBeVisible();
+  await expect(page.locator('[data-pm="pnpm"] pre').first()).toBeVisible();
   await page.goto('/docs/start/quick-start');
   await expect(page.getByRole('button', { name: 'pnpm' }).first()).toHaveAttribute('aria-pressed', 'true');
 });

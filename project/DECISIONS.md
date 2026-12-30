@@ -40,7 +40,7 @@ Other playgrounds are small because they leave the type check out (Solid, Svelte
 ## Thane comes from npm
 
 The site installs the release that its readers install. Three texts that pages are made from are in Thane's repository and
-not in its package: the changelog, the error codes and the reactivity rules. `content/thane/` has them as they are at the
+not in its package: the changelog, the error codes and the reactivity rules. `data/thane/` has them as they are at the
 tag of that release, with the lines the "Source" links lead to. They are files of this repository, so that a build needs no
 network, and a change in them is seen in the diff. `bun run check` fails when they are of another version than the package.
 

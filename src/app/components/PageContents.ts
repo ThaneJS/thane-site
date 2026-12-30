@@ -1,17 +1,16 @@
 import { defineComponent, html, onCleanup, repeat, signal } from 'thane';
-import type { TocEntry } from '../models/Page.js';
-import { building } from '../services/Content.js';
+import type { ArticleHeading } from 'thane/content';
 import { strings } from '../services/Strings.js';
 import styles from './PageContents.css';
 
 /** The headings of the page, with the one that is being read marked */
-export const PageContents = defineComponent<{ entries: TocEntry[] }>(({ props }) => {
+export const PageContents = defineComponent<{ entries: readonly ArticleHeading[] }>(({ props }) => {
   const current = signal('');
 
   return {
     template: html`
       <nav aria-label=${strings.onThisPage}
-        ><details open=${building || matchMedia('(min-width: 1181px)').matches}>
+        ><details open=${document.prerendering || matchMedia('(min-width: 1181px)').matches}>
           <summary>${strings.onThisPage}</summary>
           <ul>
             ${repeat(

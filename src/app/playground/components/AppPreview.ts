@@ -1,13 +1,13 @@
 import { defineComponent, effect, html, onCleanup, ref, signal, untrack, when } from 'thane';
 import type { FromFrame, ToFrame } from '../../../playground/preview/messages.js';
-import { building } from '../../services/Content.js';
+import { site } from '../../../../site.config.js';
 import { theme } from '../../stores/Preferences.js';
 import styles from './AppPreview.css';
 import { compiler, runtime } from '../services/Compiler.js';
 import { sourceLine } from '../services/Lines.js';
 import type { Build, Workbench } from '../stores/Workbench.js';
 
-const PREVIEW = import.meta.env.THANE_SITE_PREVIEW ?? '/preview';
+const PREVIEW = `${site.previewOrigin}/preview`;
 /** How long an app may be busy before the page offers to stop it, and how long it may take to start */
 const PATIENCE = 4000;
 const START_PATIENCE = 12_000;
@@ -245,7 +245,7 @@ export const AppPreview = defineComponent<AppPreviewProps>(({ props }) => {
     `,
     styles,
     onMount: () => {
-      if (building) return;
+      if (document.prerendering) return;
       window.addEventListener('message', heard);
       const asking = setInterval(() => {
         if (!frame || document.hidden) {

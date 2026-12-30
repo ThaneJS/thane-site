@@ -1,13 +1,14 @@
 import { defineComponent, html, signal } from 'thane';
 import { currentPath, isActive } from 'thane/router';
+import { site } from '../../../site.config.js';
+import { VERSION } from '../services/Version.js';
 import { nextTheme, theme } from '../stores/Preferences.js';
 import { openSearch } from '../stores/Search.js';
 import { strings } from '../services/Strings.js';
 import styles from './SiteHeader.css';
 
-const VERSION = import.meta.env.THANE_SITE_VERSION ?? '';
+/** Asked for when the site is built. Without an answer the header has none */
 const STARS = import.meta.env.THANE_SITE_STARS ?? '';
-const REPOSITORY = import.meta.env.THANE_SITE_REPOSITORY ?? '';
 
 export const SiteHeader = defineComponent(() => {
   const open = signal(false);
@@ -42,7 +43,7 @@ export const SiteHeader = defineComponent(() => {
             <kbd>${shortcut}</kbd>
           </button>
           <a class="version" href="/docs/project/releases">${VERSION}</a>
-          <a class="tool" href=${REPOSITORY} aria-label="Thane on GitHub, ${STARS} stars">
+          <a class="tool" href=${site.repository} aria-label="Thane on GitHub${STARS && `, ${STARS} stars`}">
             <i class="icon i-github"></i>
             <span class="stars">${STARS}</span>
           </a>

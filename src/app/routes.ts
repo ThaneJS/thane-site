@@ -1,35 +1,11 @@
 import { defineRoutes, searchString } from 'thane/router';
+import { site } from '../../site.config.js';
 import { FailedPage } from './pages/Failed.js';
 
-const URL = import.meta.env.THANE_SITE_URL ?? '';
-const HOME = 'Thane, the TypeScript UI framework';
-
-/**
- * The site's addresses. Most are pages of text, which the build makes from Markdown and writes as a file each: they
- * are one view under several patterns.
- */
+/** The site's addresses. All that are not named here are texts: the files of `content/`, and what `src/build.ts` adds */
 export default defineRoutes(
   {
-    '/': { component: () => import('./pages/Content.js').then((m) => m.HomePage), meta: { title: HOME } },
-    '/docs': { component: () => import('./pages/Content.js').then((m) => m.DocsIndexPage) },
-    '/docs/:section/:slug': { component: () => import('./pages/Content.js').then((m) => m.DocsPage) },
-    '/errors': { component: () => import('./pages/Content.js').then((m) => m.ErrorsIndexPage) },
-    '/errors/:code': { component: () => import('./pages/Content.js').then((m) => m.ErrorPage) },
-    '/examples': { component: () => import('./pages/Content.js').then((m) => m.ExamplesIndexPage) },
-    '/examples/:app': { component: () => import('./pages/Content.js').then((m) => m.ExampleAppPage) },
-    '/examples/snippets': { component: () => import('./pages/Content.js').then((m) => m.SnippetsIndexPage) },
-    '/examples/snippets/:id': { component: () => import('./pages/Content.js').then((m) => m.SnippetPage) },
-    '/benchmarks': { component: () => import('./pages/Content.js').then((m) => m.BenchmarksIndexPage) },
-    '/benchmarks/:name': { component: () => import('./pages/Content.js').then((m) => m.BenchmarkPage) },
-    '/benchmarks/charts/:chart': { component: () => import('./pages/Content.js').then((m) => m.ChartPage) },
-    '/compare': { component: () => import('./pages/Content.js').then((m) => m.ComparisonsIndexPage) },
-    '/compare/:framework': { component: () => import('./pages/Content.js').then((m) => m.ComparisonPage) },
-    '/blog': { component: () => import('./pages/Content.js').then((m) => m.BlogIndexPage) },
-    '/blog/:slug': { component: () => import('./pages/Content.js').then((m) => m.PostPage) },
-    '/agents': { component: () => import('./pages/Content.js').then((m) => m.AgentsPage) },
-    '/brand': { component: () => import('./pages/Content.js').then((m) => m.BrandPage) },
-    '/community': { component: () => import('./pages/Content.js').then((m) => m.CommunityPage) },
-    '/learn': { component: () => import('./pages/Content.js').then((m) => m.LearnIndexPage) },
+    '/*': { component: () => import('./pages/Article.js').then((m) => m.ArticlePage) },
     '/learn/:chapter/:step': { component: () => import('./pages/Learn.js').then((m) => m.LearnPage) },
     '/playground': {
       component: () => import('./pages/Playground.js').then((m) => m.PlaygroundPage),
@@ -62,11 +38,11 @@ export default defineRoutes(
   },
   {
     meta: {
-      siteUrl: URL,
-      title: HOME,
-      titleTemplate: (title: string) => (title === HOME ? title : `${title} | Thane`),
-      siteName: 'Thane',
-      locale: 'en_GB',
+      siteUrl: site.url,
+      title: site.fullName,
+      titleTemplate: (title: string) => (title === site.fullName ? title : `${title} | Thane`),
+      siteName: site.fullName,
+      locale: site.locale,
     },
   },
 );

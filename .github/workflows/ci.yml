@@ -56,7 +56,7 @@ jobs:
       # What earlier builds made: this one makes only the examples, pages and pictures that changed
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/cache
+          path: .cache/cache
           key: build-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: build-
       - run: bun run check
@@ -70,11 +70,11 @@ jobs:
           retention-days: 7
       # What this build used has a new date
       - if: github.ref == 'refs/heads/master'
-        run: find .build/cache -type f -mmin +60 -delete
+        run: find .cache/cache -type f -mmin +60 -delete
       - if: github.ref == 'refs/heads/master'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/cache
+          path: .cache/cache
           key: build-${{ github.run_id }}-${{ github.run_attempt }}
 
   built:
@@ -130,7 +130,7 @@ jobs:
         if: failure()
         with:
           name: failures-${{ matrix.project }}-${{ matrix.shard }}
-          path: .build/test-results
+          path: .cache/test-results
 
   apps:
     runs-on: ubuntu-latest
@@ -165,7 +165,7 @@ jobs:
       - id: looks
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/looks
+          path: .cache/looks
           key: looks-${{ github.sha }}
           restore-keys: looks-
       - if: github.event_name == 'pull_request'
@@ -176,13 +176,13 @@ jobs:
       - if: github.ref == 'refs/heads/master'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/looks
+          path: .cache/looks
           key: looks-${{ github.sha }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: looks
-          path: .build/test-results
+          path: .cache/test-results
 
   deploy:
     if: github.ref == 'refs/heads/master'

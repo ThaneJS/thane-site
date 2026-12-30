@@ -1,9 +1,9 @@
-import { defineComponent, html, when } from 'thane';
-import { shownPage } from '../services/Content.js';
+import { defineComponent, html } from 'thane';
+import { site } from '../../../site.config.js';
+import { VERSION } from '../services/Version.js';
 import styles from './SiteFooter.css';
 
-const REPOSITORY = import.meta.env.THANE_SITE_REPOSITORY ?? '';
-const VERSION = import.meta.env.THANE_SITE_VERSION ?? '';
+const REPOSITORY = site.repository;
 
 export const SiteFooter = defineComponent(() => ({
   template: html`
@@ -12,10 +12,7 @@ export const SiteFooter = defineComponent(() => ({
         <div class="about">
           <strong><img src="/logo.svg" alt="" width="44" height="44" loading="lazy" /> Thane</strong>
           <p>The TypeScript UI framework whose build refuses reactive mistakes. If it builds, it updates.</p>
-          ${when(
-            shownPage()?.script,
-            (size) => html`<p class="own">This page: ${size} KB of script, built with Thane ${VERSION}.</p>`,
-          )}
+          <p class="own">Built with Thane ${VERSION}.</p>
         </div>
         <nav aria-labelledby="footer-learn">
           <h2 id="footer-learn">Learn</h2>
@@ -53,7 +50,7 @@ export const SiteFooter = defineComponent(() => ({
           <a href="/AGENTS.md">AGENTS.md</a>
           <a href="/api.json">api.json</a>
           <a href="/errors.json">errors.json</a>
-          <a href="/rss.xml">RSS</a>
+          <a href="/feed.xml">RSS</a>
         </nav>
       </div>
     </footer>

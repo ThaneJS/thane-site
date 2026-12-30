@@ -1,7 +1,6 @@
 /** The compiler of the playground: Thane's own with TypeScript, in a worker of the page */
 import { computed } from 'thane';
 import type { Ask, Questions } from '../../../playground/compiler/contract.js';
-import { building } from '../../services/Content.js';
 
 interface PlaygroundFiles {
   worker: string;
@@ -46,7 +45,7 @@ const startWorker = (script: string): { worker: Worker; send: Send } => {
 
 /** The compiler, loaded when it is first asked for and kept for every page. Its value is the way to ask it something */
 export const compiler = computed(async (signal): Promise<{ send: Send } | null> => {
-  if (building) return null;
+  if (document.prerendering) return null;
   const files = await json<PlaygroundFiles>('/playground/files.json', signal);
   const { worker, send } = startWorker(files.worker);
   try {

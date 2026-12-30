@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env['PORT'] ?? 4330);
 export default defineConfig({
   testDir: '.',
-  outputDir: '../../.build/test-results/e2e',
+  outputDir: '../../.cache/test-results/e2e',
   timeout: 45_000,
   expect: { timeout: 8_000 },
   fullyParallel: true,

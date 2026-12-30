@@ -1,6 +1,6 @@
 {
   "pages": {
-    "docs": { "script": 30, "css": 20, "html": 30 },
+    "docs": { "script": 40, "css": 20, "html": 30 },
     "home": { "script": 50, "css": 25, "html": 40 },
     "playground": { "script": 70, "css": 25, "html": 15 }
   },

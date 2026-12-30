@@ -13,7 +13,7 @@ export const site = {
    * The origin that playground previews are served from. Empty: the site's own, in a frame without `allow-same-origin`,
    * which the browser gives an origin of its own.
    */
-  previewOrigin: (process.env['PREVIEW_ORIGIN'] ?? '').replace(/\/+$/, ''),
+  previewOrigin: '',
   repository: 'https://github.com/thanejs/thane',
   /** The site's own source, where its pages are edited */
   source: 'https://github.com/ThaneJS/thane-site',

@@ -1,7 +1,6 @@
 /** Runs an example of the site: the module the build made of it, in a shadow root of its own */
 import { signal, type ReadonlySignal } from 'thane';
 import { showValue } from '../../playground/preview/show-value.js';
-import { building } from './Content.js';
 import { pressAgain } from './EarlyPress.js';
 
 export interface LogLine {
@@ -28,16 +27,17 @@ export interface LoadedExample {
   start(place: HTMLElement): () => void;
 }
 
-/** The first look of an example, for the page's file: the build makes a shadow root of this template */
-const keepFirstLook = (place: HTMLElement, root: ShadowRoot, sheet: CSSStyleSheet): void => {
-  const styles = root.adoptedStyleSheets
+/** Styles that a script has given, as elements: the file that the build writes of the page has them then */
+const writeStyles = (root: ShadowRoot, sheet: CSSStyleSheet): void => {
+  const base = document.createElement('link');
+  base.rel = 'stylesheet';
+  base.href = '/example.css';
+  const own = document.createElement('style');
+  own.textContent = root.adoptedStyleSheets
     .filter((one) => one !== sheet)
-    .map((one) => [...one.cssRules].map((rule) => rule.cssText).join('\n'))
+    .flatMap((one) => [...one.cssRules].map((rule) => rule.cssText))
     .join('\n');
-  const first = document.createElement('template');
-  first.dataset['firstState'] = '';
-  first.innerHTML = `<style>${styles}</style>${root.innerHTML}`;
-  place.append(first);
+  root.prepend(base, own);
 };
 
 export const loadExample = async (module: string, wanted: AbortSignal): Promise<LoadedExample> => {
@@ -76,7 +76,7 @@ export const loadExample = async (module: string, wanted: AbortSignal): Promise<
     start: (place) => {
       const host = document.createElement('div');
       host.className = 'example-host';
-      const root = host.attachShadow({ mode: 'open' });
+      const root = host.attachShadow({ mode: 'open', serializable: true });
       root.adoptedStyleSheets = [sheet];
       const target = document.createElement('div');
       target.className = 'example-root';
@@ -92,7 +92,7 @@ export const loadExample = async (module: string, wanted: AbortSignal): Promise<
         fail(error);
       }
       pressAgain(host, root, true);
-      if (building) setTimeout(() => keepFirstLook(place, root, sheet), 60);
+      if (document.prerendering) writeStyles(root, sheet);
       return () => {
         window.removeEventListener('error', failed);
         window.removeEventListener('unhandledrejection', failed);

@@ -1,4 +1,4 @@
-/** A chart, with every figure and where it comes from. The build makes it of the records in `content/data/`. */
+/** A chart, with every figure and where it comes from. The build makes it of the records in `data/figures/`. */
 
 export interface ChartRow {
   name: string;

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { playgroundCompiler } from '../../scripts/lib/compiled.js';
-import { DIST, readJson } from '../../scripts/lib/paths.js';
+import { playgroundCompiler } from '../../src/build/compiled.js';
+import { DIST, readJson } from '../../src/build/paths.js';
 
 /**
  * Every example and every step of the tutorial, built by the compiler that the playground runs: the pages are built by

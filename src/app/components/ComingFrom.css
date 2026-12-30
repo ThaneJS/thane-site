@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+aside {
+  padding: 14px 18px;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-soft);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  font-size: 0.95rem;
+}
+label {
+  font-weight: 650;
+}
+select {
+  margin-left: 4px;
+  padding: 3px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+.notes {
+  margin-top: 6px;
+}
+.notes p {
+  max-width: none;
+  margin: 0;
+}
+.notes code {
+  padding: 0;
+  background: none;
+}
+.notes [role='tabpanel'] > p::before {
+  content: attr(data-name) ': ';
+  font-weight: 650;
+}

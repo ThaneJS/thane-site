@@ -1,7 +1,7 @@
 node_modules
 dist
 .thane
-.build
+.cache
 *.log
 project/findings
 project/private-words.txt

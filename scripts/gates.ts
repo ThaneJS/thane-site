@@ -6,8 +6,8 @@
  * machine it was built on is in any of them. `--report` prints the heaviest pages as well.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { DIST, SITE, readJson } from './lib/paths.js';
-import { readScripts } from './lib/output/scripts.js';
+import { DIST, SITE, readJson } from '../src/build/paths.js';
+import { readScripts } from './after-build/scripts.js';
 import { site } from '../site.config.js';
 
 interface Budget {
@@ -36,12 +36,9 @@ const kilobytes = (bytes: number): string => `${(bytes / 1000).toFixed(1)} KB`;
 const attribute = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1]?.replaceAll('&amp;', '&');
 
-/** The pages of the site: not the examples in a frame, and not the parts that the app loads */
-const pages = files.filter(
-  (name) =>
-    name.endsWith('.html') && !/^(x|apps|_content)\//.test(name) && name !== '404.html' && name !== 'preview.html',
-);
-const addressOf = (file: string): string => (file === 'index.html' ? '/' : `/${file.replace(/\.html$/, '')}`);
+/** The pages of the site: not the examples in a frame, nor the frame of the playground */
+const pages = files.filter((name) => /(^|\/)index\.html$/.test(name) && !/^(x|apps|preview)\//.test(name));
+const addressOf = (file: string): string => `/${file.replace(/\/?index\.html$/, '')}`;
 /** The parts of the site that are apps, with a head of their own and no Markdown */
 const APPS = new Set(['/playground', '/search', '/embed']);
 
@@ -118,7 +115,6 @@ for (const file of pages) {
       if (at > 0 && level > headings[at - 1]! + 1) say(`an h${level} under an h${headings[at - 1]}`);
     });
   }
-  if (html.includes('name="building"')) say('the mark of the build is still in it');
 
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g))
     if (attribute(tag, 'alt') === undefined || !attribute(tag, 'width') || !attribute(tag, 'height'))

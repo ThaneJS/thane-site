@@ -122,10 +122,6 @@ span.file-tab {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
-/* A window whose script has not started yet: its long lines do not make the page wider */
-.code-window > pre {
-  overflow-x: auto;
-}
 .window pre:focus-visible {
   outline-offset: -2px;
 }
@@ -153,13 +149,8 @@ span.file-tab {
   user-select: none;
   cursor: pointer;
 }
-.window.shell .line::before,
-.window pre.plain .line::before {
-  content: none;
-}
-.window.shell .line,
-.window pre.plain .line {
-  padding-left: 18px;
+.window.shell pre {
+  padding-inline: 18px;
 }
 .window.wrapped pre code {
   width: 100%;
@@ -171,7 +162,7 @@ span.file-tab {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.window .line.mark,
+.window .line:has(> mark),
 .window .line.linked {
   background: var(--brand-soft);
   box-shadow: inset 3px 0 var(--brand-text);
@@ -197,38 +188,38 @@ span.file-tab {
   background: var(--surface);
   color: var(--brand-text);
 }
-.c {
+:is(.c, .code-c) {
   color: var(--code-comment);
   font-style: italic;
 }
-.s {
+:is(.s, .code-s) {
   color: var(--code-string);
 }
-.n {
+:is(.n, .code-n) {
   color: var(--code-number);
 }
-.k {
+:is(.k, .code-k) {
   color: var(--code-keyword);
 }
-.f {
+:is(.f, .code-f) {
   color: var(--code-function);
 }
-.t {
+:is(.t, .code-t) {
   color: var(--code-type);
 }
-.g {
+:is(.g, .code-g) {
   color: var(--code-tag);
 }
-.a {
+:is(.a, .code-a) {
   color: var(--code-attribute);
 }
-.p {
+:is(.p, .code-p) {
   color: var(--code-punctuation);
 }
-.d {
+:is(.d, .code-d) {
   color: var(--danger);
 }
-.i {
+:is(.i, .code-i) {
   color: var(--success);
 }
 .result-bar {
@@ -396,8 +387,7 @@ pre.diagnostic-line {
   font-weight: 620;
   cursor: pointer;
 }
-/* Also before its script has started: the text is as wide as the page then */
-.prompt-place pre {
+.prompt pre {
   margin: 0;
   padding: 0 16px 16px;
   white-space: pre-wrap;
@@ -421,11 +411,11 @@ pre.diagnostic-line {
   background: var(--surface);
   color: var(--text);
 }
-/* Until a script has chosen, and without one, every variant of a command would show: the page's choice does */
-html[data-pm='bun'] pre[data-pm]:not([data-pm='bun']),
-html[data-pm='npm'] pre[data-pm]:not([data-pm='npm']),
-html[data-pm='pnpm'] pre[data-pm]:not([data-pm='pnpm']),
-html[data-pm='yarn'] pre[data-pm]:not([data-pm='yarn']) {
+/* What belongs to one package manager or one framework: the page's choice shows, and all of them without a script */
+html[data-pm='bun'] [data-pm]:not([data-pm='bun']),
+html[data-pm='npm'] [data-pm]:not([data-pm='npm']),
+html[data-pm='pnpm'] [data-pm]:not([data-pm='pnpm']),
+html[data-pm='yarn'] [data-pm]:not([data-pm='yarn']) {
   display: none;
 }
 html[data-from='react'] .notes > :not(.from-react),

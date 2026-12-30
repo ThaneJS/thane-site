@@ -11,7 +11,6 @@ import {
 } from 'thane';
 import type { CompileDiagnostic, CompileResult, Place, Shipped } from '../../../playground/compiler/contract.js';
 import type { RuntimeProblem } from '../../../playground/preview/messages.js';
-import { building } from '../../services/Content.js';
 import { askCompiler } from '../services/Compiler.js';
 import { keepFiles, keptFiles, type Files, type Project } from '../services/Project.js';
 
@@ -91,7 +90,7 @@ const PAUSE = 260;
  */
 export const createWorkbench = (project: Project, options: { opens?: string; key?: string } = {}): Workbench => {
   const key = options.key ?? project.id;
-  const start = building ? project.files : (keptFiles(key) ?? project.files);
+  const start = document.prerendering ? project.files : (keptFiles(key) ?? project.files);
   const first = (files: Files): string => {
     if (options.opens && options.opens in files) return options.opens;
     const names = Object.keys(files);
@@ -130,7 +129,7 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
   let overtaken = false;
   const latest = computed(async (cancelled) => {
     const sources = settled();
-    if (building) return undefined;
+    if (document.prerendering) return undefined;
     const fresh = !opened;
     opened = true;
     const result = await askCompiler('compile', { files: sources, options: { hot: true, fresh } });
@@ -181,7 +180,7 @@ export const createWorkbench = (project: Project, options: { opens?: string; key
 
   let saving: ReturnType<typeof setTimeout> | undefined;
   const save = () => keepFiles(key, untrack(edited) ? untrack(files) : null);
-  if (!building) {
+  if (!document.prerendering) {
     effect(() => {
       files();
       clearTimeout(saving);

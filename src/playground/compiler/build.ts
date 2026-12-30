@@ -86,6 +86,17 @@ const compilerPlugin = (typescript?: string): BunPlugin => ({
       contents: `export * from ${JSON.stringify(standin)};`,
       loader: 'js',
     }));
+    // An app of the playground has no texts in Markdown
+    build.onLoad({ filter: /[\\/]dist[\\/]compiler[\\/]content[\\/][\w-]+\.js$/ }, () => ({
+      contents: `
+        export const componentCalls = () => undefined;
+        export const contentEntries = () => [];
+        export const readArticles = () => [];
+        export const contentTypes = () => "";
+        export const CONTENT_ENTRY = "thane/content";
+        export const CONTENT_FOLDER = "";`,
+      loader: 'js',
+    }));
   },
 });
 

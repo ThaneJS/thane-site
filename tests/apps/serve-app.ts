@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, symlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const name = process.argv[2];
-const app = resolve(import.meta.dir, '../../content/examples/apps', name ?? '');
+const app = resolve(import.meta.dir, '../../data/examples/apps', name ?? '');
 if (!name || !existsSync(`${app}/src/main.ts`)) throw new Error(`There is no app ${name}`);
 const thane = resolve(import.meta.dir, '../../node_modules/thane');
 

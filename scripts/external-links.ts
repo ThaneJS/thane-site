@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { site } from '../site.config.js';
-import { DIST } from './lib/paths.js';
+import { DIST } from '../src/build/paths.js';
 
 const pages = new Map<string, string>();
 for (const file of new Bun.Glob('**/*.html').scanSync(DIST)) {

@@ -1,9 +1,9 @@
 /**
- * Takes the pictures of the example apps that `/examples` and the home page show, and keeps them in `src/static/images/`.
+ * Takes the pictures of the example apps that `/examples` and the home page show, and keeps them in `public/images/`.
  * Run it after `bun run build` when an app looks different. It needs an installed Chrome.
  */
 import { chromium, type Page } from '@playwright/test';
-import { SITE, write } from './lib/paths.js';
+import { SITE, write } from '../src/build/paths.js';
 import { serveSite } from './serve.js';
 
 const server = serveSite(0);
@@ -68,8 +68,8 @@ for (const [id, width, show] of PICTURES) {
   await show(page);
   await page.waitForTimeout(1200);
   await page.mouse.move(0, 0);
-  write(`${SITE}/src/static/images/${id}.webp`, await webp(await page.screenshot()));
+  write(`${SITE}/public/images/${id}.webp`, await webp(await page.screenshot()));
 }
 await browser.close();
 await server.stop(true);
-console.log('src/static/images/ has the pictures of the apps');
+console.log('public/images/ has the pictures of the apps');

@@ -1,22 +1,9 @@
 import { expect, test } from 'bun:test';
-import { parsePage } from '../../scripts/lib/content.js';
-import { changedLines } from '../../scripts/lib/diff.js';
-import { highlight, languageOfFile, lineSet } from '../../scripts/lib/highlight.js';
-import { parseArguments, renderMarkdown, type RenderContext } from '../../scripts/lib/markdown.js';
-import { checkProse } from '../../scripts/lib/prose.js';
-import { fromDocs, linkFromDocs, withoutDashes } from '../../scripts/lib/repo-docs.js';
-import { forPackageManager } from '../../scripts/lib/windows.js';
-
-const context: RenderContext = {
-  page: '/a',
-  file: 'content/a.md',
-  strictIds: true,
-  directive: ({ name, argument }) =>
-    Promise.resolve({ html: `<i data-name="${name}">${argument}</i>`, markdown: `[${name} ${argument}]` }),
-  linkFor: (code) => (code === 'when()' ? '/docs/reference/when' : undefined),
-  term: () => undefined,
-  terms: undefined,
-};
+import { parsePage } from '../../src/build/content.js';
+import { changedLines } from '../../src/build/diff.js';
+import { component, fence, forPackageManager, piecesOf, readProps, windowOfFence } from '../../src/build/markdown.js';
+import { checkProse } from '../../src/build/prose.js';
+import { fromDocs, linkFromDocs, withoutDashes } from '../../src/build/repo-docs.js';
 
 test('a page has its fields and its text', () => {
   const { front, body } = parsePage(
@@ -32,31 +19,39 @@ test('a page without a title is refused, by its file', () => {
   expect(() => parsePage('---\ndescription: No title.\n---\n\nText.\n', 'content/a.md')).toThrow('content/a.md');
 });
 
-test('a heading keeps the anchor it is given', async () => {
-  const { html, anchors, toc } = await renderMarkdown('## Read a value {#reading}\n\nText.', context);
-  expect(html).toContain('id="reading"');
-  expect(html).not.toContain('{#reading}');
-  expect([...anchors]).toContain('reading');
-  expect(toc[0]?.text).toBe('Read a value');
+test('a text is lines, and blocks of code with what stands beside their language', () => {
+  expect(piecesOf('One.\n\n```ts title="a.ts" {2}\nlet a;\nlet b;\n```\nTwo.', 'a.md')).toEqual([
+    { line: 'One.' },
+    { line: '' },
+    { language: 'ts', info: ' title="a.ts" {2}', code: 'let a;\nlet b;' },
+    { line: 'Two.' },
+  ]);
+  expect(() => piecesOf('```ts\nlet a;', 'content/a.md')).toThrow('content/a.md: a block of code has no end');
 });
 
-test('markup in a text is a text, and code of the API is a link', async () => {
-  const { html } = await renderMarkdown('Write `<button>` and `when()`.', context);
-  expect(html).toContain('&lt;button&gt;');
-  expect(html).toContain('href="/docs/reference/when"');
+test('a block of code that has backticks in it is written with more of them', () => {
+  expect(fence('md', '```ts\nlet a;\n```')).toBe('````md\n```ts\nlet a;\n```\n````');
 });
 
-test('a directive is what its generator makes of it', async () => {
-  const { html, markdown } = await renderMarkdown('Before.\n\n::live counter\n\nAfter.', context);
-  expect(html).toContain('<i data-name="live">counter</i>');
-  expect(markdown).toContain('[live counter]');
+test('the props of a component are JSON, without a sign that Markdown reads', () => {
+  expect(component('Stat', { title: 'a `b` <c>', none: undefined })).toBe(
+    '<Stat title={"a \\u0060b\\u0060 \\u003cc\\u003e"} />',
+  );
+  expect(component('Band', { look: 'hero' }, 'Text.')).toBe('<Band look={"hero"}>\n\nText.\n\n</Band>');
 });
 
-test('the options of a directive', () => {
-  expect(parseArguments('counter file="a b.ts" lines=1-3')).toEqual({
-    argument: 'counter',
-    options: { file: 'a b.ts', lines: '1-3' },
+test('the props of a short tag', () => {
+  expect(readProps('id="counter" wrapped title="A counter"')).toEqual({
+    id: 'counter',
+    wrapped: 'true',
+    title: 'A counter',
   });
+});
+
+test('code that nothing checks says why', () => {
+  const block = { language: 'ts', info: '', code: 'let a;' };
+  expect(() => windowOfFence(block, 'block-1', 'content/a.md')).toThrow('has to be a checked example');
+  expect(windowOfFence({ ...block, info: ' unchecked="a part"' }, 'block-1', 'content/a.md')).toContain('<CodeWindow');
 });
 
 test('a command in the words of each package manager', () => {
@@ -70,24 +65,6 @@ test('the lines that changed', () => {
   const { removed, added } = changedLines('a\nb\nc', 'a\nB\nc\nd');
   expect([...removed]).toEqual([2]);
   expect([...added]).toEqual([2, 4]);
-});
-
-test('ranges of lines', () => {
-  expect([...lineSet('3-5,9')]).toEqual([3, 4, 5, 9]);
-  expect(lineSet(undefined).size).toBe(0);
-});
-
-test('code is coloured, and stays the same text', async () => {
-  const code = "const name = signal('<b>');";
-  const html = highlight(code, languageOfFile('a.ts'));
-  const text = html
-    .replace(/<[^>]+>/g, '')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&amp;', '&');
-  expect(text).toBe(code);
-  expect(html).toContain('class=');
 });
 
 const saysOf = (text: string): string[] => checkProse(text, 'a.md', { own: true }).map((one) => one.text);
@@ -104,10 +81,10 @@ test('the prose check leaves code alone', () => {
   expect(saysOf('```css\na { color: red }\n```')).toEqual([]);
 });
 
-test('code with a backtick in it stays one piece', async () => {
-  const text = fromDocs('- a path: `a ? b : html\\`<a href=${c}>\\``;', { from: 'lint-rules.md' });
-  const { html } = await renderMarkdown(text, context);
-  expect(html).toContain('<code>a ? b : html`&lt;a href=${c}&gt;`</code>;');
+test('code with a backtick in it stays one piece', () => {
+  expect(fromDocs('- a path: `a ? b : html\\`<a href=${c}>\\``;', { from: 'lint-rules.md' })).toContain(
+    '`` a ? b : html`<a href=${c}>` ``;',
+  );
 });
 
 test('dashes of the old documents become the punctuation of the site', () => {

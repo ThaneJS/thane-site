@@ -13,7 +13,7 @@ The two typefaces are served by the site, cut down to the characters it uses:
 | Archivo, variable | SIL OFL 1.1 | Headings, numbers and text |
 | Geist Mono, variable | SIL OFL 1.1 | Code |
 
-Their files are in `src/static/fonts/`, each with its licence.
+Their files are in `public/fonts/`, each with its licence.
 
 ## In the browser, when a visitor edits
 

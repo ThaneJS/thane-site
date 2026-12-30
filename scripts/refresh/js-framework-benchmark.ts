@@ -1,5 +1,5 @@
 /**
- * Writes `content/data/js-framework-benchmark.json` from an official run of js-framework-benchmark:
+ * Writes `data/figures/js-framework-benchmark.json` from an official run of js-framework-benchmark:
  *
  *   bun scripts/refresh/js-framework-benchmark.ts 2026/chrome158
  *
@@ -9,7 +9,7 @@
  *
  * The benchmark puts a note on an entry whose app does by hand what a framework is for, such as changing the DOM (#772). Thane's place is worked out among all entries, and among those without a note.
  */
-import { SITE, write } from '../lib/paths.js';
+import { SITE, write } from '../../src/build/paths.js';
 
 const SITE_OF_RESULTS = 'https://krausest.github.io/js-framework-benchmark';
 const WEIGHTS_SOURCE =
@@ -247,7 +247,7 @@ const dataset = {
   history,
   records,
 };
-write(`${SITE}/content/data/js-framework-benchmark.json`, `${JSON.stringify(dataset, null, 2)}\n`);
+write(`${SITE}/data/figures/js-framework-benchmark.json`, `${JSON.stringify(dataset, null, 2)}\n`);
 console.log(
   `${browser}: Thane is number ${place} of ${ranking.length} keyed entries, and ${placeIn(plain)} of the ${plain.length} without a note`,
 );

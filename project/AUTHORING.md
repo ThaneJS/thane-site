@@ -6,11 +6,11 @@ How a page and an example are made, and what they are held to. `bun run check <p
 
 | What | Where |
 | --- | --- |
-| A page | `content/pages/<address>.md`: `content/pages/docs/guide/signals.md` is `/docs/guide/signals` |
-| An example | `content/examples/snippets/<id>/`, with an `example.json` and its files |
-| The words of an error page | `content/errors.json` |
-| The glossary | `content/glossary.json` |
-| Figures, charts and stat tiles | `content/data/*.json` |
+| A page | `content/<address>.md`: `content/docs/guide/signals.md` is `/docs/guide/signals` |
+| An example | `data/examples/snippets/<id>/`, with an `example.json` and its files |
+| The words of an error page | `data/errors.json` |
+| The glossary | `data/glossary.json` |
+| Figures, charts and stat tiles | `data/figures/*.json` |
 | Thane itself, in the version the site documents | `node_modules/thane/`: its `AGENTS.md`, and the types in `dist/runtime/` |
 
 What Thane does is decided by its repository. Read `node_modules/thane/AGENTS.md` before you write any Thane code, and
@@ -54,7 +54,7 @@ First paragraph.
   has both.
 - **`status`** is `built-in`, `pattern` (Thane has no feature of its own, and this is the way) or `not-supported`
   (say so plainly, give the closest thing, link the limitation). Guides and recipes have one.
-- **`since`** is the version that brought it: `content/thane/CHANGELOG.md` has it under "Added".
+- **`since`** is the version that brought it: `data/thane/CHANGELOG.md` has it under "Added".
 - **`checked`** is the day you checked the page against Thane.
 - **`comingFrom`** names the same idea in each of `react`, `vue`, `svelte`, `solid`, `angular`, one sentence each, with
   the names of the API. The search makes its synonyms of the names in backticks, so give the real ones
@@ -86,7 +86,7 @@ Each is a line of its own, with a blank line before and after.
 | `::static <id>` | The files of an example without its result |
 | `::compiled <id>` | A component beside what the build makes of it |
 | `::signature <export>` | The signature of an export, and the link to its source |
-| `::chart <id>`, `::stat <id>` | A chart or a figure of `content/data/` |
+| `::chart <id>`, `::stat <id>` | A chart or a figure of `data/figures/` |
 | `::note Title`, `::warning Title` … `::end` | A callout. Rarely |
 | `::details Title` … `::end` | A fold, for background or for other ways to do it |
 | `::prompt what="…" details="…"` | A prompt for a coding agent, with a copy button |
@@ -105,7 +105,7 @@ Each is a line of its own, with a blank line before and after.
 
 ## An example
 
-`content/examples/snippets/<id>/example.json` and the files beside it:
+`data/examples/snippets/<id>/example.json` and the files beside it:
 
 ```json
 {
@@ -127,7 +127,7 @@ Each is a line of its own, with a blank line before and after.
 - **`files`** sets the order of the files. **`mark`** marks lines of the first one: `"4-6"`. **`height`** is the room
   the result has before it is there, in pixels.
 - **`frame: true`** is for an example with routes, or one that changes the whole page. It has a `main.ts` of its own that
-  mounts it, and runs in a frame at an address of its own. `content/examples/snippets/routing` is one.
+  mounts it, and runs in a frame at an address of its own. `data/examples/snippets/routing` is one.
 - **`run: "click"`** is for one that is heavy.
 - **Files are named** `components/ProductCard.ts`, `stores/Basket.ts`, `pages/Teas.ts`, `routes.ts`, as in an app: a name
   in PascalCase, in the folder of its kind.
@@ -155,7 +155,7 @@ Each is a line of its own, with a blank line before and after.
 - **Accessible:** real buttons, a `<label>` for each field, `alt` on images, `role="alert"` or `role="status"` for what
   appears. Realistic names and data: teas, books, trains, invoices. No `foo`, no "Item 1".
 - **It mounts into a shadow root** on the page. Use a `ref()` to find an element and never `document.querySelector`.
-- **Formatting** is Prettier's, with single quotes and 120 columns: `bun run format content/examples/snippets/<id>`.
+- **Formatting** is Prettier's, with single quotes and 120 columns: `bun run format data/examples/snippets/<id>`.
 
 Everything a page says that code does is something you have seen the code do. `bun run check` compiles; it does not
 click. When an example has behaviour worth a claim, read it again as the browser runs it.
@@ -198,8 +198,8 @@ published, also when the heading is. Links inside the site are addresses: `/docs
 
 ## The tutorial
 
-`content/tutorial/03-lists/chapter.json` has the chapter's `title` and `description`. A step is a folder of it,
-`content/tutorial/03-lists/02-keys/`, at the address `/learn/lists/keys`:
+`data/tutorial/03-lists/chapter.json` has the chapter's `title` and `description`. A step is a folder of it,
+`data/tutorial/03-lists/02-keys/`, at the address `/learn/lists/keys`:
 
 | File | What it is |
 | --- | --- |

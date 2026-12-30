@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { applyHeaders, readHostRules } from '../../scripts/lib/output/host-rules.js';
+import { applyHeaders, readHostRules } from '../../scripts/after-build/host-rules.js';
 
 const RULES = readHostRules(
   `/*

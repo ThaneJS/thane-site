@@ -1,5 +1,5 @@
-/** Writes `content/data/agent-benchmark.json` from the table of results in Thane's `docs/benchmarks/agent-framework-benchmark.md` */
-import { SITE, THANE_TEXTS, read, write } from '../lib/paths.js';
+/** Writes `data/figures/agent-benchmark.json` from the table of results in Thane's `docs/benchmarks/agent-framework-benchmark.md` */
+import { SITE, THANE_TEXTS, read, write } from '../../src/build/paths.js';
 
 const text = read(`${THANE_TEXTS}/docs/benchmarks/agent-framework-benchmark.md`);
 const table = text.slice(text.indexOf('| Framework '), text.indexOf('The row of Thane is'));
@@ -56,7 +56,7 @@ for (const one of rounds) {
   });
 }
 write(
-  `${SITE}/content/data/agent-benchmark.json`,
+  `${SITE}/data/figures/agent-benchmark.json`,
   `${JSON.stringify(
     {
       id: 'agent-benchmark',

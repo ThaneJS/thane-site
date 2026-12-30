@@ -1,4 +1,4 @@
-<img src="src/static/logo.svg" alt="" width="96" height="96">
+<img src="public/logo.svg" alt="" width="96" height="96">
 
 # The Thane website
 
@@ -14,14 +14,14 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 
 | Folder | What is in it |
 | --- | --- |
-| `content/pages/` | The pages, as Markdown. `content/pages/docs/guide/signals.md` is `/docs/guide/signals` |
-| `content/examples/` | `snippets/` has the examples in the pages, each compiled and checked. `apps/` has the two store apps, and the React twin of one |
-| `content/tutorial/` | The steps of Learn: a task, the files to start from, and the answer |
-| `content/data/` | Every figure on the site, with its source, its date and how it was measured |
-| `content/thane/` | Thane's own changelog, error codes and rules, which some pages are made from. A script fetches them |
+| `content/` | The pages, as Markdown. `content/docs/guide/signals.md` is `/docs/guide/signals` |
+| `data/examples/` | `snippets/` has the examples in the pages, each compiled and checked. `apps/` has the two store apps, and the React twin of one |
+| `data/tutorial/` | The steps of Learn: a task, the files to start from, and the answer |
+| `data/figures/` | Every figure on the site, with its source, its date and how it was measured |
+| `data/thane/` | Thane's own changelog, error codes and rules, which some pages are made from. A script fetches them |
 | `src/app/` | The app: layout, search, code windows, charts, the code editor, the tutorial and the pages of the playground |
 | `src/playground/` | What runs beside the app in the playground: the compiler in a web worker, and the frame of the preview |
-| `src/styles/`, `src/static/` | The site's CSS, and the files that are copied as they are: the logo, the icons, the pictures |
+| `src/styles/`, `public/` | The site's CSS, and the files that are copied as they are: the logo, the icons, the pictures |
 | `scripts/` | The build, the checks and the development server. [scripts/README.md](scripts/README.md) explains each |
 | `tests/` | `unit`, `built` (over `dist/`), `e2e` (three browsers), `looks` (pictures) and `apps` (the stores) |
 | `project/` | How to write a page, the decisions, the dependencies and what is open |
@@ -52,7 +52,7 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 
 Thane comes from npm, in the version that `package.json` names. The site is built with it, the examples are compiled by it,
 and the reference and the CLI pages are read from the package. The package does not hold Thane's changelog, error codes
-and rules, so `content/thane/` has them. To move to a newer Thane:
+and rules, so `data/thane/` has them. To move to a newer Thane:
 
 ```sh
 bun add --exact thane@latest

@@ -1,9 +1,11 @@
-/** What a code window shows. The code itself is in the page's `<pre>` elements, so that it is there without a script. */
+/** What a code window shows. The code itself stands between the window's tags, one block for each file of each side */
 
 export interface CodeFile {
   name: string;
-  label: string;
   lines: number;
+  /** The lines that are other in the version beside it, from 1 */
+  added?: number[];
+  removed?: number[];
 }
 
 export interface CodeDiagnostic {
@@ -26,13 +28,14 @@ export interface CodeSide {
   frame?: string;
   /** What it ships, compressed */
   gzip?: number;
-  bytes?: number;
   diagnostics?: CodeDiagnostic[];
 }
 
 export interface CodeWindowData {
   /** The example's id, or the block's own on its page */
   id: string;
+  /** The element's id on the page, for a link to it: the same, unless it is given */
+  anchor?: string;
   kind: 'live' | 'error' | 'change' | 'static' | 'compare' | 'compiled';
   title: string;
   sides: CodeSide[];
@@ -42,12 +45,4 @@ export interface CodeWindowData {
   wrapped?: boolean;
   /** It opens in the playground, and has a page of its own */
   shared?: boolean;
-  /** What to call the way from the first side to the second */
-  apply?: string;
-}
-
-export interface ShellData {
-  id: string;
-  title: string;
-  variants: string[];
 }

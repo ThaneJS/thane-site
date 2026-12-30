@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { nearestPages, search } from '../../src/app/services/Search.js';
-import { DIST } from '../../scripts/lib/paths.js';
+import { DIST } from '../../src/build/paths.js';
 
 /** What a reader types, and the page that has to come first, or among the first. Runs over the index in `dist/` */
 const ownFetch = globalThis.fetch;

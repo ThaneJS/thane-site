@@ -9,25 +9,25 @@
     "bun": "1.5.0"
   },
   "scripts": {
-    "dev": "bun scripts/dev.ts",
-    "build": "bun scripts/build.ts",
+    "dev": "thane dev --port 4200",
+    "build": "thane build --prod --prerender && bun scripts/after-build/index.ts",
     "serve": "bun scripts/serve.ts",
     "share": "bun scripts/share.ts",
-    "check": "bun scripts/check.ts",
+    "check": "thane check && bun scripts/check.ts",
     "gates": "bun scripts/gates.ts",
     "test": "bun test tests/unit",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
     "test:built": "bun test tests/built",
     "test:looks": "playwright test -c tests/looks/playwright.config.ts",
     "test:apps": "playwright test -c tests/apps/playwright.config.ts",
-    "typecheck": "thane check && tsc --noEmit -p scripts/tsconfig.json",
+    "typecheck": "tsc --noEmit -p scripts/tsconfig.json",
     "format": "prettier --write --log-level warn .",
     "format:check": "prettier --check .",
     "links": "bun scripts/external-links.ts",
     "refresh:thane": "bun scripts/refresh/thane.ts && bun scripts/refresh/agent-benchmark.ts && bun scripts/refresh/build-checks.ts"
   },
   "dependencies": {
-    "thane": "0.5.0",
+    "thane": "0.6.0",
     "typescript": "7.1.2"
   },
   "devDependencies": {

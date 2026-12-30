@@ -15,13 +15,12 @@ import { PlaygroundSettings } from './PlaygroundSettings.js';
 import { ProblemList } from './ProblemList.js';
 import { downloadProject, projectAsMarkdown, shareLink, type Project } from '../services/Project.js';
 import { bottomHeight, sideWidth, textSize, viewWidth, wrapLines } from '../stores/Settings.js';
+import { VERSION } from '../../services/Version.js';
 import { SplitHandle } from './SplitHandle.js';
 import { createWorkbench } from '../stores/Workbench.js';
 
 type Side = 'files' | 'examples' | 'settings';
 type Bottom = 'problems' | 'console' | 'output' | 'compiled';
-
-const VERSION = import.meta.env.THANE_SITE_VERSION ?? '';
 
 /** What a tab says: the file with the folder of its kind, since `pages/Teas.ts` and `stores/Teas.ts` share a name */
 const tabName = (file: string): string =>
@@ -149,7 +148,7 @@ export const PlaygroundShell = defineComponent<{ project: Project }>(({ props })
               <i class="icon i-reset"></i> <span>Reset to original</span>
             </button>`,
           )}
-          <div class="switch" id="what-shows" data-island="playground" role="group" aria-label="What shows" ${choice}>
+          <div class="switch" id="what-shows" data-early role="group" aria-label="What shows" ${choice}>
             <button aria-pressed=${shows() === 'code' ? 'true' : 'false'} @click=${shows('code')}>Code</button>
             <button aria-pressed=${shows() === 'app' ? 'true' : 'false'} @click=${shows('app')}>Preview</button>
           </div>

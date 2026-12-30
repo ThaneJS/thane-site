@@ -6,6 +6,8 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
+    // `docs/index.html` is the page `/docs`, and not `/docs/`
+    "html_handling": "drop-trailing-slash",
   },
   // The first deploy makes the DNS record and the certificate of this domain
   "routes": [{ "pattern": "thanejs.dev", "custom_domain": true }],

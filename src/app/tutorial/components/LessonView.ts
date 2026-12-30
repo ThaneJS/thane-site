@@ -1,6 +1,7 @@
-import { computed, defineComponent, html, onCleanup, ref, repeat, signal, untrack, when } from 'thane';
-import { navigate } from 'thane/router';
-import type { PageData } from '../../models/Page.js';
+import { computed, defineComponent, html, repeat, signal, untrack, when } from 'thane';
+import { navigate, setMeta } from 'thane/router';
+import { ArticleText } from '../../components/ArticleText.js';
+import type { PageText, SiteData } from '../../models/Page.js';
 import { AppPreview } from '../../playground/components/AppPreview.js';
 import { BenchEditor } from '../../playground/components/BenchEditor.js';
 import { ConsoleView } from '../../playground/components/ConsoleView.js';
@@ -8,26 +9,30 @@ import { ProblemList } from '../../playground/components/ProblemList.js';
 import { wrapLines } from '../../playground/stores/Settings.js';
 import { createWorkbench } from '../../playground/stores/Workbench.js';
 import { announce } from '../../stores/Announcement.js';
-import { startIslands } from '../../services/Islands.js';
 import { finishStep, learned, type Lesson } from '../services/Lesson.js';
 import styles from './LessonView.css';
 
 interface LessonViewProps {
-  page: PageData;
-  article: HTMLElement;
+  page: PageText;
+  about: SiteData;
   lesson: Lesson;
 }
 
 /** A step of the tutorial. Another step is another visit of the page, which mounts this again */
 export const LessonView = defineComponent<LessonViewProps>(({ props }) => {
-  const { page, article, lesson } = untrack(() => ({ page: props.page, article: props.article, lesson: props.lesson }));
-  const place = ref<HTMLElement>();
+  const { page, about, lesson } = untrack(() => ({ page: props.page, about: props.about, lesson: props.lesson }));
   const bench = createWorkbench(
     { id: page.path, title: page.title, files: lesson.start },
     { opens: lesson.open, key: `learn:${page.path}` },
   );
   const { number, challenge, chapter } = page.lesson!;
   const steps = lesson.chapters.flatMap((one) => one.steps);
+
+  setMeta({
+    image: { url: page.image, width: 1200, height: 630, alt: `${page.title}, Thane framework` },
+    type: 'article',
+    jsonLd: page.structured,
+  });
 
   /** The reader's own code, while the answer shows */
   const own = signal<Record<string, string> | null>(null);
@@ -98,7 +103,7 @@ export const LessonView = defineComponent<LessonViewProps>(({ props }) => {
             <p class="chapter">${chapter}${challenge ? ', a challenge' : ''}</p>
             <h1>${page.title}</h1>
             <p class="goal">${page.description}</p>
-            <div class="article" ${place}></div>
+            ${ArticleText({ page, terms: about.terms })}
           </div>
           <div class="foot">
             <button class="button small" aria-pressed=${own() ? 'true' : 'false'} @click=${toggleAnswer}>
@@ -160,9 +165,5 @@ export const LessonView = defineComponent<LessonViewProps>(({ props }) => {
       </main>
     `,
     styles,
-    onMount: () => {
-      place.el.replaceChildren(article);
-      onCleanup(startIslands(article));
-    },
   };
 });

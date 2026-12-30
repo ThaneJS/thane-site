@@ -11,7 +11,7 @@ import { SiteShell } from './app/components/SiteShell.js';
 const isWebKit = navigator.vendor.startsWith('Apple');
 
 // An example app that was reloaded: its addresses are its own, and the site has none of them. See `AT_THE_ROOT` in
-// `scripts/lib/examples.ts`
+// `src/build/examples.ts`
 const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
 if (/^\/(apps|x)\//.test(window.name) && visit?.type === 'reload') {
   location.replace(`${window.name}?at=${encodeURIComponent(location.pathname + location.search + location.hash)}`);

@@ -1,5 +1,5 @@
-/** Writes `content/data/build-checks.json`: what the build refuses, counted in Thane's own rule list and its scenarios page */
-import { SITE, THANE_TEXTS, read, write } from '../lib/paths.js';
+/** Writes `data/figures/build-checks.json`: what the build refuses, counted in Thane's own rule list and its scenarios page */
+import { SITE, THANE_TEXTS, read, write } from '../../src/build/paths.js';
 
 const rules = read(`${THANE_TEXTS}/docs/reactivity-rules.md`);
 const ids = new Set([...rules.matchAll(/<a id="([a-z]{2}-\d+)"><\/a>/g)].map((match) => match[1]!));
@@ -14,7 +14,7 @@ const count = (label: string): number => {
 if (ids.size === 0 || codes.size === 0)
   throw new Error('No rules or no codes found: the documents are not as they were');
 write(
-  `${SITE}/content/data/build-checks.json`,
+  `${SITE}/data/figures/build-checks.json`,
   `${JSON.stringify(
     {
       id: 'build-checks',

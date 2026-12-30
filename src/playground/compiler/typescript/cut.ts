@@ -6,7 +6,7 @@
  * the last one in JavaScript, and checks the same language. It gets no new versions, so this file has none to follow.
  */
 import { readFileSync } from 'node:fs';
-import { SITE } from '../../../../scripts/lib/paths.js';
+import { SITE } from '../../../../src/build/paths.js';
 
 const PACKAGE = `${SITE}/node_modules/typescript-6`;
 
