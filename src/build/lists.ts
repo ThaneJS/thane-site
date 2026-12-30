@@ -113,14 +113,14 @@ export const pagesOf = (site: Site, folder: string, newestFirst: boolean): strin
 /** The chapters of the tutorial, whose steps are numbered from first to last */
 export const chapters = ({ tutorial }: Site): string => {
   let number = 0;
-  return tutorial
-    .map(
-      ({ id, title, description, steps }) =>
-        `## ${title} {#${id}}\n\n${description}\n\n${steps
-          .map((step) => `${++number}. [${step.title}](${step.path})${step.challenge ? ', a challenge' : ''}`)
-          .join('\n')}`,
-    )
-    .join('\n\n');
+  const all = tutorial.map(({ id, title, description, steps }) => {
+    const rows = steps.map(({ title, path, challenge }) => {
+      const badge = challenge ? ' <span class="badge">Challenge</span>' : '';
+      return `${++number}. [${title}](${path})${badge}`;
+    });
+    return `<section>\n\n## ${title} {#${id}}\n\n${description}\n\n${rows.join('\n')}\n\n</section>`;
+  });
+  return `<div class="chapters">\n\n${all.join('\n\n')}\n\n</div>`;
 };
 
 export const snippetList = ({ examples }: Site): string => {

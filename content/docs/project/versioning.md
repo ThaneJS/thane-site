@@ -17,7 +17,7 @@ Thane is at version 0.2 and has not reached 1.0. Under [semantic versioning](htt
 
 | Module | For apps? |
 | --- | --- |
-| `thane`, `thane/router` | Yes. Every export is in the [API reference](/docs/reference/api) |
+| `thane`, `thane/router`, `thane/content`, `thane/build`, `thane/check` | Yes. Every export is in the [API reference](/docs/reference/api) |
 | `thane/tsconfig.json` | Yes, to extend |
 | `thane/runtime` | No. It is what compiled code imports, and changes with the compiler |
 | `thane/client` | Not any more. The types of `.css` imports come with `thane` |
@@ -47,7 +47,7 @@ Pin the exact version while Thane is below 1.0, and read the [release notes](/do
 ```json title="package.json"
 {
   "engines": { "bun": "1.5.0" },
-  "dependencies": { "thane": "0.5.0" }
+  "dependencies": { "thane": "0.6.0" }
 }
 ```
 

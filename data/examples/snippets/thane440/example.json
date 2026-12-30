@@ -1,0 +1,8 @@
+{
+  "title": "A date that is no date",
+  "summary": "The front matter of a post says the day in words, and the feed and the sitemap need a date.",
+  "code": "THANE440",
+  "frame": true,
+  "height": 130,
+  "files": ["content/index.md", "pages/Article.ts", "routes.ts", "pages/NotFound.ts", "main.ts"]
+}

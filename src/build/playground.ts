@@ -1,6 +1,6 @@
 /** The files of the playground: its compiler with TypeScript, Thane's runtime, and the page that runs an app */
 import { bundleWorker, packageFiles, runtimeModules } from '../playground/compiler/build.js';
-import { projectOf } from './examples.js';
+import { hasTexts, projectOf } from './examples.js';
 import type { SiteFiles } from './files.js';
 import { SITE, cached, compilerHash, hash, read } from './paths.js';
 import type { Site } from './site.js';
@@ -42,7 +42,7 @@ const projects = (loaded: Site): SiteFiles => {
   for (const example of loaded.examples.values()) {
     const files = projectOf(example);
     // A file that is only read has no app to run
-    if (!files['src/main.ts']) continue;
+    if (!files['src/main.ts'] || hasTexts(example)) continue;
     const [first] = loaded.shownOn.get(example.id) ?? [];
     written[`/playground/examples/${example.id}.json`] = JSON.stringify({ title: example.meta.title, files });
     list.push({

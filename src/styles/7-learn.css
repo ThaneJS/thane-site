@@ -4,14 +4,6 @@
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 34px 40px;
   margin: 34px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.article .chapters > li {
-  margin: 0;
-}
-.article .chapters > li::marker {
-  content: '';
 }
 .article .chapters h2 {
   margin: 0;

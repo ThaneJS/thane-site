@@ -6,7 +6,7 @@ group: Shipping
 order: 1800
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 comingFrom:
   react: "`vite build` and the `dist` folder, or `output: 'export'` in Next.js."
   vue: "`vite build` and the `dist` folder, or `nuxt generate`."
@@ -38,7 +38,7 @@ dist/robots.txt
 Three things are the same on every host.
 
 1. **The command is `bun run build` and the folder `dist`.** Some hosts have only Node and npm. Add Bun to the project with `npm install --save-dev bun@1.5.0`, and `npm run build` works there too.
-2. **An address without a file gets `index.html`, with status 200.** `/basket` has a page of its own in the folder. `/teas/assam` has none, as nobody told the build which teas there are. The host sends the app, and the app shows the tea. [Fallback pages](/docs/recipes/fallback-pages) says what goes wrong without this setting.
+2. **An address without a file gets `index.html`, with status 200.** `/basket` has a page of its own in the folder. `/teas/assam` has none, unless [`src/build.ts`](/docs/guide/build-file#pages) says which teas there are. The host sends the app, and the app shows the tea. [Fallback pages](/docs/recipes/fallback-pages) says what goes wrong without this setting.
 3. **Scripts may be cached for good, and the rest not.** A script's name changes with its content. [Caching headers](/docs/recipes/caching-headers) has the rules.
 
 ## Hosts {#variations}
@@ -59,7 +59,7 @@ What is in `public` is copied to the root of the output, where Netlify looks for
 
 ### Cloudflare {#cloudflare}
 
-With Workers static assets, two lines of the configuration are about the app:
+With Workers static assets, three lines of the configuration are about the app:
 
 ```text title="wrangler.toml"
 name = "tea-shop"
@@ -68,7 +68,10 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./dist/"
 not_found_handling = "single-page-application"
+html_handling = "drop-trailing-slash"
 ```
+
+The last one serves `basket/index.html` at `/basket`. Without it every visitor is sent on to `/basket/` first. ([Cloudflare's page on HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/), read on 30 December 2026)
 
 On Pages there is nothing to set. It sends the root page for an address without a file, as long as the output has no `404.html`. ([Workers](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) and [Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), read on 26 December 2026)
 

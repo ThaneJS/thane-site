@@ -6,7 +6,7 @@ group: Pages
 order: 200
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [client-side rendering, CSR, SPA, SSR, SSG, static site, islands]
 comingFrom:
   react: "`createRoot()` is the usual form here. There is no `renderToString()` and there are no server components."
@@ -78,5 +78,5 @@ Pages that have to be complete in HTML and different for each request are the ca
 ## Limits {#limits}
 
 - **No rendering on a server,** no streaming and no server functions.
-- **One way for the whole build.** `--prerender` writes every route that has no parameter. You cannot choose it for some routes and not for others.
-- **A page with a parameter in its address is always made in the browser.**
+- **One way for the whole build.** `--prerender` writes every page it knows. You cannot choose it for some routes and not for others.
+- **A page with a parameter in its address is made in the browser,** unless [the build file](/docs/guide/build-file#pages) names it.

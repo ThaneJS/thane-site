@@ -1,0 +1,16 @@
+{
+  "title": "A text that no route shows",
+  "summary": "The app has a page for each text in `content/guides/`, and one text lies outside of that folder.",
+  "code": "THANE441",
+  "frame": true,
+  "height": 150,
+  "files": [
+    "content/tides.md",
+    "content/guides/tides.md",
+    "content/guides/knots.md",
+    "routes.ts",
+    "pages/Guides.ts",
+    "pages/NotFound.ts",
+    "main.ts"
+  ]
+}

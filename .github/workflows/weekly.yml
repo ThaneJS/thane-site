@@ -25,5 +25,5 @@ jobs:
         with:
           path: .cache/cache
           key: build-
-      - run: bun run build --draft --no-images
+      - run: bun run build
       - run: bun run links

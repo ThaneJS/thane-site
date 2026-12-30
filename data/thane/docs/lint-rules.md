@@ -1,11 +1,12 @@
 # Lint Rules
 
-Thane includes 28 compile-time lint rules (THANE400–THANE418, THANE420–THANE424 and THANE427–THANE436; THANE401, THANE402, THANE406, THANE407, THANE410 and THANE416 are retired, and not used again) that catch patterns the compiler cannot process correctly, and ones that leave a page wrong when a request is slow or fails. These rules run during `thane dev` and `thane build` — errors prevent the build from completing, warnings are displayed but don't block. Three more codes are set and reported like theirs: THANE419 and THANE437 come from the build's type check, and THANE438 from a check that also reads the project's components and stylesheets.
+Thane includes 29 compile-time lint rules (THANE400–THANE418, THANE420–THANE424, THANE427–THANE436 and THANE439; THANE401, THANE402, THANE406, THANE407, THANE410 and THANE416 are retired, and not used again) that catch patterns the compiler cannot process correctly, and ones that leave a page wrong when a request is slow or fails. These rules run during `thane dev` and `thane build` — errors prevent the build from completing, warnings are displayed but don't block. Three more codes are set and reported like theirs: THANE419 and THANE437 come from the build's type check, and THANE438 from a check that also reads the project's components and stylesheets.
 
 The compiler reports a few more problems itself, while it compiles a template
 ([Template Errors](#template-errors)), or an async computed or an action
 ([Async Computed and Action Errors](#async-computed-and-action-errors)).
-The three codes of the build itself are under [Build Errors](#build-errors).
+The three codes of the build itself are under [Build Errors](#build-errors), and the five about an app's texts under
+[Errors in Texts](#errors-in-texts).
 
 The codes that are about what changes on a page (signals, bindings, props, conditionals, lists, async computeds and
 actions) are also the failing examples of the numbered [Reactivity Rules](reactivity-rules.md), each next to the
@@ -15,7 +16,7 @@ A project sets the severity of any rule and of those three, or turns it off, wit
 `"lint": { "THANE405": "off" }` ([Lint Severities](https://thanejs.dev/docs/reference/configuration#lint)). What the compiler itself reports is
 always an error: the [template errors](#template-errors), the
 [errors of an async computed or an action](#async-computed-and-action-errors), THANE404 for a ternary, an `&&` or a
-`.map()` of templates, and the [build errors](#build-errors). Any other code in `lint` stops the command with an error.
+`.map()` of templates, the [errors in texts](#errors-in-texts), and the [build errors](#build-errors). Any other code in `lint` stops the command with an error.
 
 The rules read the app's own files. A package in `node_modules` is not checked, as it is not compiled either.
 
@@ -24,7 +25,7 @@ every file, as a file may read a store's signal and import nothing from `thane`.
 `effect()`, an `onMount`, an `action()`, a `mount()` or a promise run on every file that has one, a store module
 included. The rules about a template (THANE403, 404, 405, 433) run on every file that holds one, so a module of
 fragments, or of functions that return a template, is read as a component's file is; THANE413 runs on every file that
-imports `thane` or `thane/router`. The other rules (THANE400, 408, 409, 412, 415, 417) are about components, and run on the files that define
+imports `thane` or `thane/router`, and THANE439 on every one that imports `thane/build` or `thane/check`. The other rules (THANE400, 408, 409, 412, 415, 417) are about components, and run on the files that define
 one with `defineComponent()` or `definePage()`. The compiler and the type check read every file.
 
 ## How a Diagnostic Reads
@@ -83,6 +84,7 @@ everything a build would without building. `thane check --json` gives each as on
 | THANE436 | [load-in-action](#thane436)                  | Error    |
 | THANE437 | [no-dead-link](#thane437)                    | Error    |
 | THANE438 | [component-selector](#thane438)              | Error, Warning |
+| THANE439 | [no-build-module-in-app](#thane439)          | Error    |
 
 ---
 
@@ -2027,6 +2029,189 @@ The second pair is reported only where neither the parent's file nor the compone
 of that name, and no text in either is that word. The last one is not reported where the component places itself, as a
 tree does. The check reads the `css` of the app's files and the `.css` files they import, not a stylesheet that
 `index.html` links.
+
+---
+
+<a id="thane439"></a>
+
+## THANE439 — no-build-module-in-app
+
+**Severity:** Error
+
+`thane/build` is what the app's build file, `src/build.ts`, imports. It runs on the machine that builds: `filesIn()` reads
+files of the project. So does `thane/check`, for a tool that checks code. A module of the app runs in a visitor's browser,
+where there are no files and no compiler, and the page would fail when it is opened.
+
+<!-- fails: THANE439 -->
+```typescript
+// ❌ BAD — src/pages/News.ts: a page of the app
+import { filesIn } from 'thane/build';
+
+const news = filesIn('content/news/*.md');
+```
+
+```typescript
+// ✅ GOOD — src/build.ts: the build reads the files, and writes what the page needs
+import { defineBuild, filesIn } from 'thane/build';
+
+const news = filesIn('content/news/*.md').map(({ path, text }) => ({ path, text }));
+
+export default defineBuild({ files: { '/news.json': JSON.stringify(news) } });
+```
+
+```typescript
+// ✅ GOOD — src/pages/News.ts: the page asks for it, like for any other data
+export const NewsPage = definePage(
+  '/news',
+  async (_route, signal) => (await (await fetch('/news.json', { signal })).json()) as { path: string; text: string }[],
+  ({ data }) => html`
+    <ul>
+      ${repeat(data, (one) => html`<li>${one.text}</li>`, { key: 'path' })}
+    </ul>
+  `,
+);
+```
+
+```text
+src/pages/News.ts:1:1 - error THANE439: This module is part of the app, which runs in a browser, and `thane/build` works on the machine that builds.
+  fix: Import it in `src/build.ts` only, which writes what a page needs into its `files`, and `fetch()` that file in the page.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane439
+```
+
+A module that both use, the build file and a page, is part of the app too: keep what reads files in one that only the
+build file imports. An import of types alone (`import type { TextFile }`) is fine.
+
+---
+
+## Errors in Texts
+
+The texts of an app, the Markdown files in its `content/` folder ([Texts in Markdown](markdown.md)), are checked with its
+code. These five are always errors: a page would show something that is not so. A production build does not report what is
+wrong in a text with `draft: true`, as it leaves that text out.
+
+<a id="thane440"></a>
+
+### THANE440 — the front matter of a text
+
+**Severity:** Error
+
+The fields between the two lines `---` at the start of a text have to be readable YAML, and a field that Thane reads has to
+be what Thane reads it as. A text needs a title, from the field or from its first heading, and has it once.
+
+```markdown
+---
+title: Signals: an introduction   ❌ a value with a colon and a space needs quotes
+date: December 30                 ❌ a day is written 2026-12-30
+descripton: What a signal is      ❌ nothing reads this field
+---
+```
+
+```markdown
+---
+title: 'Signals: an introduction'
+date: 2026-12-30
+description: What a signal is
+---
+```
+
+```text
+content/docs/signals.md:3:1 - error THANE440: The field `date` is `"December 30"`, and it has to be a day.
+  fix: Write it like this: `date: 2026-12-30`.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane440
+```
+
+A field of your own can have any name but `path`, `body`, `headings` and `markdown`, which every article has, and any name
+that is not a misspelling of Thane's.
+
+<a id="thane441"></a>
+
+### THANE441 — a text has one address, and a route
+
+**Severity:** Error
+
+A text's address is its place in the content folder: `content/blog/first.md` is `/blog/first`. Without a route for it nothing
+shows the text, and two files with one address (`docs.md` and `docs/index.md`) are two texts for one page.
+
+```text
+content/blog/first.md:1:1 - error THANE441: No route of the app has the address `/blog/first`, so nothing shows this text.
+  fix: Add the route `'/blog/*'` with a page that loads it: `definePage('/blog/*', loadArticle, …)`.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane441
+```
+
+A file in `content/` that is no text of the site (notes, a list of ideas) belongs somewhere else, or gets `draft: true`.
+
+<a id="thane442"></a>
+
+### THANE442 — a link of a text leads somewhere
+
+**Severity:** Error
+
+Every link to another text, to a heading, to a page and to a file of the site is followed, and so is every image. A link to
+another site is not.
+
+```markdown
+Read about [signals](signal.md).            ❌ the file is `signals.md`
+Read about [effects](signals.md#efects).    ❌ no heading there has that id
+![The numbers](numbers.png)                 ❌ no such file beside the text
+```
+
+```text
+content/docs/first-steps.md:8:21 - error THANE442: The link to `signal.md` is no file: content/docs/signal.md is not there.
+  fix: Name the file of the text you mean, from the folder of this one: `[First steps](./first-steps.md)`.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane442
+```
+
+A link names the file of a text, `signals.md`, which an editor and GitHub follow too, or its address, `/docs/signals`. A text
+that is not a draft cannot link to one that is: the link would lead nowhere in production. A heading whose words may
+change gets an id that stays, `## Effects {#effects}`.
+
+<a id="thane443"></a>
+
+### THANE443 — a text is shown as it was meant
+
+**Severity:** Error
+
+What Markdown itself never refuses, and shows as something else: a block of code without an end, which makes code of the
+rest of the page; a component's tag that is never closed; a value of a prop that is not in quotes or JSON; a kind of note
+that does not exist; a footnote; and a `<script>`, which would never run.
+
+```markdown
+<SalesChart year=2026 />                          ❌ a value in neither quotes nor braces
+<SalesChart year={new Date().getFullYear()} />    ❌ no code runs in a text
+> [!HINT]                                         ❌ no such kind of note
+```
+
+```markdown
+<SalesChart year={2026} />
+
+> [!TIP]
+> Work out the year in the component.
+```
+
+```text
+content/blog/sales.md:5:13 - error THANE443: The prop `year` of `<SalesChart>` has a value in neither quotes nor braces.
+  fix: Write a text in quotes, `year="…"`, and anything else in braces: `year={3}`.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane443
+```
+
+A tag with a capital letter that is no component is code, and goes between backticks: `` `<SalesChart>` ``.
+
+<a id="thane444"></a>
+
+### THANE444 — a component in a text
+
+**Severity:** Error
+
+A tag with a capital letter is a component of the app: an exported one, with a name that one component alone has. It gets the
+props it declares, as in code: the type check reads them. A page is no component, and cannot stand in a text.
+
+```text
+content/blog/sales.md:5:1 - error THANE444: No component of the app is called `SalesChat`.
+  fix: Write `<SalesChart>`, which is the nearest one there is.
+  docs: https://github.com/thanejs/thane/blob/master/docs/lint-rules.md#thane444
+```
+
+A component that stands around a text has the prop `children: Fragment`, and shows it with `${props.children}`.
 
 ---
 

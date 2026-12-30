@@ -1,5 +1,5 @@
 /**
- * What a visitor pressed before its script was there. `preferences.inline.js`, which is in every page, notes the
+ * What a visitor pressed before its script was there. The script in `index.html`, which is in every page, notes the
  * buttons of one part of the page, and they are pressed again as soon as they can do something.
  */
 const page = window as unknown as {

@@ -6,7 +6,7 @@ group: Pages
 order: 190
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [meta tags, Open Graph, og:image, canonical, document.title, react-helmet, useHead]
 comingFrom:
   react: "`<title>` and `<meta>` rendered in a component, React Helmet, or `metadata` in Next.js."
@@ -74,9 +74,13 @@ A route can compute its fields from the address too, with `meta: (route) => ({ t
 
 Search engines run scripts, sooner or later. Most of the programs that fetch a link for a chat or a social network do not: they read the HTML and leave. For them a tag has to be in the file.
 
-A production build therefore writes a file for each route without parameters, such as `coast/index.html`, with its head in place. The body is still empty then. [Prerendering](/docs/guide/prerendering) fills that in as well.
+A production build therefore writes a file for each route without parameters, such as `coast/index.html`, with its head in place. Pages with a parameter get one too when [the build file](/docs/guide/build-file#pages) names them. The body is still empty then. [Prerendering](/docs/guide/prerendering) fills that in as well.
 
-The build reads the fields from your source without running it. Texts, objects and the `const` they are held in are fine. A `meta` function is left for the browser, and `thane build --prod --verbose` lists what was.
+The build reads the fields from your source without running it. Texts, objects and the `const` they are held in are fine. A `meta` function is left for the browser, and `thane build --prod --verbose` lists what was. With `--prerender` the head is read from the page itself, so what `setMeta()` or a `meta` function gives is in the file.
+
+## The list of pages {#sitemap}
+
+With a `siteUrl`, a production build writes `sitemap.xml`, which lists every page it wrote, and a `robots.txt` that names it. Left out are pages that say `noindex`, pages whose canonical link is another page's, and routes with `canEnter` or `redirectTo`. A file of your own with one of these names, in `public` or from the build file, is used in its place.
 
 ## Tags of your own {#own-tags}
 
@@ -90,7 +94,7 @@ A field that nobody declared is not dropped in silence. The build refuses it, wi
 
 ## Limits {#limits}
 
-- **Pages with parameters have no file of their own.** `/recipes/leek-tart` gets its title in the browser. A program that runs no scripts reads whatever file your host sends for that address.
-- **That file is often the wrong one.** Both `index.html` and the `200.html` of a prerendered build carry the head of `/`, with its canonical link. If such pages have to be found or shared, [write their addresses out as routes](/docs/guide/prerendering#limits), or send their HTML from a server.
+- **Pages with parameters need to be named.** Without a line in [the build file](/docs/guide/build-file#pages), `/recipes/leek-tart` gets its title in the browser. A program that runs no scripts reads whatever file your host sends for that address.
+- **That file is often the wrong one.** Both `index.html` and the `200.html` of a prerendered build carry the head of `/`, with its canonical link. Pages that change faster than you build need a server that sends their HTML.
 - **`document.title` is the router's.** Anything that you set by hand is replaced at the next navigation.
 - **One head for each page.** Components inside a page can call `setMeta()`, and the last call wins for each field.

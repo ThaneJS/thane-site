@@ -202,7 +202,7 @@ Before 0.5.0 the name was `user-card`, and the files were `user-card/user-card.c
 | Flag | What it does |
 | --- | --- |
 | `--help`, `-h` | Prints the help and exits |
-| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.5.0 (for Bun 1.5.0)` |
+| `--version`, `-v` | Prints the version, and the Bun it is for: `thane v0.6.0 (for Bun 1.5.0)` |
 | `--verbose`, `-V` | Prints more of what the build does |
 | `--quiet`, `-q` | Prints errors only |
 

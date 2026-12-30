@@ -7,14 +7,15 @@ The home page, the docs, the tutorial, the examples, the playground and the benc
 
 ```sh
 bun install        # needs Bun 1.5.0, and Chrome, Edge or Chromium for a build
-bun run dev        # the site on http://localhost:4200, made again as you write
+bun run dev        # the site on http://localhost:4200, which follows what you write
 ```
 
 ## Where things are
 
 | Folder | What is in it |
 | --- | --- |
-| `content/` | The pages, as Markdown. `content/docs/guide/signals.md` is `/docs/guide/signals` |
+| `content/` | The pages, as Markdown: Thane makes a page of each file. `content/docs/guide/signals.md` is `/docs/guide/signals` |
+| `src/build.ts`, `src/build/` | What the build makes besides: the pages that code writes, such as one for each error, and the files of the examples, the search and the playground |
 | `data/examples/` | `snippets/` has the examples in the pages, each compiled and checked. `apps/` has the two store apps, and the React twin of one |
 | `data/tutorial/` | The steps of Learn: a task, the files to start from, and the answer |
 | `data/figures/` | Every figure on the site, with its source, its date and how it was measured |
@@ -22,7 +23,7 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 | `src/app/` | The app: layout, search, code windows, charts, the code editor, the tutorial and the pages of the playground |
 | `src/playground/` | What runs beside the app in the playground: the compiler in a web worker, and the frame of the preview |
 | `src/styles/`, `public/` | The site's CSS, and the files that are copied as they are: the logo, the icons, the pictures |
-| `scripts/` | The build, the checks and the development server. [scripts/README.md](scripts/README.md) explains each |
+| `scripts/` | What runs after a build or beside it: the preview pictures, the checks, a server like the host's. [scripts/README.md](scripts/README.md) explains each |
 | `tests/` | `unit`, `built` (over `dist/`), `e2e` (three browsers), `looks` (pictures) and `apps` (the stores) |
 | `project/` | How to write a page, the decisions, the dependencies and what is open |
 
@@ -32,11 +33,11 @@ bun run dev        # the site on http://localhost:4200, made again as you write
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | Serves the site and rebuilds what you change |
-| `bun run check [path]` | Compiles the examples, and checks links, prose, figures and structure |
+| `bun run dev` | `thane dev`: serves the site and rebuilds what you change |
+| `bun run check [path]` | `thane check`, which has the links and the components in the texts, and then what only this site asks for: prose, figures, a page for each export |
 | `bun run typecheck` | Checks the types of the app, the scripts, the tests and the playground |
 | `bun run test` | The unit tests |
-| `bun run build` | Builds the site into `dist/` |
+| `bun run build` | `thane build --prod --prerender` into `dist/`, then the preview pictures and the rules for the host |
 | `bun run gates` | Checks what was built: head tags, images, links, sizes, text without scripts |
 | `bun run test:built` | Tests over `dist/`: what the search finds, and that every example builds in the playground |
 | `bun run test:e2e` | The browser tests, against `dist/`. `--project=chrome` runs one browser |
@@ -59,6 +60,18 @@ bun add --exact thane@latest
 bun run refresh:thane
 bun run check          # names every page and example that the new version no longer agrees with
 ```
+
+## A faster build
+
+The build opens each page in a browser. With an ordinary Chrome that takes a few minutes, and with one that has no windows
+about one. Playwright installs it, and `THANE_BROWSER` tells the build where it is:
+
+```sh
+bun run playwright install --only-shell chromium
+export THANE_BROWSER="$(find ~/.cache/ms-playwright -type f -name chrome-headless-shell | head -1)"
+```
+
+On Windows it is a `chrome-headless-shell.exe` under `%LOCALAPPDATA%\ms-playwright`.
 
 ## How a shared link looks
 
@@ -102,9 +115,8 @@ A push to `master` deploys. GitHub builds the site and runs all checks, and the 
 check that fails leaves the live site as it is. **Actions**, **CI** and **Run workflow** on GitHub does the same without a
 push.
 
-The build keeps what it made for the next one, so a changed text is live within a few minutes. A change that is on every
-page, such as the app's code, its styles or a new page in the navigation, has all pages opened again and takes a little
-longer. A new Thane compiles every example again as well.
+The build keeps the examples and pictures it made for the next one, so a changed text is live within a few minutes. A new
+Thane compiles every example again, which takes a little longer.
 
 Once, before the first time:
 

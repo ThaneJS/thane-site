@@ -45,13 +45,17 @@ for (const { file, description, learned, body } of site.tutorial.flatMap(({ step
   for (const { text } of checkProse([description, learned, body].join('\n\n'), file, { own: true }))
     problems.push(`${file}: ${text}`);
 
+/** What runs where the app is built, and not in it: the examples of these are read */
+const AT_THE_BUILD = ['thane/build', 'thane/check'];
 // What Thane exports has a page, and an example that runs uses it
 const running = [...site.examples.values()]
   .filter(({ meta }) => meta.kind !== 'static')
   .map((example) => Object.values(example.sides.at(-1)!.files).join('\n'));
-for (const { name, path } of site.api) {
-  if (!site.pages.has(path)) problems.push(`Thane exports ${name}, and there is no page ${path}`);
+for (const { name, path, module, kind } of site.api) {
+  if (!site.pages.has(path.split('#')[0]!)) problems.push(`Thane exports ${name}, and there is no page ${path}`);
   const used = new RegExp(`(?<![\\w$])${name}(?![\\w$])`);
+  // A type that is described with its function is used by no name
+  if (AT_THE_BUILD.includes(module) || (path.includes('#') && kind === 'type')) continue;
   if (!running.some((code) => used.test(code)))
     problems.push(`Thane exports ${name}, and no example that runs uses it`);
 }

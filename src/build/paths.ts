@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 /** The site's folder, with forward slashes */
@@ -12,8 +12,6 @@ export const THANE_CLI = `${THANE}/dist/compiler/cli/thane.js`;
 export const WORK = `${SITE}/.cache`;
 /** What a build keeps for the next one, by the hash of what it was made from */
 export const CACHE = `${WORK}/cache`;
-/** The folder that is copied to the root of the output. `bun run dev` has its own: a build beside it takes nothing away */
-export const PUBLIC = `${WORK}/${/[\\/]dev\.ts$/.test(Bun.main) ? 'public' : 'dist-public'}`;
 export const DIST = `${SITE}/dist`;
 
 export const thanePackage: { name: string; version: string; description: string } = JSON.parse(
@@ -23,24 +21,12 @@ export const thanePackage: { name: string; version: string; description: string 
 export const read = (file: string): string => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 export const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
 
-const written = new Set<string>();
-
 /** Writes a file, unless it holds this already: a watcher sees no change where there is none */
 export const write = (file: string, content: string | Uint8Array): void => {
-  written.add(resolve(file));
   const bytes = Buffer.from(content);
   if (statSync(file, { throwIfNoEntry: false })?.size === bytes.length && readFileSync(file).equals(bytes)) return;
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, bytes);
-};
-
-/**
- * Takes the files out of a folder that this run did not write: those of a page that is gone. It is done last, and the
- * folder is not emptied first, as `bun run dev` serves it meanwhile.
- */
-export const removeOthers = (folder: string): void => {
-  for (const file of new Bun.Glob('**/*').scanSync({ cwd: folder, absolute: true, dot: true }))
-    if (!written.has(resolve(file))) rmSync(file);
 };
 
 export const hash = (...parts: (string | Uint8Array)[]): string => {

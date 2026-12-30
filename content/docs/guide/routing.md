@@ -6,7 +6,7 @@ group: Pages
 order: 180
 status: built-in
 since: 0.2.0
-checked: 2026-12-27
+checked: 2026-12-30
 errors: [THANE437, THANE409]
 keywords: [router, navigation, URL parameters, query string, useParams, loader, 404]
 comingFrom:
@@ -42,10 +42,14 @@ All addresses stand in one object, the argument of `defineRoutes()`. Each key is
 | --- | --- |
 | `'/about'` | At that address |
 | `'/teas/:id'` | At `/teas/` and one more part, whatever it is |
+| `'/docs/*'` | At `/docs` and every address below it that no other route has |
+| `'/*'` | At every address that no other route has, for a page with a load. See [One route for a folder](#folders) |
 | `'notFound'` | At every other address. It has to be there |
 | `'error'` | When a page could not be loaded or shown |
 
 An exact path is tried before those with parameters. `/teas/new` therefore finds its own page, although `/teas/:id` would match too.
+
+The nearest folder comes last.
 
 A route may hold the component itself, or a function that imports it. With the function the page's code is a file of its own, which is fetched when someone goes there. [Code splitting](/docs/guide/performance#code-splitting) has more on that.
 
@@ -77,6 +81,12 @@ Follow **A bad link**: it asks for `sort=colour`, which is not a choice, and the
 A page that reads its address is made with `definePage()`, whose first argument is its pattern. From the pattern comes the type: `route.params.from` is a string, already decoded. In `route.path` you have the address as the browser writes it. Open the ferry to Göteborg to see the two side by side.
 
 A new parameter or a new query mounts the page again, with a fresh setup. For a filter that changes while someone types, that is too much, and [Filters in the address](/docs/recipes/filters-in-the-url) shows the other way.
+
+### One route for a folder {#folders}
+
+A key that ends in `/*` takes all addresses below it, however many parts they have. The rest of the address is `route.params['*']`: `guide/signals` at `/docs/guide/signals`, and empty at `/docs`. A link to such a page is made like the others, `href('/docs/*', { '*': 'guide/signals' })`.
+
+It is made for pages that something else lists, such as [texts in Markdown](/docs/guide/markdown). `/*` alone needs a page with a load, because only the load can tell that there is nothing at an address. It returns `null` then, and the `notFound` page shows.
 
 ## Load a page before it shows {#page-loads}
 
@@ -133,7 +143,7 @@ For an address on the same host that something else answers, add `rel="external"
 ## Limits {#limits}
 
 - **Routes do not nest.** There is one outlet and one table. A layout that several pages share is a component that each of them calls: see [Nested layouts](/docs/recipes/nested-layouts).
-- **There is no wildcard.** A parameter is one part of a path, and a first part cannot be a parameter, so `/:user` is refused.
+- **A first part cannot be a parameter,** so `/:user` is refused. `/*` takes such addresses, with a load that knows which users there are. A `*` stands at the end of a path and nowhere else.
 - **The app has to be at the root of its host.** The build's `--base` changes the addresses of the scripts only. The router still compares the whole path. See [Base path](/docs/recipes/base-path).
 - **The focus stays where it was** after a navigation. A page that should be read out from its heading [moves the focus itself](/docs/recipes/manage-focus).
 - **A host has to send the app for every address.** What that means for a static host is in [Fallback pages](/docs/recipes/fallback-pages).

@@ -6,7 +6,7 @@ group: Head and SEO
 order: 900
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [og:image, open graph, twitter card, social preview, meta tags, sharing]
 comingFrom:
   react: "`<meta property=\"og:image\">` in a component in React 19, or `generateMetadata` in Next.js."
@@ -33,14 +33,15 @@ Paste a link into a chat, and a card appears with a picture and two lines of tex
 
 ## What the card reader sees {#what-the-card-reader-sees}
 
-Most of these programs read the HTML and run no script. That divides your pages in two:
+Most of these programs read the HTML and run no script. So it depends on what the build knew:
 
 | Page | In its HTML |
 | --- | --- |
 | A route without a parameter, such as `/about` | Its own title, text and picture. `thane build --prod` writes a file for each |
-| `/teas/assam`, on the route `/teas/:id` | Those of the page your host sends for unknown addresses, usually the home page |
+| `/teas/assam`, when [`src/build.ts`](/docs/guide/build-file#pages) names it | Its own, from a build with `--prerender`. Without it, what the route table says |
+| `/teas/assam`, when nothing names it | Those of the page your host sends for unknown addresses, usually the home page |
 
-For the second kind the browser sets the tags too late. If such pages are shared a lot, a [server that fills in the head](/docs/recipes/server-rendering#fill-in-the-head) is the way. A few known ones can be routes with their address written out.
+For the last kind the browser sets the tags too late. If your build cannot know such pages, a [server that fills in the head](/docs/recipes/server-rendering#fill-in-the-head) is the way.
 
 ## Variations {#variations}
 

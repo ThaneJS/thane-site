@@ -19,6 +19,7 @@ const PLACES: Record<string, string> = {
   'state-management.md': '/docs/guide/shared-state',
   'api-reference.md': '/docs/reference/api',
   'cli.md': '/docs/reference/cli',
+  'markdown.md': '/docs/guide/markdown',
   'comparison.md': '/compare',
   'compiler.md': '/docs/concepts/how-the-compiler-works',
   'known-limitations.md': '/docs/concepts/known-limitations',

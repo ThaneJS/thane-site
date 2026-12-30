@@ -1,0 +1,15 @@
+{
+  "title": "A value in neither quotes nor braces",
+  "summary": "A component in a text gets a number that is written as in plain HTML.",
+  "code": "THANE443",
+  "frame": true,
+  "height": 150,
+  "files": [
+    "content/index.md",
+    "components/TideClock.ts",
+    "pages/Article.ts",
+    "routes.ts",
+    "pages/NotFound.ts",
+    "main.ts"
+  ]
+}

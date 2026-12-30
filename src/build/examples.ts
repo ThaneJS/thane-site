@@ -75,6 +75,15 @@ export interface Example {
   key: string;
 }
 
+/** Where a file of an example is in its project: beside its code, but for the texts of an app */
+export const inProject = (files: Files): Files =>
+  Object.fromEntries(
+    Object.entries(files).map(([name, text]) => [name.startsWith('content/') ? name : `src/${name}`, text]),
+  );
+/** An app with texts is built by the CLI alone: the compiler of the playground reads no `content/` folder */
+export const hasTexts = ({ sides }: Example): boolean =>
+  sides.some(({ files }) => Object.keys(files).some((name) => name.startsWith('content/') || name === 'build.ts'));
+
 export const SNIPPETS = `${SITE}/data/examples/snippets`;
 const TSCONFIG = '{\n  "extends": "thane/tsconfig.json"\n}\n';
 /**
@@ -177,6 +186,7 @@ const projectFolder = (name: string, files: Files): string => {
   const folder = `${WORK}/projects/${name}`;
   rmSync(`${folder}/src`, { recursive: true, force: true });
   rmSync(`${folder}/dist`, { recursive: true, force: true });
+  rmSync(`${folder}/content`, { recursive: true, force: true });
   for (const [file, text] of Object.entries(files)) {
     const path = `${folder}/${file}`;
     mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true });
@@ -218,7 +228,7 @@ const parseDiagnostics = (out: string): CompileDiagnostic[] =>
 
 /** Builds one side of an example with the CLI, or checks it when it is there to fail */
 const makeSide = async (id: string, side: string, files: Files, meta: ExampleMeta, runs: boolean): Promise<Side> => {
-  const sources = Object.fromEntries(Object.entries(files).map(([name, text]) => [`src/${name}`, text]));
+  const sources = inProject(files);
   const entry =
     files['main.ts'] ??
     (runs
@@ -426,7 +436,7 @@ export const loadExample = async (id: string): Promise<Example> => {
 /** The project a reader opens in the playground or downloads: the last side, which is the one that works */
 export const projectOf = (example: Example): Files => {
   const side = example.meta.kind === 'compare' ? example.sides[0]! : example.sides.at(-1)!;
-  const files = Object.fromEntries(Object.entries(side.files).map(([name, text]) => [`src/${name}`, text]));
+  const files = inProject(side.files);
   // Files that are only read, such as a store by itself or a page without its routes, have nothing to mount
   const texts = Object.values(side.files);
   const read = example.meta.kind === 'static' && texts.some((text) => text.includes('definePage('));

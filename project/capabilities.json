@@ -496,6 +496,14 @@
     "api": ["setMeta", "metaName", "metaProperty", "linkTag"]
   },
   {
+    "id": "sitemap",
+    "group": "Head and SEO",
+    "name": "Sitemap and robots.txt",
+    "status": "built-in",
+    "page": "/docs/guide/head-and-seo#sitemap",
+    "api": []
+  },
+  {
     "id": "scoped-and-global-styles",
     "group": "Styling",
     "name": "Scoped and global styles",
@@ -606,6 +614,70 @@
     "status": "built-in",
     "page": "/docs/guide/prerendering",
     "api": []
+  },
+  {
+    "id": "pages-for-parameters",
+    "group": "Rendering modes",
+    "name": "Pages for routes with parameters",
+    "status": "built-in",
+    "page": "/docs/guide/build-file#pages",
+    "api": ["defineBuild"]
+  },
+  {
+    "id": "markdown-texts",
+    "group": "Texts",
+    "name": "Pages written in Markdown",
+    "status": "built-in",
+    "page": "/docs/guide/markdown",
+    "api": ["loadArticle"]
+  },
+  {
+    "id": "components-in-markdown",
+    "group": "Texts",
+    "name": "Components in Markdown",
+    "status": "built-in",
+    "page": "/docs/guide/markdown#components",
+    "api": ["loadArticle"]
+  },
+  {
+    "id": "lists-of-texts",
+    "group": "Texts",
+    "name": "Lists of texts, for a blog or a menu",
+    "status": "built-in",
+    "page": "/docs/reference/list-articles",
+    "api": ["listArticles"]
+  },
+  {
+    "id": "checked-links-in-texts",
+    "group": "Texts",
+    "name": "Checked links in texts",
+    "status": "built-in",
+    "page": "/docs/guide/markdown#checks",
+    "api": []
+  },
+  {
+    "id": "markdown-copies",
+    "group": "Texts",
+    "name": "Markdown copies and llms.txt for agents",
+    "status": "built-in",
+    "page": "/docs/guide/markdown#readers",
+    "api": []
+  },
+  {
+    "id": "feed",
+    "group": "Texts",
+    "name": "An RSS feed",
+    "status": "built-in",
+    "page": "/docs/guide/markdown#readers",
+    "api": []
+  },
+  {
+    "id": "texts-made-by-code",
+    "group": "Texts",
+    "name": "Texts and files made by code",
+    "status": "built-in",
+    "page": "/docs/guide/build-file",
+    "api": ["defineBuild", "filesIn"]
   },
   {
     "id": "server-rendering",
@@ -878,6 +950,14 @@
     "status": "built-in",
     "page": "/docs/recipes/linting-and-formatting",
     "api": []
+  },
+  {
+    "id": "check-from-code",
+    "group": "Tooling",
+    "name": "Check code from a program",
+    "status": "built-in",
+    "page": "/docs/reference/check-files",
+    "api": ["checkFiles"]
   },
   {
     "id": "building",

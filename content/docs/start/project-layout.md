@@ -2,7 +2,7 @@
 title: Project layout
 description: What each file of a new Thane project is for, which names and places matter to the build, and a layout that holds as an app grows.
 order: 50
-checked: 2026-12-27
+checked: 2026-12-30
 related: [/docs/start/installation, /docs/guide/shared-state, /docs/reference/configuration, /docs/recipes/static-assets]
 ---
 
@@ -29,7 +29,7 @@ You will delete the contents of `src/app/` on your first day. The shape is what 
 
 ## What the build looks for {#what-the-build-looks-for}
 
-Four places have a meaning, and [the configuration](/docs/reference/configuration) can move each of them.
+Four places have a meaning that [the configuration](/docs/reference/configuration) can move, and two have a fixed one. The last two are there only when you need them.
 
 | Path | What it is | Option |
 | --- | --- | --- |
@@ -37,6 +37,8 @@ Four places have a meaning, and [the configuration](/docs/reference/configuratio
 | `index.html` | The page the script is added to | `html` |
 | `public/` | Copied to the root of the site: `robots.txt`, `favicon.ico` | `publicDir` |
 | `src/assets/` | Images and fonts, copied to `assets` in the output | `assetsDir` |
+| `content/` | [Texts in Markdown](/docs/guide/markdown), each a page | |
+| `src/build.ts` | [What else a build writes](/docs/guide/build-file): pages, texts and files made by code | |
 
 A JSON file can lie anywhere in `src/`. Import it, as in `import teas from './teas.json'`, and it becomes part of the script, with its types. [Static files](/docs/recipes/static-assets#data-in-the-bundle) says when to load it instead.
 

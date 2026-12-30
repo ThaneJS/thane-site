@@ -1,0 +1,5 @@
+[
+  { "slug": "valley", "name": "Valley", "height": 1020, "lifts": ["Red gondola"] },
+  { "slug": "saddle", "name": "Saddle", "height": 1890, "lifts": ["Red gondola", "Chair 4", "T-bar"] },
+  { "slug": "summit", "name": "Summit", "height": 2640, "lifts": ["Chair 4"] }
+]

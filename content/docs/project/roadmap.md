@@ -48,6 +48,6 @@ These are decisions, with reasons, and asking again does not change them:
 
 ## Before 1.0 {#before-1}
 
-Thane is at 0.2. Names and forms may still change, and [versioning](/docs/project/versioning) says how that is announced. What has to be true before a 1.0 is not written down anywhere yet.
+The version is below 1.0. Names and forms may still change, and [versioning](/docs/project/versioning) says how that is announced. What has to be true before a 1.0 is not written down anywhere yet.
 
 Missing something that is not on this page? The [issue tracker](https://github.com/thanejs/thane/issues) is where to say so, with the app you wanted to write.

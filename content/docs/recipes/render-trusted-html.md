@@ -6,7 +6,7 @@ group: Templates
 order: 300
 status: pattern
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [innerHTML, dangerouslySetInnerHTML, v-html, "@html", sanitise, sanitize, DOMPurify, XSS, Markdown, CMS, rich text]
 comingFrom:
   react: "`dangerouslySetInnerHTML={{ __html }}`, after a sanitiser."
@@ -60,7 +60,7 @@ An icon, a logo or a paragraph of terms is known when the app is built. Make it 
 
 ### Markdown {#markdown}
 
-Most Markdown parsers let HTML through, and their output is a string of markup like any other. Parse first, and clean what the parser gives. Markdown that ships with the app can be turned into HTML before the build instead, by a script of your own.
+Most Markdown parsers let HTML through, and their output is a string of markup like any other. Parse first, and clean what the parser gives. Markdown that ships with the app needs none of this: a file in `content/` is [a page](/docs/guide/markdown), and the build makes the HTML.
 
 ## Pitfalls {#pitfalls}
 

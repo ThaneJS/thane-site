@@ -1,9 +1,9 @@
 /** The files the site's search reads: all pages with their headings and words first, and their texts after them */
 import { FRAMEWORK_NAMES, type Framework } from '../../site.config.js';
-import type { SearchIndex, SearchPage, SearchTexts } from '../../src/app/models/Search.js';
-import { DIST, readJson } from '../../src/build/paths.js';
-import type { Site } from '../../src/build/site.js';
-import { kindOf } from '../../src/build/texts.js';
+import type { SearchIndex, SearchPage, SearchTexts } from '../app/models/Search.js';
+import { fileOf } from './content.js';
+import type { Site } from './site.js';
+import { kindOf } from './texts.js';
 
 const KIND_NAMES: Record<string, string> = {
   start: 'Start',
@@ -22,25 +22,14 @@ const KIND_NAMES: Record<string, string> = {
   learn: 'Tutorial',
 };
 
-/** A text as Thane's build writes it for the app */
-interface Written {
-  headings: { id: string; text: string; level: number }[];
-  body: Body;
-}
-interface Body {
-  html: string;
-  parts?: [component: string, props: Record<string, unknown>, children?: Body][];
-}
-
-const plain = (html: string): string =>
-  html
-    .replace(/<(pre|figure)\b[\s\S]*?<\/\1>/g, ' ')
+/** The words of a piece of Markdown */
+const plain = (text: string): string =>
+  text
     .replace(/<[^>]+>/g, ' ')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&amp;', '&')
+    .replace(/!?\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*(?:[-*+]|\d+\.|>(?: \[!\w+\])?)\s|^[\s|:-]+$/gm, ' ')
+    .replace(/`+|\*\*/g, '')
+    .replaceAll('|', ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -48,17 +37,34 @@ const plain = (html: string): string =>
 const clip = (text: string, most: number): string =>
   text.length <= most ? text : text.slice(0, text.lastIndexOf(' ', most));
 
-/** What stands under each heading, and before the first */
-const sectionsOf = ({ body }: Written): [id: string, text: string][] =>
-  body.html
-    .split(/(?=<h[23]\b)/)
-    .map((part): [string, string] => {
-      const [heading = '', id = ''] = /^<h[23][^>]*\sid="([^"]+)"[\s\S]*?<\/h[23]>/.exec(part) ?? [];
-      return [id, clip(plain(part.slice(heading.length)), 420)];
-    })
-    .filter(([, text]) => text.length > 0);
+interface Section {
+  id: string;
+  title: string;
+  level: number;
+  text: string;
+}
+/** A text by its headings, which each have an id of their own: `## Read a value {#reading}` */
+const sectionsOf = (markdown: string): Section[] =>
+  markdown
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/^ *(`{3,}|~{3,})[^]*?^ *\1 *$/gm, '')
+    .split(/^(?=#{2,4} )/m)
+    .map((part) => {
+      const [heading = '', signs = '', title = '', id = ''] =
+        /^(#{2,4}) (.*?) *(?:\{#([\w.-]+)\})? *$/m.exec(part) ?? [];
+      const isHeading = part.startsWith('#');
+      return {
+        id: isHeading ? id : '',
+        title: isHeading ? plain(title) : '',
+        level: isHeading ? signs.length : 1,
+        text: clip(plain(isHeading ? part.slice(heading.length) : part), 420),
+      };
+    });
 
-export const searchFiles = ({ pages: all, examples, api }: Site): { index: SearchIndex; texts: SearchTexts } => {
+export const searchFiles = (
+  { pages: all, examples, api }: Site,
+  written: Record<string, string>,
+): { index: SearchIndex; texts: SearchTexts } => {
   const kinds = Object.values(KIND_NAMES);
   const pages: SearchPage[] = [];
   const texts: SearchTexts = [];
@@ -73,14 +79,14 @@ export const searchFiles = ({ pages: all, examples, api }: Site): { index: Searc
   for (const page of all.values()) {
     const { path, front } = page;
     if (front.robots?.includes('noindex')) continue;
-    const written = readJson<Written>(`${DIST}/content/pages/${path === '/' ? 'index' : path.slice(1)}.json`);
+    const sections = sectionsOf(written[fileOf(page)]!);
     const kind = path.startsWith('/docs/start') ? 'start' : path.startsWith('/learn') ? 'learn' : kindOf(page);
     const code = /^\/errors\/(thane\d+)$/.exec(path)?.[1]?.toUpperCase();
     const words = [
       ...(front.keywords ?? []),
       ...(front.errors ?? []),
       ...(code ? [messages.get(code) ?? ''] : []),
-      ...api.filter((one) => one.path === path).map((one) => `${one.name} ${one.module}`),
+      ...api.filter((one) => one.path.split('#')[0] === path).map((one) => `${one.name} ${one.module}`),
     ];
     const at =
       pages.push({
@@ -89,10 +95,14 @@ export const searchFiles = ({ pages: all, examples, api }: Site): { index: Searc
         k: kinds.indexOf(KIND_NAMES[kind] ?? 'Page'),
         d: front.description,
         ...(words.length > 0 ? { w: words.join(' ') } : {}),
-        s: written.headings.filter(({ level }) => level < 4).map(({ id, text }) => [id, text]),
+        s: sections.filter(({ level }) => level === 2 || level === 3).map(({ id, title }) => [id, title]),
       }) - 1;
     // The snippets' pages repeat what the page that shows them says
-    texts.push(path.startsWith('/examples/snippets/') ? [] : sectionsOf(written));
+    texts.push(
+      path.startsWith('/examples/snippets/')
+        ? []
+        : sections.filter(({ level, text }) => level < 4 && text).map(({ id, text }) => [id, text]),
+    );
 
     // The pages that explain come before the ones that only show
     const place = ['guide', 'reference', 'recipe'].indexOf(kindOf(page));

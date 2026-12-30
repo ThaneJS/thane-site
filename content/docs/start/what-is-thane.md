@@ -3,7 +3,7 @@ title: What Thane is
 heading: What is Thane?
 description: Thane is a TypeScript framework for apps that run in the browser. Its build refuses code whose page would not follow its state.
 order: 10
-checked: 2026-12-27
+checked: 2026-12-30
 related: [/docs/start/quick-start, /docs/start/tour, /compare, /docs/concepts/known-limitations]
 ---
 
@@ -50,6 +50,7 @@ The build reads code, so it cannot find everything. A few mistakes show only in 
 | Styles that are scoped to their component | [Styling](/docs/guide/styling) |
 | A development server, a production build and a checker | [The command line](/docs/reference/cli) |
 | Pages written as HTML at build time | [Prerendering](/docs/guide/prerendering) |
+| Markdown files as pages, with a feed and copies for agents | [Texts in Markdown](/docs/guide/markdown) |
 
 An app that never loads data does not download the code for it, and the same goes for the router.
 

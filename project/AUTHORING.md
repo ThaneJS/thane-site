@@ -14,7 +14,7 @@ How a page and an example are made, and what they are held to. `bun run check <p
 | Thane itself, in the version the site documents | `node_modules/thane/`: its `AGENTS.md`, and the types in `dist/runtime/` |
 
 What Thane does is decided by its repository. Read `node_modules/thane/AGENTS.md` before you write any Thane code, and
-the file of [its docs](https://github.com/thanejs/thane/tree/0.5.0/docs) that covers your page before you write its text. Where Thane's docs already have good
+the file of [its docs](https://github.com/thanejs/thane/tree/0.6.0/docs) that covers your page before you write its text. Where Thane's docs already have good
 wording for something, keep it.
 
 ## A page
@@ -41,7 +41,7 @@ related: [/docs/guide/events, /docs/guide/effects]
 
 First paragraph.
 
-::live debounce-an-input
+<Example id="debounce-an-input" />
 
 ## The timer {#the-timer}
 ```
@@ -69,27 +69,26 @@ First paragraph.
 | --- | --- |
 | Guide | What this is for, in one paragraph. A live example. The idea in steps, each with an example. `## Common mistakes {#common-mistakes}`, with an error example or two. `## Limits {#limits}`. |
 | Recipe | The goal, in one or two sentences. The finished result running. `## How it works {#how-it-works}`, in steps. `## Variations {#variations}`. `## Pitfalls {#pitfalls}`. `## Accessibility {#accessibility}`, when it has a part on screen. |
-| API reference | `::signature name`. One paragraph. `## Parameters {#parameters}` and `## Returns {#returns}`, as tables or a line. `## Example {#example}`. `## Usage {#usage}`, two to four real scenarios as `###`. `## Caveats {#caveats}`. `## Common mistakes {#common-mistakes}`, with their codes. |
+| API reference | `<Signature of="name" />`. One paragraph. `## Parameters {#parameters}` and `## Returns {#returns}`, as tables or a line. `## Example {#example}`. `## Usage {#usage}`, two to four real scenarios as `###`. `## Caveats {#caveats}`. `## Common mistakes {#common-mistakes}`, with their codes. |
 | Explanation | The question. The short answer. The reasoning. Trade-offs, and what was given up. |
-| Migration | A table of their terms and Thane's. The same component in both (`::compare`). What works differently. What has no equivalent. A checklist for a real app. |
+| Migration | A table of their terms and Thane's. The same component in both (an `<Example>` of a comparison). What works differently. What has no equivalent. A checklist for a real app. |
 
-### Directives
+### Tags
 
-Each is a line of its own, with a blank line before and after.
+A page is a text of Thane, so everything of [Texts in Markdown](https://thanejs.dev/docs/guide/markdown) works in it, and any
+component of the app can stand in it. These short tags are filled in by the build (`src/build/tags.ts`). Each is a line of its
+own, with a blank line before and after.
 
 | Line | What it puts there |
 | --- | --- |
-| `::live <id>` | An example that runs, with its code. `lines=wrapped` wraps its long lines from the start, for a narrow place |
-| `::error <id>` | Code the build refuses, what the build prints, and the fix |
-| `::change <id>` | Before and after, with the lines that differ marked, both running |
-| `::compare <id>` | The same thing in Thane and in other frameworks |
-| `::static <id>` | The files of an example without its result |
-| `::compiled <id>` | A component beside what the build makes of it |
-| `::signature <export>` | The signature of an export, and the link to its source |
-| `::chart <id>`, `::stat <id>` | A chart or a figure of `data/figures/` |
-| `::note Title`, `::warning Title` … `::end` | A callout. Rarely |
-| `::details Title` … `::end` | A fold, for background or for other ways to do it |
-| `::prompt what="…" details="…"` | A prompt for a coding agent, with a copy button |
+| `<Example id="…" />` | An example of `data/examples/snippets/`, as what it is: one that runs, one the build refuses with what it prints, a change, or a comparison. `codeOnly` shows its files alone, and `wrapped` wraps its long lines from the start |
+| `<Compiled id="…" />` | A component beside what the build makes of it |
+| `<Signature of="signal" />` | The signature of an export, and the link to its source |
+| `<Chart id="…" />`, `<Stat id="…" />` | A chart or a figure of `data/figures/` |
+| `<CopyPrompt what="…" details="…" />` | A prompt for a coding agent, with a copy button |
+| `<FromDocs file="…" section="…" />` | A section of Thane's own docs |
+
+A note is Markdown: a quote that starts with `> [!NOTE]` or `> [!WARNING]`. Rarely.
 
 `{app-size/counter.react}` in text puts in the figure of that record. Never type a measured number.
 
@@ -98,8 +97,8 @@ Each is a line of its own, with a blank line before and after.
 - `sh` for commands that are the same everywhere, and `pm` for commands of a package manager. In `pm` write `install`,
   `add thane`, `add-dev bun@1.5.0`, `run dev`, `dlx thane init my-app`, `exec thane check`, and the page has it for Bun,
   npm, pnpm and Yarn.
-- `json`, `html`, `css`, `text`, `diff` and `nginx` are for files that are not run. `file=name` gives the title:
-  ```` ```json file=package.json ````.
+- `json`, `html`, `css`, `text`, `diff` and `nginx` are for files that are not run. `title="name"` gives the title:
+  ```` ```json title="package.json" ````.
 - `ts` code is an example, so that it is compiled. A fence with `ts` needs `unchecked="the reason"`, and the reason has
   to be a good one: a type that cannot stand alone, code for another tool. The target is none.
 
@@ -128,6 +127,8 @@ Each is a line of its own, with a blank line before and after.
   the result has before it is there, in pixels.
 - **`frame: true`** is for an example with routes, or one that changes the whole page. It has a `main.ts` of its own that
   mounts it, and runs in a frame at an address of its own. `data/examples/snippets/routing` is one.
+  An app with texts has them in `content/` beside its `main.ts`, and always runs in a frame: `markdown` is one. The playground
+  reads no texts, so such an example has no button to open it there.
 - **`run: "click"`** is for one that is heavy.
 - **Files are named** `components/ProductCard.ts`, `stores/Basket.ts`, `pages/Teas.ts`, `routes.ts`, as in an app: a name
   in PascalCase, in the folder of its kind.
@@ -209,5 +210,5 @@ published, also when the heading is. Links inside the site are addresses: `/docs
 
 Optional front matter: `open` (the file that is open first), `challenge: true` (a task without instructions line by line),
 and `startFails: THANE414` when the reader meets a build error on purpose. A step's text has no headings and no
-directives. Code in it goes in a `ts` fence with `unchecked="a part of the answer"`. `bun run check tutorial` builds
+tags. Code in it goes in a `ts` fence with `unchecked="a part of the answer"`. `bun run check tutorial` builds
 both sides of every step.

@@ -1,7 +1,7 @@
 import { effect, signal } from 'thane';
 
 /**
- * What a visitor chose, kept on their device. `src/preferences.inline.js` puts it on `<html>` before the first paint,
+ * What a visitor chose, kept on their device. The script in `index.html` puts it on `<html>` before the first paint,
  * and the stylesheet reads it from there, so a page never shows one choice and then the other.
  */
 

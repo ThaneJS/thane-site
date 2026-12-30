@@ -6,7 +6,7 @@ group: Head and SEO
 order: 910
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [JSON-LD, schema.org, rich results, rich snippets, microdata]
 comingFrom:
   react: "A `<script type=\"application/ld+json\">` with `dangerouslySetInnerHTML`."
@@ -37,7 +37,7 @@ The example shows the tag as it stands in the head. Your page has no need for th
 
 ### In the HTML itself {#in-the-html}
 
-For a route without parameters, a production build writes the data into the page's file, as long as it can read the object from the source. A page whose data is loaded gets it in the browser. Search engines that run scripts find it there, somewhat later. Others may not.
+For a route without parameters, a production build writes the data into the page's file, as long as it can read the object from the source. A page whose data is loaded gets it in the browser, or from a build with [`--prerender`](/docs/guide/prerendering) if that data is a file of the site. Search engines that run scripts find it there, somewhat later. Others may not.
 
 ## Pitfalls {#pitfalls}
 

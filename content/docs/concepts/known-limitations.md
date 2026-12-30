@@ -2,7 +2,7 @@
 title: Known limitations
 description: What Thane does not have, does not allow or does not report, grouped by what you are trying to do.
 order: 60
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [not supported, SSR, streaming, context, Shadow DOM, Suspense, missing features, constraints]
 related:
   - /docs/concepts/design-decisions
@@ -15,7 +15,7 @@ This page is for the hour before you choose Thane, and for the day something wil
 
 ## Rendering {#rendering}
 
-**No server rendering.** Thane renders nothing for a request: no streaming, no server functions, no hydration. A build can write each page with the content it shows, which covers pages that are the same for everyone. A route with a parameter gets no file of its own. See [prerendering](/docs/guide/prerendering) and [server rendering](/docs/recipes/server-rendering).
+**No server rendering.** Thane renders nothing for a request: no streaming, no server functions, no hydration. A build can write each page with the content it shows, which covers pages that are the same for everyone. A route with a parameter gets files when [the build file](/docs/guide/build-file) says which values there are. See [prerendering](/docs/guide/prerendering) and [server rendering](/docs/recipes/server-rendering).
 
 **Light DOM only.** Components have no shadow root. Styles are kept apart by a class, so a parent's rule for `p` reaches the paragraphs inside its children. [Styling](/docs/guide/styling) shows how to write rules that stay at home.
 
@@ -61,7 +61,7 @@ This page is for the hour before you choose Thane, and for the day something wil
 
 ## Routes {#routes}
 
-**No parameter at the root.** `'/:slug'` is refused. Give the pattern a fixed part first: `'/pages/:slug'`.
+**No parameter at the root.** `'/:slug'` is refused. Give the pattern a fixed part first, `'/pages/:slug'`, or use `'/*'` with a page that loads what is at the address.
 
 **One router in a page.** A second `mount()` with routes throws in a development build. Two apps side by side are possible, as long as only one of them has routes: [micro-frontends](/docs/recipes/micro-frontends).
 

@@ -4,9 +4,17 @@ import { THANE_TEXTS, read } from '../paths.js';
 import { fromDocs } from '../repo-docs.js';
 import { site } from '../../../site.config.js';
 
+/** How much of the changelog one page can show. The releases before that are on GitHub */
+const MOST = 50_000;
+
 export const projectPages = (): Page[] => {
   const text = read(`${THANE_TEXTS}/CHANGELOG.md`);
-  const parts = text.split(/^(?=## \[\d)/m).slice(1);
+  const changelog = `${site.repository}/blob/${site.branch}/CHANGELOG.md`;
+  let length = 0;
+  const parts = text
+    .split(/^(?=## \[\d)/m)
+    .slice(1)
+    .filter((part) => (length += part.length) <= MOST);
   const used = new Map<string, number>();
   const body = parts
     .map((part) => {
@@ -39,8 +47,8 @@ export const projectPages = (): Page[] => {
         order: 10,
         related: ['/docs/project/upgrading', '/docs/project/versioning'],
       },
-      body,
-      edit: `${site.repository}/blob/${site.branch}/CHANGELOG.md`,
+      body: length > MOST ? `${body}\n\nWhat changed before that is in [the changelog](${changelog}).\n` : body,
+      edit: changelog,
       file: 'CHANGELOG.md',
       generated: true,
     },

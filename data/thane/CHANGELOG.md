@@ -5,6 +5,59 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-30
+
+A site whose pages are texts needs no tools of its own: Markdown files are pages, checked like code, and a build writes them for readers, crawlers and agents. An app of 0.5 stays as it is, unless a route has a field that no route has.
+
+### Added
+
+- **Texts in Markdown: `thane/content`.** Documentation, a blog or an about page is a Markdown file in `content/`, and its place there is its address. Nothing is installed or configured:
+
+  ```ts
+  // content/docs/first-steps.md is /docs/first-steps
+  import { definePage, html } from 'thane';
+  import { loadArticle } from 'thane/content';
+
+  export const DocPage = definePage('/docs/*', loadArticle, ({ data }) => html`<h1>${data.title}</h1>${data.body}`);
+  ```
+
+  - **For the author**: links and images by the name of their file, code coloured by the build, notes, headings with ids, and the components of the app by their name, `<SalesChart year={2026} />`, with Markdown between their tags. `listArticles('/blog')` lists a folder for a menu or a blog. The fields of the front matter are typed from the texts, and fill the head of the page.
+  - **Checked like code**: a dead link, a missing image or heading, an unknown component, a prop of the wrong type, a text that no route shows, a misspelled field or a block of code without an end fails the build at its line (**THANE440** to **THANE444**).
+  - **For crawlers and agents**: a production build writes each text into its page's HTML, also without `--prerender`, a Markdown copy at the page's address with `.md`, `llms.txt`, `llms-full.txt` and `feed.xml`. The page's head names the copy. With `--prerender` a copy has what the components in the text show, the table of a chart or each panel of its tabs, and pages made of components have one too. `thane dev` and `thane serve` answer `Accept: text/markdown` with it. A page behind `canEnter` or with `noindex` is in none of them, and a file of the app's own takes the place of any.
+
+  - **Made by code too**: `texts` in `src/build.ts` gives texts that no file holds, a page for each release or for each entry of a list, and they are checked, listed and copied like the others.
+
+  The script of an app that does not import it is no byte larger. [Texts in Markdown](docs/markdown.md) has all of it.
+- **`/docs/*`: one route for a whole folder.** It is `/docs` and every address below it that no other route has, and `route.params['*']` is the rest of the address, `guide/signals`, or empty at the folder itself. `href('/docs/*', { '*': 'guide/signals' })` makes a link, and the check of links knows it. An exact route comes first, then one with parameters, then the nearest folder. `/*` is one route for every address that no other route has, for a site whose pages are mostly texts: its page has a load, such as `loadArticle`, and an address it has nothing for shows `notFound`. A `*` anywhere else, and a `/*` that loads nothing, are type errors that say what to write. An app without such a route is no byte larger.
+- **`checkFiles()` of `thane/check`** checks code that is in no project: the examples of a guide, or what a coding agent has just written. `await checkFiles({ 'src/main.ts': code })` gives the same objects as `thane check --json`, in about 50 milliseconds, and with `entries` hundreds of examples in one go. It runs in Bun, and runs none of the code.
+- **`src/build.ts`: pages for routes with parameters, and files made by code.** A build wrote a page for each route without parameters; `/people/:id` had none, as the build cannot know its people. An app now says so in `src/build.ts`, and can write any file there:
+
+  ```ts
+  import { defineBuild, filesIn } from 'thane/build';
+
+  const people = filesIn('data/people/*.json').map(({ text }) => JSON.parse(text) as { id: number });
+
+  export default defineBuild({
+    pages: { '/people/:id': people.map(({ id }) => ({ id })) },
+    files: { '/people.json': JSON.stringify(people) },
+  });
+  ```
+
+  The patterns and their parameters are typed, so a route that is not there, or a value that is missing, is a type error at its line. **A build runs this file, in Bun, on the machine that builds**: it can read files, `fetch` and `await`, and nothing of it is in the app. An app without the file is built as before, and `thane check` checks the file's types, and runs it only when it gives `texts`. The files are written first, so with `--prerender` a page can load its data from them. A page for no route, a value that is no name of a folder, and two writers of one file fail the build and say which. `thane dev` writes the files too, and again when `src/build.ts`, a module it imports or a file that `filesIn()` found changes.
+- **A production build writes `sitemap.xml`** for an app whose route table has a `siteUrl`: every page it wrote, those of `src/build.ts` too, under its canonical address. A page that says `noindex`, one whose `canonical` is another page's or `false`, and a route with `canEnter` or `redirectTo` are left out; with `--prerender` that is read from the page itself, so `setMeta({ robots: 'noindex' })` counts. An app with a `sitemap.xml` of its own, in `public/` or in `src/build.ts`, keeps it. A `robots.txt` that names the sitemap comes with it, unless the app has one.
+- **`document.prerendering` is `true` while `thane build --prerender` has a page open**, as in a browser that loads a page ahead of a visit. An app can leave out what is for a visitor alone, an animation or a map, and a script that counts visits waits by itself. A shadow root that is made with `serializable: true` is in the page's file.
+- **THANE439**: `thane/build` or `thane/check` in a module of the app, which runs in a browser. It built, and failed when the page was opened.
+
+### Fixed
+
+- **A prerendered page has the title and the head tags that the page itself gives.** What `setMeta()` sets, and what a route's `meta` function returns, was right in the browser and missing in the file that `thane build --prerender` writes, so a link preview showed the title of the route table, or none. The build now reads the head from the page it has opened, as it reads the content. An app built with `--prerender` grows by about 50 bytes for it, before compression.
+- **A field that no route has is a type error.** `'/about': { component: AboutPage, title: 'About' }` built, and the title was never shown, as a route's head is in its `meta`. The error says so. The same goes for the names of other routers, such as `canActivate`.
+
+### Changed
+
+- **`thane build --prerender` opens more pages at once**: two for each core of the machine, from 4 to 16. A site of 202 pages takes 21.5 seconds where it took 35 on a machine with 16 cores, and 28 on one with 4; the pages are the same. The time that is left goes into opening windows, which a browser without windows does not: with `THANE_BROWSER` set to a `chrome-headless-shell`, which Chrome publishes for this, the same site takes 7 seconds.
+- **`thane dev` builds a large project again in half the time.** It kept the parsed form of 2,000 source files, so in a project with more of them every file was parsed again at each save, and a lint rule read a file anew for each call in it. In a project of 2,300 files a saved component is on the page after 2.9 seconds where it took 5.7. The build is the same.
+
 ## [0.5.0] - 2026-12-29
 
 Files are named for what they hold, and the folder says what kind of thing that is: `components/Button.ts`, where it was `button.component.ts`. An app keeps the names it has: the build does not look at them. And a prerendered page always has its app's content, or the build says that it has not.

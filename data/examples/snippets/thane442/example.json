@@ -1,0 +1,8 @@
+{
+  "title": "A link to a file with another name",
+  "summary": "One text names the other `sail.md`, and the file is `sails.md`.",
+  "code": "THANE442",
+  "frame": true,
+  "height": 130,
+  "files": ["content/index.md", "content/sails.md", "pages/Article.ts", "routes.ts", "pages/NotFound.ts", "main.ts"]
+}

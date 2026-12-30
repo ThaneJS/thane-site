@@ -1,5 +1,6 @@
 [
   { "from": "/tutorial", "to": "/learn" },
   { "from": "/docs/errors", "to": "/errors" },
-  { "from": "/docs/reference/errors", "to": "/errors" }
+  { "from": "/docs/reference/errors", "to": "/errors" },
+  { "from": "/rss.xml", "to": "/feed.xml" }
 ]

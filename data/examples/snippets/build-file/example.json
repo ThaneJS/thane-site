@@ -1,0 +1,7 @@
+{
+  "title": "Texts made from a file of data",
+  "summary": "A list of stations becomes one page each, with the name, the height and the lifts that go there.",
+  "frame": true,
+  "height": 230,
+  "files": ["build.ts", "content/stations.json", "pages/Stations.ts", "routes.ts", "pages/NotFound.ts", "main.ts"]
+}

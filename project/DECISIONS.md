@@ -73,11 +73,14 @@ has, so code in it cannot read the site's storage, its cookies or its pages. Its
 stand-ins, as such an origin has none. A second domain does the same with less work in the frame, and `PREVIEW_ORIGIN`
 sets it.
 
-## One route for each page
+## Thane makes the pages
 
-Thane prerenders the routes that have no parameters. The build makes one page from each Markdown file, so each has its own
-HTML, head, image and Markdown twin. The app itself has few routes: it loads the page's fragment when a visitor follows a
-link, and starts from the HTML that is there when they arrive.
+Until Thane 0.5 the site had a build of its own around `thane build`: a reader for Markdown, a highlighter, a program that
+opened the pages, and the files for agents. Thane 0.6 does all of that, so the site is an ordinary app now. Its texts are in
+`content/`, one route, `/*`, shows them, and `src/build.ts` adds the pages that code makes.
+
+What stays the site's own is what another site would do in another way: the preview pictures, the headers of its host, the
+search, the playground, and the check of its prose. `scripts/README.md` has the list.
 
 ## Examples are files, not text in a page
 

@@ -2,7 +2,7 @@
 title: Questions people ask
 description: Short answers about what Thane is, whether to use it, what it needs, and how it compares with what you know.
 order: 50
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [FAQ, production ready, is Thane fast, SSR, SEO, Node, Vite, Lit, JSX, licence]
 related:
   - /docs/start/what-is-thane
@@ -55,7 +55,7 @@ For pages that differ by visitor, load the difference in the browser, or choose 
 
 ## Can search engines read an app made with Thane? {#seo}
 
-Yes, when you prerender it. With `thane build --prod --prerender`, each page is an HTML file with its content, title, description and link preview. A crawler needs no JavaScript to read it. Routes with a parameter get no file of their own, and a crawler sees those only if it runs the app.
+Yes, when you prerender it. With `thane build --prod --prerender`, each page is an HTML file with its content, title, description and link preview. A crawler needs no JavaScript to read it. For a route with a parameter, [the build file](/docs/guide/build-file#pages) says which pages there are. A `sitemap.xml` with all of them is written too.
 
 What goes into the head of a page is under [titles and search engines](/docs/guide/head-and-seo).
 

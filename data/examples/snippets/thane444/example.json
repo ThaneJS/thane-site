@@ -1,0 +1,15 @@
+{
+  "title": "A component with another name",
+  "summary": "The text asks for `TideClok`, which no file of the app exports.",
+  "code": "THANE444",
+  "frame": true,
+  "height": 150,
+  "files": [
+    "content/index.md",
+    "components/TideClock.ts",
+    "pages/Article.ts",
+    "routes.ts",
+    "pages/NotFound.ts",
+    "main.ts"
+  ]
+}

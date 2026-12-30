@@ -47,12 +47,19 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      # The browser that opens the pages. The pictures are taken in the machine's own Chrome
+      # The browser that opens the pages: one without windows takes a third of the time. The pictures are taken in the
+      # machine's own Chrome
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: chromium-${{ hashFiles('bun.lock') }}
       - run: bun run playwright install --only-shell chromium
+      # Where that browser is, and the number beside the link to GitHub
+      - run: |
+          echo "THANE_BROWSER=$(find ~/.cache/ms-playwright -type f -name chrome-headless-shell | head -1)" >> "$GITHUB_ENV"
+          echo "THANE_SITE_STARS=$(gh api repos/thanejs/thane --jq .stargazers_count)" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
       # What earlier builds made: this one makes only the examples, pages and pictures that changed
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

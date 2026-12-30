@@ -487,6 +487,81 @@
       "._app-icon"
     ]
   },
+  "THANE439": {
+    "title": "the build file's tools in the app",
+    "description": "filesIn() and checkFiles() work on the machine that builds. A page runs in a browser: use loadArticle(), or fetch a file that src/build.ts writes.",
+    "keywords": [
+      "read files in the browser",
+      "fs is not defined",
+      "node:fs in a component",
+      "import.meta.glob",
+      "getStaticProps",
+      "thane/build",
+      "thane/check"
+    ]
+  },
+  "THANE440": {
+    "title": "a field at the top of a text",
+    "description": "The lines between --- at the top of a Markdown file are YAML. A date is 2026-12-30, a value with a colon needs quotes, and each text has a title.",
+    "keywords": [
+      "front matter",
+      "frontmatter",
+      "YAML",
+      "date format",
+      "missing title",
+      "content collection schema",
+      "markdown metadata"
+    ]
+  },
+  "THANE441": {
+    "title": "a text without a route",
+    "description": "A Markdown file has the address of its place in content/, and no route shows it. Add a route such as /blog/*, or move the file.",
+    "keywords": [
+      "markdown page not found",
+      "content folder",
+      "catch-all route",
+      "two files for one page",
+      "slug",
+      "splat route"
+    ]
+  },
+  "THANE442": {
+    "title": "a link in a text that leads nowhere",
+    "description": "A text links to a file, a heading or an image that is not there. Name the file from the folder of the text: [Signals](./signals.md#effects).",
+    "keywords": [
+      "broken link in markdown",
+      "dead link",
+      "missing image",
+      "anchor not found",
+      "link checker",
+      "heading id"
+    ]
+  },
+  "THANE443": {
+    "title": "Markdown that shows as something else",
+    "description": "A block of code without an end, a component tag that stays open, or a value in neither quotes nor braces. In a text, write hour={14} or port=\"Ostend\".",
+    "keywords": [
+      "MDX syntax error",
+      "unclosed tag",
+      "unclosed code block",
+      "props in markdown",
+      "callout",
+      "admonition",
+      "footnote",
+      "script tag in markdown"
+    ]
+  },
+  "THANE444": {
+    "title": "a component that a text cannot find",
+    "description": "A tag with a capital letter in a text is an exported component of the app. Correct its name, export it, or rename one of two with the same name.",
+    "keywords": [
+      "component in markdown",
+      "MDX component not defined",
+      "unknown component",
+      "register component",
+      "mdx-components"
+    ]
+  },
   "THANE006": {
     "title": "an attribute of another framework",
     "description": "className, onClick, v-if and :src do nothing in a template, which is HTML. Write class, @click=${…}, when() and src=${…}.",

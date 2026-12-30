@@ -3,7 +3,7 @@ import type { CodeFile, CodeSide, CodeWindowData } from '../app/models/Code.js';
 import { FRAMEWORK_NAMES } from '../../site.config.js';
 import { compiledOutput } from './compiled.js';
 import { changedLines } from './diff.js';
-import type { Example, Side } from './examples.js';
+import { hasTexts, type Example, type Side } from './examples.js';
 import { component, fence, languageOfFile } from './markdown.js';
 import { hash } from './paths.js';
 
@@ -87,7 +87,7 @@ export const exampleWindow = (example: Example, { codeOnly = false, wrapped = fa
       ...(meta.run ? { run: meta.run } : {}),
       ...(meta.height ? { height: meta.height } : {}),
       ...(wrapped ? { wrapped } : {}),
-      shared: kind !== 'static',
+      shared: kind !== 'static' && !hasTexts(example),
     },
     sides.flatMap((side) =>
       Object.entries(side.files).map(([file, text], at) => ({

@@ -56,23 +56,23 @@ export const DeviceRun = defineComponent(() => {
         </p>
         <ul class="device-times" aria-live="polite">
           ${repeat(times(), (one) => html`<li><span>${one.step}</span> <b>${one.ms.toFixed(1)} ms</b></li>`, {
-          key: 'step',
-          empty: html`<li class="none">Each step is timed in this page, from the write to the paint.</li>`,
-        })}
+            key: 'step',
+            empty: html`<li class="none">Each step is timed in this page, from the write to the paint.</li>`,
+          })}
         </ul>
         ${when(run.error(), (error) => html`<p role="alert">The run stopped: ${error.message}</p>`)}
         ${when(
-        rows().length > 0,
-        html`
-          <div class="device-rows" aria-hidden="true">
-            <table>
-              <tbody>
-                ${repeat(rows(), (row) => html`<tr><td>${row.id}</td><td>${row.label}</td></tr>`, { key: 'id' })}
-              </tbody>
-            </table>
-          </div>
-        `,
-      )}
+          rows().length > 0,
+          html`
+            <div class="device-rows" aria-hidden="true">
+              <table>
+                <tbody>
+                  ${repeat(rows(), (row) => html`<tr><td>${row.id}</td><td>${row.label}</td></tr>`, { key: 'id' })}
+                </tbody>
+              </table>
+            </div>
+          `,
+        )}
       </div>
     `,
     styles,

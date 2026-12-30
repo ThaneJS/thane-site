@@ -1,0 +1,16 @@
+{
+  "title": "A site of Markdown files",
+  "summary": "Three texts with links, a menu made from them, and a component that stands in one of them.",
+  "frame": true,
+  "height": 320,
+  "files": [
+    "content/recipes/white-loaf.md",
+    "pages/Article.ts",
+    "content/index.md",
+    "content/recipes/rye.md",
+    "components/Portions.ts",
+    "routes.ts",
+    "pages/NotFound.ts",
+    "main.ts"
+  ]
+}

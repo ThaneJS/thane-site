@@ -10,6 +10,7 @@ import { projectOf } from './examples.js';
 import { iconStyles } from './icons.js';
 import { SITE, THANE, WORK, read, readJson, thanePackage, write } from './paths.js';
 import { playgroundFiles } from './playground.js';
+import { searchFiles } from './search.js';
 import type { Site } from './site.js';
 import { moduleAddress } from './windows.js';
 
@@ -188,14 +189,17 @@ const redirects = ({ pages }: Site): string => {
   return `${moved.map(({ from, to }) => `${from} ${to} 301`).join('\n')}\n/AGENTS.md /agents-guide.md 200\n`;
 };
 
-export const siteFiles = async (site: Site): Promise<SiteFiles> => {
+export const siteFiles = async (site: Site, texts: Record<string, string>): Promise<SiteFiles> => {
   const { navigation, glossary } = site;
   const shared: SiteData = {
     navigation,
     terms: Object.fromEntries(glossary.map(({ id, definition }) => [id, definition])),
   };
+  const search = searchFiles(site, texts);
   return {
     '/site.json': JSON.stringify(shared),
+    '/_search/index.json': JSON.stringify(search.index),
+    '/_search/texts.json': JSON.stringify(search.texts),
     '/_redirects': redirects(site),
     ...(await styles()),
     ...examples(site),

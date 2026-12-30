@@ -2,7 +2,7 @@
 title: The check loop
 description: Write, run thane check, do what the fix line says, repeat. How an agent uses it, and the JSON for scripts and hooks.
 order: 30
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [thane check, json, jsonl, fix line, hook, harness, CI, feedback loop]
 related:
   - /docs/agents/set-up-an-agent
@@ -78,6 +78,16 @@ thane check --json | jq -r 'select(.severity == "error") | "\(.file):\(.line) \(
 ```
 
 An agent that is told to go on until the status is 0 needs a limit. When the same code comes back for the same line three times, stop and look at it yourself. In a workflow, run the check before the tests: [run checks in CI](/docs/recipes/run-checks-in-ci).
+
+## From a program {#from-a-program}
+
+A tool that runs in Bun can check code that is in no project, such as an answer of a model before it is shown. [`checkFiles()`](/docs/reference/check-files) takes the files as an object and gives the same objects as `--json`:
+
+```ts unchecked="a script for Bun, and no part of an app"
+import { checkFiles } from 'thane/check';
+
+const found = await checkFiles({ 'src/main.ts': code });
+```
 
 ## Where the loop ends {#limits}
 

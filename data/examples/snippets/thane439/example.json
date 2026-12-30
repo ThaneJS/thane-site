@@ -1,0 +1,15 @@
+{
+  "title": "A page that reads files",
+  "summary": "A list of news. `filesIn()` reads the disk of the machine that builds, and a page runs in a browser.",
+  "code": "THANE439",
+  "frame": true,
+  "height": 180,
+  "files": [
+    "pages/News.ts",
+    "content/news/ferry.md",
+    "content/news/library.md",
+    "routes.ts",
+    "pages/NotFound.ts",
+    "main.ts"
+  ]
+}

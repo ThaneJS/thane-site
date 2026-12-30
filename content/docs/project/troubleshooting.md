@@ -15,7 +15,7 @@ Run `thane check` before you read on. Many of the symptoms below have an error t
 
 ## Installing and starting {#starting}
 
-### "Thane 0.5.0 builds with Bun 1.5.0, and this is Bun 1.4.2." {#wrong-bun}
+### "Thane 0.6.0 builds with Bun 1.5.0, and this is Bun 1.4.2." {#wrong-bun}
 
 Each version of Thane builds with one version of Bun, and yours is another. The message goes on with the command that installs the right one. In a workflow, take the version from `engines.bun` in `package.json`.
 

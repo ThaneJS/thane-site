@@ -6,7 +6,7 @@ group: Quality and shipping
 order: 270
 status: built-in
 since: 0.2.0
-checked: 2026-12-27
+checked: 2026-12-30
 errors: [THANE203]
 keywords: [bundler, vite, webpack, deploy, minify, dist, environment variables, thane.config.json]
 comingFrom:
@@ -62,7 +62,7 @@ dist/
   Home-kyk00vpd.js
 ```
 
-There is one HTML file for each route without parameters, with [its own title and description](/docs/guide/head-and-seo). The scripts are the entry, one file for each page that is loaded on demand, and one for what they share. Beside them stand the contents of `public` and of `src/assets`.
+There is one HTML file for each route without parameters, with [its own title and description](/docs/guide/head-and-seo). More pages, and files that code makes, come from [the build file](/docs/guide/build-file) and from [Markdown texts](/docs/guide/markdown). The scripts are the entry, one file for each page that is loaded on demand, and one for what they share. Beside them stand the contents of `public` and of `src/assets`.
 
 The letters in a script's name are made from its content. When a file changes, so does its name, and a file with the same name is the same file. A host can therefore let browsers keep the scripts for a year. The HTML files keep their names, and should be asked for each time. [Caching headers](/docs/recipes/caching-headers) has the settings.
 

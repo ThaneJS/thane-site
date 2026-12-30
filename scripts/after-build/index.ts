@@ -2,7 +2,6 @@
  * What `dist/` needs that Thane's build does not make, as it is of this site alone. `bun run build` runs it last:
  *
  *   - a picture of each page for the preview of a shared link
- *   - the index of the search
  *   - the docs as one text for agents, in two sizes
  *   - the page of an address that is not there, and the headers that the host sends
  */
@@ -13,7 +12,6 @@ import { PLAYGROUND_EXAMPLE, cardsOf, type Card } from '../../src/build/preview-
 import { loadSite } from '../../src/build/site.js';
 import { headersFile } from './host-files.js';
 import { makeImages } from './preview-images.js';
-import { searchFiles } from './search-index.js';
 
 let last = performance.now();
 const say = (text: string): void => {
@@ -24,10 +22,6 @@ const say = (text: string): void => {
 const site = await loadSite();
 const pageOf = (path: string): string => `${DIST}${path === '/' ? '' : path}/index.html`;
 
-const { index, texts } = searchFiles(site);
-write(`${DIST}/_search/index.json`, JSON.stringify(index));
-write(`${DIST}/_search/texts.json`, JSON.stringify(texts));
-
 /** The Markdown of the pages whose address has this form, one after the other */
 const together = (form: RegExp): string =>
   [INTRO, ...[...site.pages.keys()].filter((path) => form.test(path)).map((path) => read(`${DIST}${path}.md`))].join(
@@ -35,7 +29,6 @@ const together = (form: RegExp): string =>
   );
 write(`${DIST}/llms-medium.txt`, together(/^\/docs\/(guide|recipes|reference)\//));
 write(`${DIST}/llms-full.txt`, together(/^\/(docs|errors)\//));
-say(`The search has ${index.pages.length} pages`);
 
 const cards = cardsOf(site);
 const { made, problems } = await makeImages(

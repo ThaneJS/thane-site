@@ -5,7 +5,7 @@ import { THANE, THANE_TEXTS, kebab, read, readJson, thanePackage } from './paths
 
 export interface ApiEntry {
   name: string;
-  module: 'thane' | 'thane/router';
+  module: 'thane' | 'thane/router' | 'thane/content' | 'thane/build' | 'thane/check';
   kind: 'value' | 'type';
   signature: string;
   /** The first sentence of its doc comment, and all of it */
@@ -17,10 +17,33 @@ export interface ApiEntry {
   declaredIn: string;
 }
 
+/** The declarations of the modules, by their files in `dist/` */
 const declarations = new Map<string, string>();
-for (const name of readdirSync(`${THANE}/dist/runtime`)) {
-  if (name.endsWith('.d.ts')) declarations.set(name, read(`${THANE}/dist/runtime/${name}`));
+for (const name of [
+  ...readdirSync(`${THANE}/dist/runtime`).map((file) => `runtime/${file}`),
+  'compiler/build-file/index.d.ts',
+  'compiler/check/index.d.ts',
+  'compiler/cli/check.d.ts',
+]) {
+  if (name.endsWith('.d.ts')) declarations.set(name, read(`${THANE}/dist/${name}`));
 }
+
+/** The types that are described on the page of the function they belong to */
+const DESCRIBED_WITH: Record<string, string> = {
+  Article: 'load-article',
+  ArticleBody: 'load-article',
+  ArticleHeading: 'load-article',
+  ArticleInfo: 'list-articles',
+  ContentFolder: 'list-articles',
+  BuildFile: 'define-build',
+  TextFile: 'files-in',
+  CheckOptions: 'check-files',
+  CheckDiagnostic: 'check-files',
+};
+const pageOf = (name: string): string => {
+  const page = DESCRIBED_WITH[name];
+  return `/docs/reference/${page ? `${page}#${kebab(name)}` : kebab(name)}`;
+};
 
 const exportsOf = (file: string): { name: string; type: boolean }[] => {
   const found: { name: string; type: boolean }[] = [];
@@ -77,7 +100,7 @@ const find = (name: string): { file: string; signature: string; comment: string 
 };
 
 /** The file of Thane's repository that a declaration is written in */
-const declaredIn = (file: string): string => `src/runtime/${file.replace(/\.d\.ts$/, '.ts')}`;
+const declaredIn = (file: string): string => `src/${file.replace(/\.d\.ts$/, '.ts')}`;
 
 const places = `${THANE_TEXTS}/source.json`;
 /** The lines, as `refresh/thane.ts` found them */
@@ -87,8 +110,11 @@ export const sourceLines: { version: string; lines: Record<string, number> } = e
 
 export const apiEntries: ApiEntry[] = (
   [
-    ['index.d.ts', 'thane'],
-    ['router-exports.d.ts', 'thane/router'],
+    ['runtime/index.d.ts', 'thane'],
+    ['runtime/router-exports.d.ts', 'thane/router'],
+    ['runtime/content.d.ts', 'thane/content'],
+    ['compiler/build-file/index.d.ts', 'thane/build'],
+    ['compiler/check/index.d.ts', 'thane/check'],
   ] as const
 ).flatMap(([file, module]) =>
   exportsOf(file).map(({ name, type }): ApiEntry => {
@@ -102,7 +128,7 @@ export const apiEntries: ApiEntry[] = (
       signature: found.signature,
       summary: comment.replace(/\s+/g, ' ').split(/(?<=[.:]) (?=[A-Z`])/)[0] ?? '',
       comment,
-      path: `/docs/reference/${kebab(name)}`,
+      path: pageOf(name),
       declaredIn: declaredIn(found.file),
       source: `${site.repository}/blob/${thanePackage.version}/${declaredIn(found.file)}${sourceLines.lines[name] ? `#L${sourceLines.lines[name]}` : ''}`,
     };

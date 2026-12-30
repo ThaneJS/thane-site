@@ -1,7 +1,7 @@
 # Gaps
 
 The capabilities of the spec's checklist that Thane has no feature of its own for, and the page that shows how it is done
-instead. Made from `capabilities.json`, which has all 132.
+instead. Made from `capabilities.json`, which has all 142.
 
 ## Not supported
 

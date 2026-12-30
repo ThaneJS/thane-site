@@ -228,10 +228,6 @@
 .app-window .builds {
   margin-right: auto;
 }
-.example-frame iframe {
-  width: 100%;
-  border: 0;
-}
 
 /* A chart's own page has its title once */
 .content[data-page^='/benchmarks/charts/'] .figure-title {

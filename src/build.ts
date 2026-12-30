@@ -9,7 +9,7 @@ import { siteTexts } from './build/texts.js';
  */
 const site = await loadSite();
 const texts = await siteTexts(site);
-const files = await siteFiles(site);
+const files = await siteFiles(site, texts);
 
 if (site.problems.length > 0) throw new Error([...new Set(site.problems)].map((one) => `\n✗ ${one}`).join(''));
 

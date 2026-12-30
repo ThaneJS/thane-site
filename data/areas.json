@@ -48,6 +48,12 @@
     "groups": ["Rendering modes"]
   },
   {
+    "title": "Texts in Markdown",
+    "href": "/docs/guide/markdown",
+    "text": "A file is a page, with checked links, components, a feed and copies for agents.",
+    "groups": ["Texts"]
+  },
+  {
     "title": "Tooling",
     "href": "/docs/reference/cli",
     "text": "One command line for a dev server, the check and the build.",

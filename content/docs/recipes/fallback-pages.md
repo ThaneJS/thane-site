@@ -6,7 +6,7 @@ group: Shipping
 order: 1820
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 comingFrom:
   react: "`historyApiFallback` in webpack, or the single-page rewrites that a Vite app needs."
   vue: "The server configuration that `createWebHistory` asks for."
@@ -32,7 +32,7 @@ The answer is one rule: for an address without a file, send the page of the app,
 
 ## How it works {#how-it-works}
 
-A production build writes a page for each route that has no parameter: `/basket` is `dist/basket/index.html`, with its own title and description in the HTML. A host finds that file and sends it. The rule is for everything else, `/teas/assam` among it.
+A production build writes a page for each route that has no parameter: `/basket` is `dist/basket/index.html`, with its own title and description in the HTML. [Texts in Markdown](/docs/guide/markdown) have one too, and so has what [the build file](/docs/guide/build-file#pages) names. A host finds that file and sends it. The rule is for everything else, `/teas/assam` among it.
 
 The browser gets the app, the router reads the address, and the route `/teas/:id` shows the tea. When no route matches, it shows the `notFound` page.
 

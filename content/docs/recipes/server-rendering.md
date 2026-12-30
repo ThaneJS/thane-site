@@ -6,7 +6,7 @@ group: Rendering modes
 order: 1200
 status: not-supported
 since: 0.3.0
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [SSR, renderToString, hydration, server components, streaming, isomorphic]
 comingFrom:
   react: "`renderToPipeableStream()` and `hydrateRoot()`, or a framework such as Next.js. Thane has no equivalent."
@@ -23,7 +23,7 @@ Some sites need a complete page in the HTML for each request: search results, or
 
 | What you want | What gets close |
 | --- | --- |
-| Something to see before the script has run | [Prerendering](/docs/guide/prerendering), for pages without a parameter |
+| Something to see before the script has run | [Prerendering](/docs/guide/prerendering), for every page that is known at the build |
 | Search engines should find the page | The same. Those that run scripts read the other pages too |
 | The right title and picture in a shared link | A server that fills in the head, as shown here |
 | No second request for the data | The same server, which puts the data in the page |
@@ -37,7 +37,7 @@ Some sites need a complete page in the HTML for each request: search results, or
 exec thane build --prod --prerender
 ```
 
-The build opens each page in a browser on your machine and writes what it shows. `/` and `/about` then arrive with their content. `/teas/:id` does not, because the build cannot know the ids. For such addresses it writes `200.html`, the app without content.
+The build opens each page in a browser on your machine and writes what it shows. `/` and `/about` then arrive with their content. `/teas/:id` does when [the build file](/docs/guide/build-file#pages) lists the teas. For any other address there is `200.html`, the app without content.
 
 ### Fill in the head for the rest {#fill-in-the-head}
 
@@ -108,9 +108,9 @@ The server had the tea in its hands, so the page need not ask for it again. It l
 
 ## Variations {#variations}
 
-### Known addresses, a few of them {#known-addresses}
+### Addresses that are known at the build {#known-addresses}
 
-Twenty films need no server. Give each a route with its address written out, such as `'/films/playtime'`, and the build makes a file for it. [Prerendering](/docs/guide/prerendering#limits) says more.
+Twenty films need no server, and neither do two thousand. Name them in `src/build.ts`, `pages: { '/films/:id': films.map(({ id }) => ({ id })) }`, and the build makes a file for each. [The build file](/docs/guide/build-file) says more.
 
 ### Text for readers without scripts {#text-without-scripts}
 

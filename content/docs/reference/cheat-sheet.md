@@ -2,7 +2,7 @@
 title: Cheat sheet
 description: Every common form of Thane on one page that prints well, with a component, a store and routes to copy from.
 order: 50
-checked: 2026-12-27
+checked: 2026-12-30
 keywords: [quick reference, summary, print, overview, syntax]
 related:
   - /docs/reference/template-syntax
@@ -94,8 +94,19 @@ Everything a template can hold is in [template syntax](/docs/reference/template-
 | `redirectTo: '/teas'` | A path that has moved |
 | `notFound`, `error`, `loading` | Keys of the table, for what their names say |
 | `<a href="/teas">` | A link, which stays in the app |
+| `'/docs/*'` | A route for a folder and all below it. `route.params['*']` is the rest |
 | `href('/teas/:id', { id })`, `navigate('/teas/:id', { id })` | An address, or a visit, with typed parameters |
 | `isActive('/teas')`, `currentPath()` | Where the visitor is |
+
+## Texts and the build file {#texts}
+
+| Form | It is |
+| --- | --- |
+| `content/docs/start.md` | The page `/docs/start`, from Markdown |
+| `definePage('/docs/*', loadArticle, …)` | The page that shows the texts of a folder: `${data.title}`, `${data.body}` |
+| `listArticles('/docs')` | The texts of a folder, for a menu or a list |
+| `[Start](./start.md#install)`, `<SalesChart year={2026} />` | In a text: a checked link, and a component of the app |
+| `src/build.ts` with `defineBuild({ pages, texts, files })` | What a build writes besides the app |
 
 ## Styles {#styles}
 

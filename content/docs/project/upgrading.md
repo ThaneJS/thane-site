@@ -1,8 +1,8 @@
 ---
-title: Upgrade to 0.5
-description: From 0.4 an app changes nothing. From 0.3 one thing changes, the element of some list rows. From 0.2.0 it is eleven steps, with the old and the new forms.
+title: Upgrade to 0.6
+description: From 0.4 and 0.5 nearly every app stays the same. From 0.3 the element of some list rows changes. From 0.2.0 it is eleven steps, with old and new forms.
 order: 20
-checked: 2026-12-29
+checked: 2026-12-30
 keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
 related:
   - /docs/reference/renamed-apis
@@ -11,15 +11,26 @@ related:
   - /errors
 ---
 
-From 0.4 your app changes nothing. From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
+From 0.4 and 0.5 nearly every app stays as it is. From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
 
-## From 0.4 {#from-0-4}
+## From 0.5 {#from-0-5}
 
 ```pm
 add thane@latest
 ```
 
-Bun stays at 1.5.0, and the code of an app stays as it is. Three things are different around it:
+Bun stays at 1.5.0. A production build writes more than before:
+
+- **`sitemap.xml` and `robots.txt`,** when the site's `meta` has a `siteUrl`. If you have a file of your own with one of these names in `public`, that one is used. [The list of pages](/docs/guide/head-and-seo#sitemap) says what is in it.
+- **The right head in a prerendered page.** What `setMeta()` gives was missing in the file, and is there now. Look at the title of such a page once.
+
+One check is new. A field that no route has is an error, such as `title` beside `component`. It never did anything, as [the head of a page](/docs/guide/head-and-seo) is in the route's `meta`.
+
+Two new things may replace scripts of your own: [texts in Markdown](/docs/guide/markdown) for pages that are written, and [the build file](/docs/guide/build-file) for files that you add to `dist/`.
+
+## From 0.4 {#from-0-4}
+
+The command is the same. What is above is yours too, and three more things are different around the app:
 
 - **`thane generate component` takes the name as you export it.** Write `src/app/UserCard` where you wrote `src/app/user-card`. The files go into a `components` folder, and [the command's page](/docs/reference/cli#generate) says where exactly.
 - **New projects name their files in another way.** A component is `components/UserCard.ts`, where it was `user-card.component.ts`. The build does not look at the names, so a project with the older ones works as before. [Project layout](/docs/start/project-layout) has the new ones, for when you want to rename yours.
