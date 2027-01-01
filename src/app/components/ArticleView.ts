@@ -95,7 +95,7 @@ export const ArticleView = defineComponent<{ page: PageText; about: SiteData }>(
   return {
     template: html`
       <div class="frame ${page().layout}">
-        ${when(docs(), html`${DocsSidebar({ sections: props.about.navigation, path: page().path })}`)}
+        ${when(docs(), DocsSidebar({ sections: props.about.navigation, path: page().path }))}
         <main id="main" tabindex="-1">
           ${when(
             !wide(),
@@ -144,7 +144,7 @@ export const ArticleView = defineComponent<{ page: PageText; about: SiteData }>(
               </section>
             `,
           )}
-          ${when(!wide(), html`${Helpful({ page: page() })}`)}
+          ${when(!wide(), Helpful({ page: page() }))}
           ${when(
             page().previous || page().next,
             html`

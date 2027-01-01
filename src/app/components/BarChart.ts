@@ -119,7 +119,7 @@ export const BarChart = defineComponent<{ chart: ChartData }>(({ props }) => {
           `,
         )}
         <div class="panels ${chart.form}">
-          ${repeat(chart.panels, (_panel, index) => html`${Panel({ chart, index, chosen })}`, { key: 'title' })}
+          ${repeat(chart.panels, (_panel, index) => Panel({ chart, index, chosen }), { key: 'title' })}
         </div>
         <figcaption>
           <span>${chart.run}, ${chart.date}.</span>

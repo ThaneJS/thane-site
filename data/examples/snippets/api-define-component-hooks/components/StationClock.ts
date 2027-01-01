@@ -24,6 +24,6 @@ export const Platform = defineComponent(() => {
   return html`
     <button @click=${shown(!shown())}>${shown() ? 'Hide' : 'Show'} the clock</button>
     <p>Timers running: ${timers()}</p>
-    ${when(shown(), html`${Clock()}`)}
+    ${when(shown(), Clock())}
   `;
 });
