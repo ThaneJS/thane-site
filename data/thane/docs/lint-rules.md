@@ -164,19 +164,18 @@ html`${Header}<p>${Badge({ label: 'New' })}</p>`;
 ```
 
 The same is reported where a `${…}` of a template gives a template only when the code runs, which is known by its
-type: a computed or a function that gives one of two fragments, a `when()` or a component call; a component made in
-the setup; a fragment held by an object. The page would show an empty place there. Write the choice in the template,
+type: a computed or a function that gives one of two fragments, or a fragment held by an object. The page would show
+an empty place there. Write the choice in the template,
 with [`when()`](https://thanejs.dev/docs/guide/conditionals), and make a component of what takes values.
 
 ```typescript
 const List = html`<p>The list</p>`;
 const None = html`<p>Nothing here</p>`;
 
-// ❌ BAD — `body()` and `panel()` are templates when the code runs, and the compiler has left nothing of them
+// ❌ BAD — `body()` is a template when the code runs, and the compiler has left nothing of it
 export const Todos = defineComponent(() => {
   const body = computed(() => (todos().length > 0 ? List : None));
-  const panel = () => when(open(), List);
-  return html`<main>${body()}</main><aside>${panel()}</aside>`;
+  return html`<main>${body()}</main>`;
 });
 ```
 
@@ -185,8 +184,31 @@ const List = html`<p>The list</p>`;
 const None = html`<p>Nothing here</p>`;
 
 // ✅ GOOD — the template chooses
-export const Todos = defineComponent(
-  () => html`<main>${when(todos().length > 0, List, None)}</main><aside>${when(open(), List)}</aside>`,
+export const Todos = defineComponent(() => html`<main>${when(todos().length > 0, List, None)}</main>`);
+```
+
+A component, a `when()` and a `repeat()` are compiled where a template takes them: as a whole `${…}`, as a branch of
+a `when()`, as a row (a component), or as a prop that is a slot (a component or a `when()`). Called in code they are
+no template and no function, and the page stopped with `Card is not a function`:
+
+<!-- fails: THANE403 -->
+```typescript
+// ❌ BAD — a component held in a const
+export const Orders = defineComponent(() => {
+  const badge = Badge({ label: 'New' });
+  return html`<h1>Orders ${badge}</h1>`;
+});
+// ❌ BAD — a ternary of components in a slot
+export const Page = defineComponent(
+  () => html`${Panel({ body: open() ? Badge({ label: 'Open' }) : Badge({ label: 'Closed' }) })}`,
+);
+```
+
+```typescript
+// ✅ GOOD
+export const Orders = defineComponent(() => html`<h1>Orders ${Badge({ label: 'New' })}</h1>`);
+export const Page = defineComponent(
+  () => html`${Panel({ body: when(open(), Badge({ label: 'Open' }), Badge({ label: 'Closed' })) })}`,
 );
 ```
 
@@ -2227,14 +2249,15 @@ otherwise.
 | THANE007 | A `repeat()` row that is not one element: two root elements or none, a row that is only a directive, a directive or text beside the row's element, or a call of a function that gives a template                                                                                          |
 | THANE009 | A template the compiler cannot bind reliably: markup the browser rebuilds (text directly in a table, an `<a>` inside an `<a>`, a `<div>` inside a `<p>`, a `${…}` in the content of a `<textarea>` or a `<title>`, non-option content in a `<select>`), a template that ends inside a tag, a quoted value or a comment, a tag name without a space after it (`<button@click=${go}>`), an attribute written twice on one element, an end tag that ends no element, an element that is not void closed with `/>` (`<div />`), a component written as an element (`<Badge />`, or by its selector, `<todo-item>`), or a `<slot>` |
 | THANE010 | A `repeat()` the compiler cannot read. Its row: none, one that is not an arrow function written in the call, a body in braces, more than two parameters, or a parameter that is not a plain name. Its options: a third argument that is not an object literal `{ key, empty }`, an option `repeat()` does not have, a key that is neither a property name nor a function, an `empty` that is not a template, or a fourth argument |
-| THANE011 | A `repeat()` empty template that is not one static element: two roots, text outside an element, or a `${…}` in it. It is inserted as one element while the list is empty                                                                      |
+| THANE011 | A `repeat()` empty template that is not one static element: two roots, text outside an element, a component, or a `${…}` in it. It is inserted as one element while the list is empty                                                                      |
 | THANE012 | A template reads a name that the compiled bindings of its component declare for themselves (`_subs`, `_b3`: every one starts with `_`), so it would read the compiler's value. Rename the variable                                             |
 | THANE013 | Two components of the build with one selector: two components of one name in different files, or two names that derive one selector (`UICard` and `UiCard`). They would share the class their styles are scoped by, and their hot updates. Rename one |
-| THANE014 | A `when()` the compiler cannot read: a condition without a template, more than three arguments, a branch that is not a template, a branch that is a template around one `when()` and nothing else, or, for an async computed, options given with a condition, a third argument that is not `{ loading, failed }` written in the call, an option other than those two, or a state that is not a template |
+| THANE014 | A `when()` the compiler cannot read: a condition without a template, more than three arguments, a branch that is not a template, or, for an async computed, options given with a condition, a third argument that is not `{ loading, failed }` written in the call, an option other than those two, or a state that is not a template |
 | THANE015 | An event modifier the compiler does not know (`@click.prevnet`), `.passive` with `.prevent`, an event of the DOM written in another case (`@keyDown`), or an `@` without an event (`@=${go}`) |
 | THANE016 | A `${…}` alone in a tag that is not an element ref, a `when()` among them, or a ref in a list row |
 | THANE017 | A `bind:` other than `bind:value` and `bind:checked`, one of the two on a radio button, `bind:value` on a checkbox, a `class:name` without a condition, or one beside a `class` with a `${…}` |
 | THANE018 | `found?.()` in a binding, where `found` is a value the component declares that may be missing (`const found = items().find(…)`), or a prop that may not be passed (`props.label?.()`), and such a signal tested before it is read (`found && found()`): the binding would subscribe to a signal that is not there. Show it inside ``when(found, (s) => html`…`)`` |
+| THANE019 | A template around one child component, or around one `when()`, and nothing else, where a template goes: a `when()` branch, a state of an async computed, a `repeat()` row or a slot. The component or the `when()` is written there itself |
 
 <a id="thane006"></a>
 
@@ -2606,6 +2629,8 @@ html`<ul>${repeat(items(), (item) => html`<li>${item.name}</li>`, { empty: html`
 html`<ul>${repeat(items(), (item) => html`<li>${item.name}</li>`, { empty: html`<li class="empty">No items</li>` })}</ul>`;
 ```
 
+A component, or text that changes, is shown by a `when()` beside the list: `${when(items().length === 0, NoItems())}`.
+
 <a id="thane012"></a>
 
 ### THANE012 — names the compiled bindings keep for themselves
@@ -2658,19 +2683,17 @@ html`<div>${when(open())}</div>`;
 html`<div>${when(open(), props.label)}</div>`;
 // ❌ BAD — a function that takes nothing. fix: Write the template itself, `html`…``: a function is for a branch that reads the value, `(value) => html`…``.
 html`<div>${when(open(), () => html`<p>Open</p>`)}</div>`;
-// ❌ BAD — a template around one when(), as a branch. fix: Write the `when()` itself there, without the template around it: `when(a(), A, when(b(), B, C))`.
-html`<div>${when(open(), html`<p>Open</p>`, html`${when(busy(), html`<p>Busy</p>`)}`)}</div>`;
-// ❌ BAD — a function that takes nothing and gives one when(). fix: Write the `when()` itself as the branch, with no function and no template around it: `when(a(), when(b(), B, C))`.
-html`<div>${when(open(), () => html`${when(busy(), html`<p>Busy</p>`)}`)}</div>`;
+// ❌ BAD — a function that takes nothing and gives one component. fix: Write `Badge({ label: 'Open' })` itself as the branch, with no function and no template around it.
+html`<div>${when(open(), () => Badge({ label: 'Open' }))}</div>`;
 ```
 
 ```typescript
 // ✅ GOOD
 html`<div>${when(open(), html`<p>Open</p>`)}</div>`;
 html`<div>${when(open(), html`<p>${props.label}</p>`)}</div>`;
-// ✅ GOOD — a branch that is another when(): open, or else busy, or else closed
+// ✅ GOOD — a branch that is a component, or another when(): open, or else busy, or else closed
+html`<div>${when(open(), Badge({ label: 'Open' }))}</div>`;
 html`<div>${when(open(), html`<p>Open</p>`, when(busy(), html`<p>Busy</p>`, html`<p>Closed</p>`))}</div>`;
-html`<div>${when(open(), when(busy(), html`<p>Busy</p>`))}</div>`;
 ```
 
 For an async computed, `when()` is given the computed itself, what shows once it has loaded, and its options,
@@ -2845,6 +2868,40 @@ Reported by the compiler while it compiles an async computed
 ([Async Computeds](https://thanejs.dev/docs/reference/async-computed)) or the function of an action
 ([Actions](https://thanejs.dev/docs/reference/action)), as a build error at the code it is about. Like a template error it cannot be
 turned off: what it reports would not be compiled correctly.
+
+<a id="thane019"></a>
+
+### THANE019 — a component alone is written itself
+
+Where a template goes, in a branch of a `when()`, in the `loading` or `failed` of an async computed, in a row of a
+`repeat()` and in a prop that is a slot, one child component is written as its call. So is one `when()` in a branch, in
+a state and in a slot. A template around it that holds nothing else says nothing, and an app would have two ways to
+write one thing.
+
+<!-- fails: THANE019 -->
+```typescript
+// ❌ BAD — fix: Write `Badge({ label: 'Open' })` there, without the template around it.
+html`<div>${when(open(), html`${Badge({ label: 'Open' })}`)}</div>`;
+html`<div>${when(user(), (u) => html`${Badge({ label: u.name })}`)}</div>`;
+html`<ul>${repeat(items(), (item) => html`${Badge({ label: item.name })}`)}</ul>`;
+html`${Panel({ body: html`${Badge({ label: 'Open' })}` })}`;
+// ❌ BAD — fix: Write `when(busy(), html`<p>Busy</p>`)` there, without the template around it.
+html`<div>${when(open(), html`<p>Open</p>`, html`${when(busy(), html`<p>Busy</p>`)}`)}</div>`;
+```
+
+```typescript
+// ✅ GOOD
+html`<div>${when(open(), Badge({ label: 'Open' }))}</div>`;
+html`<div>${when(user(), (u) => Badge({ label: u.name }))}</div>`;
+html`<ul>${repeat(items(), (item) => Badge({ label: item.name }))}</ul>`;
+html`${Panel({ body: Badge({ label: 'Open' }) })}`;
+html`<div>${when(open(), html`<p>Open</p>`, when(busy(), html`<p>Busy</p>`))}</div>`;
+// ✅ GOOD — with anything beside it, a template
+html`<div>${when(open(), html`<p>${Badge({ label: 'Open' })}</p>`)}</div>`;
+```
+
+What a component returns is its template, also when that holds one component: `() => html`${TodoList()}``. A list in a
+branch or in a slot has a template, which gives it the element its rows go in: `html`<ul>${repeat(…)}</ul>``.
 
 <a id="thane425"></a>
 

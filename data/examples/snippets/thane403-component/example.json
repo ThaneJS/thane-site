@@ -1,0 +1,6 @@
+{
+  "title": "A component held in a const",
+  "summary": "A component is called where the template shows it. A choice between two is a `when()`.",
+  "code": "THANE403",
+  "height": 130
+}

@@ -6,7 +6,7 @@ group: Components
 order: 110
 status: built-in
 since: 0.3.0
-checked: 2026-12-27
+checked: 2027-01-01
 keywords: [slot, slots, children, content projection, render props, layout component, wrapper]
 comingFrom:
   react: "`children`, and props that hold JSX. Function props that return JSX, `render` props, have no equivalent."
@@ -14,7 +14,7 @@ comingFrom:
   svelte: "Snippets: `{#snippet actions()}` in the parent and `{@render actions()}` in the child. `<slot>` before Svelte 5."
   solid: "`props.children`, and props that hold JSX."
   angular: "`<ng-content>` with `select`, and `ng-template` with `ngTemplateOutlet`."
-errors: [THANE403]
+errors: [THANE403, THANE019]
 related: [/docs/guide/components, /docs/recipes/default-prop-values, /docs/recipes/modal, /docs/recipes/generic-components]
 ---
 
@@ -48,7 +48,7 @@ A frame around a list does not have to know what a row looks like. The parent wr
 
 ### Pass a component {#a-component}
 
-A child component's call is a `Fragment` as well. `` Card({ title: 'Map', body: html`${StationMap({ id: 'ams' })}` }) `` puts one component into another without the card importing it. That is also a way to [skip levels](/docs/recipes/pass-state-deep#skip-the-levels) that would only hand a value on.
+A child component's call is a `Fragment` as well. `Card({ title: 'Map', body: StationMap({ id: 'ams' }) })` puts one component into another without the card importing it. That is also a way to [skip levels](/docs/recipes/pass-state-deep#skip-the-levels) that would only hand a value on. A `when()` goes there in the same way: `body: when(open(), StationMap({ id: 'ams' }))`. A list needs the element its rows stand in, so it has a template.
 
 ## Pitfalls {#pitfalls}
 

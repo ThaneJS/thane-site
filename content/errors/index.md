@@ -3,7 +3,7 @@ title: Error codes
 description: Every error and warning of the Thane build, by its code, with the cause and the code to write instead.
 layout: docs
 kind: reference
-checked: 2026-12-27
+checked: 2027-01-01
 keywords: [THANE, diagnostics, lint rules, compiler errors, warnings, fix]
 related:
   - /docs/reference/reactivity-rules
@@ -30,7 +30,7 @@ Every mistake of a file is printed in one run, each of them once. An error stops
 
 | Codes | Reported by | Can `lint` change the severity? |
 | --- | --- | --- |
-| `THANE006` to `THANE018` | The compiler, for a template it cannot compile correctly | No |
+| `THANE006` to `THANE019` | The compiler, for a template it cannot compile correctly | No |
 | `THANE200` to `THANE203` | The build itself, before it compiles | No |
 | `THANE400` to `THANE438` | The lint rules and the type check | Yes, except `THANE425`, `THANE426` and part of `THANE404` |
 

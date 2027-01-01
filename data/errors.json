@@ -12,8 +12,8 @@
     ]
   },
   "THANE403": {
-    "title": "a template used as a value",
-    "description": "A template from a function, in a let or in an object shows nothing. Make it a const fragment, or a component when it takes values.",
+    "title": "a template or a component used as a value",
+    "description": "A template from a function or in a let shows nothing, and a component is no value to keep. Write both where the template shows them.",
     "keywords": [
       "render function",
       "renderItem",
@@ -23,7 +23,9 @@
       "template in an object",
       "Svelte snippet",
       "TemplateResult",
-      "template shows nothing"
+      "template shows nothing",
+      "component in a variable",
+      "Card is not a function"
     ]
   },
   "THANE404": {
@@ -688,7 +690,6 @@
       "lit when directive",
       "Show fallback",
       "when with one argument",
-      "nested when",
       "pending option",
       "loading template",
       "else branch"
@@ -752,6 +753,21 @@
       "find() returns undefined",
       "optional prop",
       "signal in a list item"
+    ]
+  },
+  "THANE019": {
+    "title": "a template around one component",
+    "description": "In a branch, a row or a slot, one component is written as its call. Take away the html`${…}` that holds it and nothing else.",
+    "keywords": [
+      "component in when()",
+      "html around a component",
+      "component as a branch",
+      "component as a row",
+      "component as a slot",
+      "nested when",
+      "children prop",
+      "redundant template",
+      "useless fragment"
     ]
   },
   "THANE200": {

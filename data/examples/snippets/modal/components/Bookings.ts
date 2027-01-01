@@ -32,16 +32,13 @@ export const Bookings = defineComponent(() => {
         { key: 'id', empty: html`<li>No rooms booked</li>` },
       )}
     </ul>
-    ${when(
-      cancelling(),
-      (booking) => html`
-        ${ModalDialog({
-          heading: `Cancel the ${booking.room}?`,
-          body: html`<p>${booking.time} goes back to everyone else.</p>`,
-          confirm: 'Cancel the booking',
-          onClose: answer,
-        })}
-      `,
+    ${when(cancelling(), (booking) =>
+      ModalDialog({
+        heading: `Cancel the ${booking.room}?`,
+        body: html`<p>${booking.time} goes back to everyone else.</p>`,
+        confirm: 'Cancel the booking',
+        onClose: answer,
+      }),
     )}
   `;
 });

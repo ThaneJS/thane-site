@@ -4,8 +4,8 @@ description: The type of a template. Take one as a prop, and a component has a p
 group: Types of thane
 order: 310
 since: 0.3.0
-checked: 2026-12-27
-errors: [THANE403, THANE404, THANE405]
+checked: 2027-01-01
+errors: [THANE403, THANE404, THANE405, THANE019]
 related:
   - /docs/recipes/pass-content-into-a-component
   - /docs/guide/templates
@@ -55,4 +55,8 @@ Markup with an argument looks like a small function. Written that way there is n
 
 <Example id="thane403" />
 
-`THANE404` reports a template that a `?`, `&&` or `map()` picks, and names `when()` or `repeat()` for it. It also reports a template that is handed to a function of yours. `THANE405` reports a `const` that is one of two templates.
+A component is no function that gives markup to keep. It is called where a template takes it, and a choice between two is a `when()`:
+
+<Example id="thane403-component" />
+
+`THANE019` reports a template that holds one component and nothing else, where the component can stand by itself. `THANE404` reports a template that a `?`, `&&` or `map()` picks, and names `when()` or `repeat()` for it. It also reports a template that is handed to a function of yours. `THANE405` reports a `const` that is one of two templates.

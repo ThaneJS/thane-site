@@ -5,8 +5,8 @@ group: Templates
 order: 110
 status: built-in
 since: 0.2.0
-checked: 2026-12-27
-errors: [THANE404, THANE414, THANE014]
+checked: 2027-01-01
+errors: [THANE404, THANE414, THANE014, THANE019]
 comingFrom:
   react: "`{open && <p>…</p>}` and `{open ? <A /> : <B />}` are both `when()`. The build prints the line."
   vue: "`v-if` and `v-else` are `when()`. For `v-show`, write `hidden=${!open()}`."
@@ -16,6 +16,7 @@ comingFrom:
 do:
   - "Pass the value: `when(open(), …)`."
   - "Take a value that may be missing in a function: ``when(user(), (u) => html`…`)``."
+  - "Write a branch that is one component as its call: `when(open(), Dialog({ title }))`."
   - "Use a ternary for text: `${open() ? 'Close' : 'Open'}`."
   - "Keep an element whose state matters with `hidden=${!open()}`."
 dont:
@@ -39,7 +40,7 @@ Few pages show everything at once. A message appears after an error, a form give
 
 The parcel uses the last form. The conditions are tried from the top, so put the most particular one first.
 
-`A` and its companions are templates. Each can be written in place, be a [fragment](/docs/guide/templates#fragments) in a `const`, or be a component: `when(open(), Dialog({ title }))`. There is no limit on what is in one, further conditions and lists included.
+`A` and its companions are templates. Each can be written in place, be a [fragment](/docs/guide/templates#fragments) in a `const`, or be a component: `when(open(), Dialog({ title }))`. A component stands there by itself, and a template around it that holds nothing else is an error ([THANE019](/errors/thane019)). There is no limit on what is in a template, further conditions and lists included.
 
 Between two texts you do not need any of this. A ternary is shorter, and is what the message for the state of a button usually wants: `${open() ? 'Close' : 'Open'}`.
 
@@ -51,7 +52,7 @@ Often the condition is the value itself: there is a next train, or there is none
 
 Inside the branch `train` is known to exist, so `train.platform` needs no question mark. The branch stays the same one while the time changes from one train to another, and its texts are written again.
 
-The function is a form of writing and is not called. It has one parameter with a plain name, and its body is the template.
+The function is a form of writing and is not called. It has one parameter with a plain name, and its body is the template or the component: `when(user(), (user) => Profile({ user }))`.
 
 ## Gone, or hidden {#removed-or-hidden}
 

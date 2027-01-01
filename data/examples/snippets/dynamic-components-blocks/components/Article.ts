@@ -27,8 +27,8 @@ const BlockView = defineComponent<{ block: Block }>(({ props }) => {
 
   return html`
     ${when(as('text'), (block) => html`<p>${block.text}</p>`)}
-    ${when(as('quote'), (block) => html`${Quote({ text: block.text, by: block.by })}`)}
-    ${when(as('steps'), (block) => html`${Steps({ steps: block.steps })}`)}
+    ${when(as('quote'), (block) => Quote({ text: block.text, by: block.by }))}
+    ${when(as('steps'), (block) => Steps({ steps: block.steps }))}
   `;
 });
 

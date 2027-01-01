@@ -41,7 +41,7 @@ This page is for the hour before you choose Thane, and for the day something wil
 
 ## Templates {#templates}
 
-**A template is known at build time.** It stands in a component, in a `const`, in another template, in `when()` or in `repeat()`, or it is a component's prop. A template returned by a function of your own, kept in a `let`, or chosen by a ternary is refused (`THANE403`, `THANE404`, `THANE405`).
+**A template is known at build time.** It stands in a component, in a `const`, in another template, in `when()` or in `repeat()`, or it is a component's prop. A template returned by a function of your own, kept in a `let`, or chosen by a ternary is refused (`THANE403`, `THANE404`, `THANE405`). So is a component's call kept in a `const`.
 
 **One return for each setup.** An early `return` in a branch is refused (`THANE412`). Choose inside the template with `when()`.
 

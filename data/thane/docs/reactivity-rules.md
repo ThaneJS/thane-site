@@ -720,8 +720,9 @@ src/main.ts:5:22 - error THANE404: `open() && html`<p>Open</p>`` shows a templat
 
 ### WH-2. Each branch of a `when()` is a template
 
-A branch is an `html` template, a fragment, a child component, or a function of the condition's value that returns
-one. A value to show goes inside the branch's template.
+A branch is an `html` template, a fragment, a child component, another `when()`, or a function of the condition's
+value that returns a template or a component. A component is written as its call, with no template around it
+([THANE019](lint-rules.md#thane019)). A value to show goes inside the branch's template.
 
 ```ts
 import { defineComponent, signal, when, html } from 'thane';

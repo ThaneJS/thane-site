@@ -4,7 +4,7 @@
   "measured": "Counted in Thane's own list of reactivity rules and error codes, and in the programs another checker rejects.",
   "run": "docs/reactivity-rules.md and docs/lint-rules.md",
   "source": "https://github.com/thanejs/thane/blob/master/docs/reactivity-rules.md",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "dateMeans": "the day the lists were counted",
   "sampleSize": 1,
   "method": "/benchmarks/what-the-build-refuses#method",
@@ -20,7 +20,7 @@
       "id": "codes",
       "measure": "codes",
       "subject": "Error codes",
-      "value": 54,
+      "value": 55,
       "unit": "codes"
     },
     {

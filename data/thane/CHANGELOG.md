@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+A component that is a whole branch of a `when()`, a whole row or a whole slot is written as its call, in every place, and that is the only way to write it. `thane check` prints the line to write for each template that goes.
+
+### Breaking
+
+- **A template around one component and nothing else is a build error where a template goes** (**THANE019**): in a branch of a `when()`, in `loading` and `failed`, in a row and in a slot. The same goes for a template around one `when()`, which was THANE014 in a branch.
+
+  ```ts
+  // before
+  ${when(page().layout !== 'wide', html`${Helpful({ page: page() })}`)}
+  // now
+  ${when(page().layout !== 'wide', Helpful({ page: page() }))}
+  ```
+
+  What a component returns stays a template: `() => html`${TodoList()}``. The page stays the same, but for a row whose component has no `display` in its `:host`: as a whole row it is a block, as the docs say of one, and in a template of its own it was inline.
+- **A component, a `when()` or a `repeat()` called in code is a build error** (**THANE403**): held in a `const`, in a ternary in a slot, or in a handler. It built, and the page stopped with `Card is not a function`. `when(open(), A(), B())` picks one of two.
+
+### Added
+
+- **A branch that reads the value can be a component:** `when(user(), (u) => Card({ user: u }), SignIn())`. It needed a template around it.
+- **A slot can be a component, or a `when()`:** `Panel({ body: Card({ user: user() }), footer: when(open(), Actions()) })`. It passed the check, and the page stopped.
+- **A row that is a component can have slots:** `repeat(cards(), (card) => Panel({ body: html`<b>${card.title}</b>` }))`. It passed the check, and the page stopped.
+
+### Fixed
+
+- **A slot in a branch that reads the value follows it.** In `when(user(), (u) => html`…${Panel({ body: html`<b>${u.name}</b>` })}…`)` the slot kept the first name.
+- **A row with the name of the branch's value reads the row.** In `when(user(), (u) => html`<ul>${repeat(users(), (u) => …)}</ul>`)` a component in the row was given the value of the branch.
+- **A component in the `empty` template of a `repeat()` is THANE011,** with the `when()` to write. It was a fault of the compiler's own, THANE202.
+
 ## [0.6.0] - 2026-12-30
 
 A site whose pages are texts needs no tools of its own: Markdown files are pages, checked like code, and a build writes them for readers, crawlers and agents. An app of 0.5 stays as it is, unless a route has a field that no route has.

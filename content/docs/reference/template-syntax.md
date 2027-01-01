@@ -132,7 +132,7 @@ A `<select>` shows the option that its value names, also when the options are lo
 | ``when(user(), (u) => html`…${u.name}…`)`` | The branch while there is a value. `u` is typed without `null` |
 | `when(sent(), A, when(sending(), B, C))` | The first branch whose condition is truthy, or `C` |
 
-`A`, `B` and `C` are templates, fragments or child component calls. What is hidden is not in the page: its elements are removed and its components destroyed. A ternary or an `&&` between templates is refused, and the message is the line to write:
+`A`, `B` and `C` are templates, fragments or child component calls, and so is what the function returns. A call stands there by itself, with no template around it. What is hidden is not in the page: its elements are removed and its components destroyed. A ternary or an `&&` between templates is refused, and the message is the line to write:
 
 <Example id="template-syntax-ternary" />
 

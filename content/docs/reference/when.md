@@ -5,8 +5,8 @@ description: Shows one of two templates, by a condition, by whether a value is t
 group: API of thane
 order: 150
 since: 0.2.0
-checked: 2026-12-27
-errors: [THANE014, THANE018, THANE404, THANE414]
+checked: 2027-01-01
+errors: [THANE014, THANE018, THANE019, THANE404, THANE414]
 related:
   - /docs/guide/conditionals
   - /docs/guide/loading-data
@@ -24,7 +24,7 @@ related:
 | Parameter | What it is |
 | --- | --- |
 | `value` | What decides. A condition (`open()`), a value that may be missing (`user()`), or an async computed itself, without its call (`user`) |
-| `then` | A template, or an arrow function that takes the value and returns one. The function's parameter is typed without `null`, `undefined`, `false`, `0` and `''` |
+| `then` | A template, a component's call or another `when()`. Or an arrow function that takes the value and returns one of them. The function's parameter is typed without `null`, `undefined`, `false`, `0` and `''` |
 | `otherwise` | Left out, nothing shows. Else a template, another `when()` or a component's call |
 
 With an async computed, the third argument is an object:
@@ -81,6 +81,10 @@ Without the `failed` template or another read of `error()`, the build stops with
 The second argument is a template, or a function of the value. A function that takes nothing is neither:
 
 <Example id="thane014" />
+
+A branch that is one component is its call, in the function of a value as well. A template around it says nothing more:
+
+<Example id="thane019" />
 
 A prop may hold a signal or be left out. `props.count?.()` would follow a signal that is not there, and `when()` asks for it first:
 
