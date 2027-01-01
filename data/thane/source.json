@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "lines": {
     "Signal": 14,
     "ReadonlySignal": 2,
@@ -15,8 +15,8 @@
     "action": 55,
     "html": 73,
     "css": 78,
-    "when": 93,
-    "repeat": 124,
+    "when": 94,
+    "repeat": 125,
     "Fragment": 27,
     "ref": 20,
     "Ref": 6,

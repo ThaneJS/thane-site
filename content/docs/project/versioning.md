@@ -47,7 +47,7 @@ Pin the exact version while Thane is below 1.0, and read the [release notes](/do
 ```json title="package.json"
 {
   "engines": { "bun": "1.5.0" },
-  "dependencies": { "thane": "0.6.0" }
+  "dependencies": { "thane": "0.7.0" }
 }
 ```
 

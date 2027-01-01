@@ -2900,7 +2900,7 @@ html`<div>${when(open(), html`<p>Open</p>`, when(busy(), html`<p>Busy</p>`))}</d
 html`<div>${when(open(), html`<p>${Badge({ label: 'Open' })}</p>`)}</div>`;
 ```
 
-What a component returns is its template, also when that holds one component: `() => html`${TodoList()}``. A list in a
+What a component returns is its template, also when that holds one component: `` () => html`${TodoList()}` ``. A list in a
 branch or in a slot has a template, which gives it the element its rows go in: `html`<ul>${repeat(…)}</ul>``.
 
 <a id="thane425"></a>

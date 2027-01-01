@@ -1,8 +1,8 @@
 ---
-title: Upgrade to 0.6
-description: From 0.4 and 0.5 nearly every app stays the same. From 0.3 the element of some list rows changes. From 0.2.0 it is eleven steps, with old and new forms.
+title: Upgrade to 0.7
+description: "From 0.6 a component that is a whole branch, row or slot loses the template around it. From 0.2.0 it is eleven steps, with old and new forms."
 order: 20
-checked: 2026-12-30
+checked: 2027-01-01
 keywords: [migration, breaking changes, upgrade, update, codemod, whenElse, mount]
 related:
   - /docs/reference/renamed-apis
@@ -11,15 +11,24 @@ related:
   - /errors
 ---
 
-From 0.4 and 0.5 nearly every app stays as it is. From 0.3 one thing changes, and your app may not have it. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
+From 0.6 one way of writing goes, and `thane check` prints the line that takes its place. Each older version adds a little to that. An app on 0.2.0 goes through the [eleven steps](#from-0-2) below.
 
-## From 0.5 {#from-0-5}
+## From 0.6 {#from-0-6}
 
 ```pm
 add thane@latest
 ```
 
-Bun stays at 1.5.0. A production build writes more than before:
+Bun stays at 1.5.0. Run `thane check` once. It names two things, each at its line:
+
+- **A template around one component and nothing else** ([THANE019](/errors/thane019)). Where a component is a whole branch of a `when()`, a whole row or a whole slot, write its call: `when(open(), Card({ user }))`. The same goes for a template around one `when()`. The message has the line to write.
+- **A component, a `when()` or a `repeat()` that is called in code** ([THANE403](/errors/thane403)), such as one that is held in a `const`. It built before, and the page stopped with `Card is not a function`.
+
+The page stays as it was, with one exception. A component as a whole row is a block, and in a template of its own it was inline. Look at such a list once, if the component's styles set no `display` on `:host`.
+
+## From 0.5 {#from-0-5}
+
+The command is the same. What is above is yours too, and a production build writes more than before:
 
 - **`sitemap.xml` and `robots.txt`,** when the site's `meta` has a `siteUrl`. If you have a file of your own with one of these names in `public`, that one is used. [The list of pages](/docs/guide/head-and-seo#sitemap) says what is in it.
 - **The right head in a prerendered page.** What `setMeta()` gives was missing in the file, and is there now. Look at the title of such a page once.

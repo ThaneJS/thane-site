@@ -5,7 +5,7 @@
     "": {
       "name": "thane-site",
       "dependencies": {
-        "thane": "0.6.0",
+        "thane": "0.7.0",
         "typescript": "7.1.2",
       },
       "devDependencies": {
@@ -76,7 +76,7 @@
 
     "prettier": ["prettier@3.9.6", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g=="],
 
-    "thane": ["thane@0.6.0", "", { "dependencies": { "typescript": "7.1.2" }, "bin": { "thane": "dist/compiler/cli/thane.js" } }, "sha512-xCQp4rHy0XJmoTjmlc3XjYbx6iXDsOWuv/JD13FySIAOJrvjFB/YDqEF9k7u6Wh1ekIIAz+ZYj7Aps9EpiAKbw=="],
+    "thane": ["thane@0.7.0", "", { "dependencies": { "typescript": "7.1.2" }, "bin": { "thane": "dist/compiler/cli/thane.js" } }, "sha512-ZjEBbimS8fCctwQq0PCJIziTaryq3JGWAVlomQbdvH0JzpVccEbFt656PHQQz6PPHrM665wrDXw+Jvwa+3413g=="],
 
     "typescript": ["typescript@7.1.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.1.2", "@typescript/typescript-android-arm64": "7.1.2", "@typescript/typescript-darwin-arm64": "7.1.2", "@typescript/typescript-darwin-x64": "7.1.2", "@typescript/typescript-freebsd-arm64": "7.1.2", "@typescript/typescript-freebsd-x64": "7.1.2", "@typescript/typescript-linux-arm": "7.1.2", "@typescript/typescript-linux-arm64": "7.1.2", "@typescript/typescript-linux-loong64": "7.1.2", "@typescript/typescript-linux-mips64el": "7.1.2", "@typescript/typescript-linux-ppc64": "7.1.2", "@typescript/typescript-linux-riscv64": "7.1.2", "@typescript/typescript-linux-s390x": "7.1.2", "@typescript/typescript-linux-x64": "7.1.2", "@typescript/typescript-netbsd-arm64": "7.1.2", "@typescript/typescript-netbsd-x64": "7.1.2", "@typescript/typescript-openbsd-arm64": "7.1.2", "@typescript/typescript-openbsd-x64": "7.1.2", "@typescript/typescript-sunos-x64": "7.1.2", "@typescript/typescript-win32-arm64": "7.1.2", "@typescript/typescript-win32-x64": "7.1.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog=="],
 
